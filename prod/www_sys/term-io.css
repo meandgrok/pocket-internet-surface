@@ -1,0 +1,1238 @@
+/* =====================================================================
+   IO terminal  (term-io.css)   old cabinet name: LIBRARIAN
+   Selectors: .librarian.is-librarian, html[data-sidecar="librarian"],
+   body.librarian-open #librarian
+   Loads after term-shared.css, before term-ab/cu/dx/tps.
+   Heads-up: the DX cabinet also carries .is-librarian, so IO rules here
+   dress DX too unless term-dx.css overrides them.
+   ===================================================================== */
+
+body.librarian-open #librarian {
+  display: flex;
+}
+
+
+/* Librarian — catalog booth. Dark green wood, cream paper cards.
+   Old blotter DNA without the manila wash; not a terminal. */
+.librarian.is-librarian {
+  --booth: #2a3a32;
+  --booth-hi: #3c4e44;
+  --slip: #1e2c28;
+  --slip-pink: #263832;
+  --rule: #c4a574;
+  --ink: #efe6d0;
+  --stamp: #3d6b48;
+  --ok: #2f6b4a;
+  --mute: #8a9a82;
+  --fill-edge: rgba(196, 165, 116, 0.28);
+  --fill-inset: #ffffff10;
+  font-family: "IBM Plex Sans", "IBM Plex Mono", sans-serif;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--ink);
+  position: relative;
+  isolation: isolate;
+  background:
+    linear-gradient(180deg, var(--booth-hi) 0 2.35rem, var(--booth) 2.35rem);
+  text-shadow: none;
+  box-shadow:
+    inset 2px 2px 0 #ffffff18,
+    inset -1px -1px 0 #00000066;
+}
+
+.librarian.is-librarian .librarian-head {
+  font-family: "Special Elite", "Courier New", monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #f0e6c8;
+  text-shadow: none;
+}
+
+.librarian.is-librarian .librarian-pop {
+  color: var(--rule);
+  border-color: rgba(196, 165, 116, 0.45);
+}
+
+.librarian.is-librarian .librarian-leaf,
+.librarian.is-librarian .tagbay-input.librarian-leaf {
+  background: #f7f1dc;
+  color: #243028;
+  border: 1px solid #c4b898;
+  font-family: "IBM Plex Mono", "Share Tech Mono", monospace;
+}
+
+.librarian.is-librarian .librarian-leaf::placeholder {
+  color: #6a6a54;
+  opacity: 0.85;
+}
+
+.librarian.is-librarian.is-catalog .librarian-modal-card,
+.librarian.is-librarian .librarian-modal-card {
+  background: #f7f1dc;
+  border: 1px solid #c4b898;
+  box-shadow:
+    1px 2px 0 #d4cbb4,
+    4px 8px 18px rgba(20, 24, 18, 0.45);
+  color: #243028;
+  width: min(34rem, 100%);
+}
+
+.librarian.is-librarian .librarian-store,
+.librarian.is-librarian .catalog-actions .librarian-store {
+  background: #243832;
+  color: #f0e6c8;
+  border: 1px solid rgba(196, 165, 116, 0.45);
+  font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  text-align: left;
+}
+
+.librarian.is-librarian .librarian-store:hover {
+  background: #31463e;
+  box-shadow: none;
+  border-color: var(--rule);
+  color: #fff8e4;
+}
+
+.librarian.is-librarian .catalog-head {
+  color: var(--rule);
+  border-bottom-color: rgba(196, 165, 116, 0.28);
+}
+
+.librarian.is-librarian .catalog-lore,
+.librarian.is-librarian .catalog-lore strong,
+.librarian.is-librarian .lore-pick,
+.librarian.is-librarian .lore-pick em {
+  color: #243028;
+}
+
+.librarian.is-librarian .catalog-type,
+.librarian.is-librarian .lore-pick .catalog-type,
+.librarian.is-librarian .lore-pick .catalog-line {
+  color: #5a6a54;
+}
+
+.librarian.is-librarian .catalog-lore-row {
+  border-color: rgba(196, 165, 116, 0.28);
+}
+
+.librarian.is-librarian .tagbay-crate-id {
+  color: var(--rule);
+}
+
+.librarian.is-librarian,
+.librarian.is-librarian * {
+  scrollbar-color: #c4a574 #243832;
+}
+
+.librarian.is-librarian *::-webkit-scrollbar-track {
+  background: #243832;
+}
+
+.librarian.is-librarian *::-webkit-scrollbar-thumb {
+  background: #3c4e44;
+  border: 1px solid rgba(196, 165, 116, 0.45);
+}
+
+
+/* Catalog chrome — readable, brass select, cards as paper objects */
+.librarian.is-librarian {
+  font-size: 14px;
+  line-height: 1.45;
+  text-shadow: none;
+}
+
+.librarian.is-librarian .librarian-head {
+  font-size: 1.05rem;
+  color: #f0e6c8;
+  text-shadow: none;
+}
+
+.librarian.is-librarian .librarian-count,
+.librarian.is-librarian .librarian-path,
+.librarian.is-librarian .librarian-hint,
+.librarian.is-librarian .librarian-status,
+.librarian.is-librarian .tagbay-crate,
+.librarian.is-librarian .tagbay-crate-id {
+  font-size: 0.78rem;
+  text-shadow: none;
+}
+
+.librarian.is-librarian .tagbay-crate:empty {
+  display: none;
+}
+
+.librarian.is-librarian .librarian-kicker-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.15rem 0.55rem 0.35rem;
+  border-bottom: 1px solid rgba(196, 165, 116, 0.28);
+}
+
+.librarian.is-librarian .catalog-onto {
+  margin-left: auto;
+  display: inline-flex;
+  gap: 0.35rem;
+  padding: 0;
+}
+
+.librarian.is-librarian .catalog-onto-btn {
+  font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+  font-size: 0.78rem !important;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border: 1px solid rgba(196, 165, 116, 0.4);
+  background: transparent;
+  color: #d4c4a0;
+  padding: 0.18rem 0.5rem;
+  cursor: pointer;
+  text-shadow: none;
+  box-shadow: none;
+}
+
+.librarian.is-librarian .catalog-onto-btn.is-on {
+  background: #efe6c8;
+  border-color: var(--rule);
+  color: #243028;
+}
+
+.librarian.is-librarian .catalog-bag {
+  border: 1px solid transparent;
+  box-shadow: none;
+  margin: 0 0 0.85rem;
+  padding: 0.4rem 0.45rem 0.3rem;
+}
+
+.librarian.is-librarian .catalog-bag.is-shell {
+  background: rgba(0, 0, 0, 0.16);
+  border-color: rgba(196, 165, 116, 0.28);
+}
+
+.librarian.is-librarian .catalog-bag.is-on {
+  border-color: var(--rule);
+  background: rgba(196, 165, 116, 0.08);
+}
+
+.librarian.is-librarian .catalog-hit,
+.librarian.is-librarian .librarian-store,
+.librarian.is-librarian .catalog-actions button {
+  font-family: inherit;
+  font-size: 0.85rem !important;
+  text-shadow: none;
+}
+
+.librarian.is-librarian .catalog-row .catalog-edit,
+.librarian.is-librarian .catalog-row .catalog-drop {
+  font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+  font-size: 0.62rem !important;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border: 0;
+  background: transparent;
+  color: var(--mute);
+  padding: 0 0.12rem;
+  cursor: pointer;
+  line-height: 1.2;
+}
+
+.librarian.is-librarian .catalog-row .catalog-drop {
+  color: #c4a090;
+}
+
+.librarian.is-librarian .catalog-row .catalog-edit:hover,
+.librarian.is-librarian .catalog-row .catalog-drop:hover {
+  color: #f0e6c8;
+}
+
+.librarian.is-librarian .catalog-head {
+  color: var(--rule);
+}
+
+/* Lore cards as objects — cream paper on green booth */
+.librarian.is-librarian .catalog-mini-shelf {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.55rem;
+  padding: 0.35rem 0 0.4rem;
+}
+.librarian.is-librarian .catalog-mini-tools .catalog-edit,
+.librarian.is-librarian .catalog-mini-tools .catalog-drop {
+  border: 1px solid #c4b898;
+  color: #243028;
+  background: rgba(247, 241, 220, 0.94);
+  font-size: 0.68rem !important;
+  letter-spacing: 0.06em;
+  text-transform: lowercase;
+  padding: 0.1rem 0.32rem;
+  line-height: 1.2;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+}
+.librarian.is-librarian .catalog-mini-tools .catalog-drop:hover,
+.librarian.is-librarian .catalog-mini-tools .catalog-edit:hover {
+  color: #f7f1dc;
+  background: #3d6b48;
+  border-color: #3d6b48;
+}
+
+.librarian.is-librarian .catalog-mini-tools {
+  opacity: 0;
+  transition: opacity 0.12s ease;
+  pointer-events: none;
+}
+.librarian.is-librarian .catalog-mini-wrap:hover .catalog-mini-tools,
+.librarian.is-librarian .catalog-mini-wrap:focus-within .catalog-mini-tools {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.librarian.is-librarian .librarian-crate-copy {
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+
+.librarian.is-librarian a.catalog-mini-card {
+  display: block;
+  position: relative;
+  text-decoration: none;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: none;
+  min-height: 7.2rem;
+  margin: 0;
+  padding: 0.95rem 0.75rem 1.55rem 0.8rem;
+  border-radius: 1px 2px 3px 1px;
+  background: var(--lc-paper, #f7f1dc);
+  color: var(--lc-ink, #2a2418);
+  border: 0;
+  box-shadow:
+    1px 1px 0 #d4cbb4,
+    3px 4px 8px rgba(40, 30, 10, 0.22),
+    0 0 0 1px #c4b898;
+  text-shadow: none;
+  font-size: 1rem;
+  overflow: hidden;
+}
+.librarian.is-librarian a.catalog-mini-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 0.38rem;
+  background: var(--card-strip, var(--lc-margin, #c45c4a));
+}
+.librarian.is-librarian a.catalog-mini-card::after {
+  content: "";
+  position: absolute;
+  bottom: 0.42rem;
+  left: 50%;
+  width: 0.7rem;
+  height: 0.7rem;
+  margin-left: -0.35rem;
+  border-radius: 50%;
+  background: var(--lc-blotter, #c4baa4);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.22);
+}
+.librarian.is-librarian a.catalog-mini-card .kicker,
+.librarian.is-librarian a.catalog-mini-card .house {
+  display: block;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--card-strip, var(--lc-margin, #c45c4a));
+}
+.librarian.is-librarian a.catalog-mini-card .house {
+  position: absolute;
+  top: 0.7rem;
+  right: 0.55rem;
+  color: var(--lc-mute, #6a6154);
+}
+.librarian.is-librarian a.catalog-mini-card h1 {
+  margin: 0.45rem 0 0.25rem;
+  font-family: Literata, Georgia, serif;
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  line-height: 1.3;
+  color: var(--lc-ink, #2a2418);
+  text-shadow: none;
+  text-transform: none;
+}
+.librarian.is-librarian a.catalog-mini-card .line {
+  margin: 0;
+  font-family: Literata, Georgia, serif;
+  font-style: italic;
+  font-size: 0.92rem;
+  line-height: 1.35;
+  color: var(--lc-mute, #6a6154);
+  min-height: 0;
+}
+.librarian.is-librarian a.catalog-mini-card:is(.house-detective, .house-agent)::before {
+  background: var(--card-strip, #c4202a);
+}
+.librarian.is-librarian a.catalog-mini-card.house-charlie::before {
+  background: var(--card-strip, #c9892d);
+}
+.librarian.is-librarian a.catalog-mini-card.house-librarian::before {
+  background: var(--card-strip, #3d6b48);
+}
+.librarian.is-librarian a.catalog-mini-card.house-tps::before {
+  background: var(--card-strip, #c42820);
+}
+
+.librarian.is-librarian .catalog-onto-btn {
+  border-color: rgba(196, 165, 116, 0.4);
+}
+.librarian.is-librarian .catalog-bag.is-on {
+  border-color: var(--rule);
+}
+
+
+/* Librarian mast — stamp title, tools tucked */
+.librarian.is-librarian .librarian-head {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.45rem 0.55rem 0.4rem;
+  min-height: 2.2rem;
+}
+
+.librarian.is-librarian .librarian-mast {
+  display: flex;
+  align-items: baseline;
+  gap: 0.4rem;
+  min-width: 0;
+}
+
+.librarian.is-librarian .librarian-mast-kicker {
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: lowercase;
+  color: var(--mute);
+}
+
+.librarian.is-librarian .librarian-head-tools {
+  margin-left: auto;
+  display: inline-flex;
+  gap: 0.25rem;
+}
+
+.librarian.is-librarian .librarian-head-tools .tagbay-copy,
+.librarian.is-librarian .librarian-head-tools .librarian-pop {
+  font-size: 0.78rem !important;
+  padding: 0.1rem 0.35rem;
+  border: 1px solid rgba(196, 165, 116, 0.4);
+  background: #243832;
+  color: #d4c4a0;
+  min-width: 1.6rem;
+}
+
+.librarian.is-librarian .librarian-head-tools .tagbay-copy:hover,
+.librarian.is-librarian .librarian-head-tools .librarian-pop:hover {
+  border-color: var(--rule);
+  color: #f0e6c8;
+  background: #31463e;
+}
+
+.librarian.is-librarian .librarian-count[hidden],
+.librarian.is-librarian .librarian-path[hidden] {
+  display: none !important;
+}
+
+.librarian.is-librarian.is-catalog .librarian-head strong::after {
+  content: " · IO SDK";
+  font-family: "Special Elite", "Courier New", monospace;
+  color: var(--rule);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.librarian.is-librarian .librarian-kicker-row:has(.catalog-onto[hidden]) {
+  display: none;
+}
+
+.librarian.is-librarian .tagbay-crate {
+  padding: 0.15rem 0.55rem 0.35rem;
+  font-size: 0.75rem;
+}
+
+.librarian.is-librarian .librarian-onto {
+  font-family: Literata, Georgia, serif;
+  font-style: italic;
+  font-size: 0.85rem;
+  letter-spacing: 0;
+  text-transform: none;
+  color: #5a6a54;
+}
+
+.librarian.is-librarian .librarian-path {
+  color: var(--mute);
+}
+
+html[data-sidecar="librarian"] .wwwExplorer_mark {
+  background: var(--term-io-chip);
+  color: var(--term-io-chip-ink);
+}
+
+html[data-sidecar="librarian"] body {
+  background: var(--term-io-bg);
+}
+html[data-sidecar="librarian"] .wwwExplorer_windowTitleBar {
+  background-image: linear-gradient(to top, var(--term-io-bar-lo), var(--term-io-bar-hi));
+  border-color: var(--term-io-edge);
+}
+html[data-sidecar] body.librarian-open #librarian {
+  display: flex !important;
+  flex: 1 1 auto;
+  width: auto !important;
+  max-width: none !important;
+  min-width: 0;
+  margin: 0;
+}
+
+html:not([data-sidecar]):not([data-sheet]) .librarian.is-librarian .catalog-row {
+  flex-wrap: wrap;
+  align-items: flex-start;
+}
+
+html:not([data-sidecar]):not([data-sheet]) .librarian.is-librarian .catalog-tools {
+  order: 3;
+}
+
+html:not([data-sidecar]):not([data-sheet]) .librarian.is-librarian .catalog-value {
+  order: 4;
+  flex: 1 1 100%;
+  overflow: visible;
+  text-overflow: unset;
+  white-space: normal;
+  word-break: break-word;
+}
+
+
+/* Librarian catalog boxes — brass stroke, not Papers-Please brown */
+.librarian.is-librarian .catalog-bag.is-shell {
+  border-color: rgba(196, 165, 116, 0.28) !important;
+}
+.librarian.is-librarian .catalog-onto-btn {
+  border-color: rgba(196, 165, 116, 0.4) !important;
+  color: #d4c4a0;
+}
+.librarian.is-librarian .catalog-onto-btn.is-on {
+  border-color: var(--rule) !important;
+  color: #243028;
+  background: #efe6c8;
+}
+
+.librarian.is-librarian .lore-attach-filters {
+  border-bottom: 1px solid #c4b898;
+}
+.librarian.is-librarian .lore-attach-field {
+  color: #3d6b48 !important;
+  font-family: "Barlow Condensed", "Arial Narrow", sans-serif !important;
+  font-size: 0.75rem !important;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.librarian.is-librarian .lore-attach-filters input,
+.librarian.is-librarian .lore-attach-filters select,
+.librarian.is-librarian .lore-attach-field select.librarian-leaf {
+  width: 100%;
+  margin-top: 0.12rem;
+  box-sizing: border-box;
+  background: #fffdf6 !important;
+  color: #243028 !important;
+  border: 1px solid #c4b898 !important;
+  border-radius: 1px;
+  font-family: "IBM Plex Mono", monospace !important;
+  font-size: 0.85rem !important;
+  padding: 0.28rem 0.35rem;
+  box-shadow: none;
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: linear-gradient(45deg, transparent 50%, #3d6b48 50%),
+    linear-gradient(135deg, #3d6b48 50%, transparent 50%) !important;
+  background-position: calc(100% - 14px) calc(50% - 2px), calc(100% - 9px) calc(50% - 2px) !important;
+  background-size: 5px 5px, 5px 5px !important;
+  background-repeat: no-repeat !important;
+  padding-right: 1.4rem;
+}
+.librarian.is-librarian .lore-attach-filters input:focus,
+.librarian.is-librarian .lore-attach-filters select:focus {
+  outline: none;
+  border-color: #3d6b48 !important;
+  color: #243028 !important;
+}
+.librarian.is-librarian .lore-attach-filters select option {
+  background: #f7f1dc;
+  color: #243028;
+}
+.librarian.is-librarian .lore-attach-count {
+  color: #5a6a54;
+}
+
+.librarian.is-librarian .librarian-modal-card .lore-pick input[type="checkbox"] {
+  width: 0.95rem !important;
+  min-width: 0.95rem;
+  max-width: 0.95rem;
+  height: 0.95rem;
+  display: inline-block;
+}
+
+
+/* Attach chips + mini cards — catalog type, not CRT shout */
+.librarian.is-librarian .lore-pick.lore-chip strong {
+  font-family: Literata, Georgia, serif !important;
+  font-weight: 600 !important;
+  font-size: 1rem !important;
+  letter-spacing: 0.02em;
+  text-transform: none !important;
+  color: #243028;
+}
+.librarian.is-librarian .lore-pick-meta {
+  font-family: "IBM Plex Mono", monospace !important;
+  font-weight: 400 !important;
+  font-size: 0.65rem !important;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #5a6a54;
+}
+.librarian.is-librarian .lore-chip-line {
+  font-family: Literata, Georgia, serif !important;
+  font-weight: 400 !important;
+  font-size: 0.82rem !important;
+  font-style: italic;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+  color: #5a6a54;
+  opacity: 0.95;
+}
+.librarian.is-librarian a.catalog-mini-card h1 {
+  font-family: Literata, Georgia, serif !important;
+  font-weight: 600 !important;
+  text-transform: none !important;
+  letter-spacing: 0.02em;
+  color: var(--lc-ink, #2a2418);
+}
+.librarian.is-librarian a.catalog-mini-card .line {
+  font-family: Literata, Georgia, serif !important;
+  font-weight: 400 !important;
+  font-style: italic;
+  text-transform: none !important;
+  letter-spacing: 0;
+  color: var(--lc-mute, #6a6154);
+}
+.librarian.is-librarian a.catalog-mini-card .kicker,
+.librarian.is-librarian a.catalog-mini-card .house {
+  font-family: "IBM Plex Mono", monospace !important;
+  font-weight: 500 !important;
+}
+
+
+/* Modal controls — paper fields on the cream card */
+.librarian.is-librarian .librarian-modal-card select,
+.librarian.is-librarian .librarian-modal-card input,
+.librarian.is-librarian .librarian-modal-card textarea {
+  background: #fffdf6 !important;
+  color: #243028 !important;
+  border: 1px solid #c4b898 !important;
+  border-radius: 1px;
+  font-family: "IBM Plex Mono", monospace !important;
+  font-size: 0.9rem !important;
+  box-shadow: none;
+}
+.librarian.is-librarian .librarian-modal-card select {
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: linear-gradient(45deg, transparent 50%, #3d6b48 50%),
+    linear-gradient(135deg, #3d6b48 50%, transparent 50%) !important;
+  background-position: calc(100% - 14px) calc(50% - 2px), calc(100% - 9px) calc(50% - 2px) !important;
+  background-size: 5px 5px, 5px 5px !important;
+  background-repeat: no-repeat !important;
+  padding-right: 1.4rem;
+}
+.librarian.is-librarian .librarian-modal-card select option {
+  background: #f7f1dc;
+  color: #243028;
+}
+.librarian.is-librarian .librarian-modal-card label {
+  color: #3d6b48;
+  font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-size: 0.72rem;
+}
+.librarian.is-librarian .librarian-modal-card {
+  overflow: visible;
+}
+
+/* suggest overflow visible on modal */
+.librarian.is-librarian .librarian-modal {
+  overflow: visible;
+}
+.librarian.is-librarian .librarian-modal-card {
+  overflow: visible;
+  position: relative;
+}
+
+/* Catalog print refinements — toast floats, bag titles as heads, cream attach slips */
+.librarian.is-librarian .librarian-composer {
+  margin-bottom: 0.2rem;
+  padding-bottom: 0.32rem;
+}
+
+.librarian.is-librarian .librarian-status {
+  position: absolute;
+  left: 0.5rem;
+  right: 0.5rem;
+  bottom: 0.4rem;
+  z-index: 8;
+  min-height: 0;
+  margin: 0;
+  padding: 0.28rem 0.5rem;
+  pointer-events: none;
+  background: #1a2824f2;
+  border: 1px solid rgba(196, 165, 116, 0.5);
+  color: #efe6d0;
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  box-shadow: 0 -6px 16px rgba(12, 18, 16, 0.35);
+}
+
+.librarian.is-librarian .librarian-status:empty {
+  display: none;
+}
+
+.librarian.is-librarian .librarian-status.is-err {
+  color: #f0c8b0;
+  border-color: #c4a090;
+}
+
+.librarian.is-librarian:has(.librarian-status:not(:empty)) .librarian-stack {
+  padding-bottom: 2.6rem;
+}
+
+.librarian.is-librarian .catalog-bag > .catalog-head,
+.librarian.is-librarian .catalog-bag-title {
+  font-family: "Special Elite", "Courier New", monospace;
+  font-size: 1.05em;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #f0e6c8;
+  border-bottom: 1px solid rgba(196, 165, 116, 0.45);
+  padding-bottom: 0.28rem;
+  margin: 0 0 0.55rem;
+}
+
+.librarian.is-librarian .catalog-bag-title .tagbay-crate-id {
+  margin-left: auto;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.68rem;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  text-transform: none;
+  color: var(--mute);
+}
+
+.librarian.is-librarian .catalog-block > .catalog-head,
+.librarian.is-librarian .catalog-meta-head {
+  font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--mute);
+  border-bottom: 1px dotted rgba(196, 165, 116, 0.28);
+  padding-bottom: 0.1rem;
+  margin: 0 0 0.2rem;
+}
+
+.librarian.is-librarian .catalog-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  column-gap: 0.7rem;
+  row-gap: 0.32rem;
+  padding: 0.55rem 0.08rem 0.62rem;
+  border-bottom: 1px dotted rgba(196, 165, 116, 0.22);
+  align-items: start;
+}
+
+.librarian.is-librarian .catalog-row > .catalog-type {
+  display: none;
+}
+
+.librarian.is-librarian .catalog-label {
+  font-family: "IBM Plex Sans", sans-serif;
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: #f0e6c8;
+}
+
+.librarian.is-librarian .catalog-value {
+  grid-column: 1;
+  padding-top: 0.06rem;
+  font-family: "IBM Plex Sans", sans-serif;
+  font-size: 0.86rem;
+  font-weight: 400;
+  line-height: 1.4;
+  color: #c8c0a8;
+}
+
+.librarian.is-librarian .catalog-value .catalog-hit {
+  font-size: 0.86rem !important;
+  color: #d8d0b8;
+}
+
+.librarian.is-librarian .catalog-mini-tools .catalog-edit,
+.librarian.is-librarian .catalog-mini-tools .catalog-drop {
+  font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.06rem 0.22rem;
+  border: 0;
+  background: transparent;
+  color: var(--lc-mute, #6a6154);
+}
+
+.librarian.is-librarian .librarian-modal-card {
+  --paper: #f7f1dc;
+  --ink: #243028;
+  --mute: #5a6a54;
+  --line: #c4b898;
+}
+
+.librarian.is-librarian .lore-pick.lore-chip {
+  background: #f7f1dc !important;
+  color: #243028 !important;
+  border-color: #c4b898;
+}
+
+.librarian.is-librarian .lore-pick.lore-chip strong,
+.librarian.is-librarian .lore-pick.lore-chip em,
+.librarian.is-librarian .lore-pick.lore-chip .lore-pick-meta,
+.librarian.is-librarian .lore-pick.lore-chip .lore-chip-line {
+  color: #243028;
+}
+
+.librarian.is-librarian .lore-pick.lore-chip .lore-pick-meta,
+.librarian.is-librarian .lore-pick.lore-chip .lore-chip-line {
+  color: #5a6a54;
+}
+
+.librarian.is-librarian .lore-pick.lore-chip.is-checked {
+  background: #efe6c8 !important;
+}
+
+.librarian.is-librarian .lore-pick.lore-chip:hover {
+  background: #fff8e8 !important;
+}
+
+html:not([data-sidecar]):not([data-sheet]) .librarian.is-librarian .catalog-bag-title {
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: #f0e6c8;
+}
+
+html:not([data-sidecar]):not([data-sheet]) .librarian.is-librarian .catalog-meta-head {
+  font-size: 8px;
+  letter-spacing: 0.14em;
+  color: var(--mute);
+}
+
+/* Catalog booth geometry — Librarian and Agent share the same bones.
+   House rules may paint; they must not change these metrics.
+   Charlie is a loom, not this furniture. */
+.librarian.is-librarian {
+  font-size: 14px;
+  line-height: 1.45;
+  position: relative;
+  isolation: isolate;
+  box-sizing: border-box;
+}
+
+.librarian.is-librarian .librarian-head {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.45rem 0.55rem 0.4rem;
+  min-height: 2.2rem;
+  box-sizing: border-box;
+}
+
+.librarian.is-librarian .librarian-mast {
+  display: flex;
+  align-items: baseline;
+  gap: 0.4rem;
+  min-width: 0;
+}
+
+.librarian.is-librarian .librarian-mast strong {
+  font-size: 1.2rem;
+  font-weight: 400;
+  line-height: 1.15;
+}
+
+.librarian.is-librarian .librarian-head-tools {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.librarian.is-librarian .librarian-head-tools .tagbay-copy,
+.librarian.is-librarian .librarian-head-tools .librarian-pop {
+  font-size: 0.78rem !important;
+  padding: 0.1rem 0.35rem;
+  min-width: 1.6rem;
+  min-height: 1.45rem;
+  line-height: 1;
+  box-sizing: border-box;
+}
+
+.librarian.is-librarian .librarian-path {
+  padding: 0 0.55rem 0.2rem;
+}
+
+.librarian.is-librarian .tagbay-crate {
+  padding: 0.15rem 0.55rem 0.35rem;
+}
+
+.librarian.is-librarian .librarian-composer,
+.librarian.is-librarian.is-catalog .librarian-composer {
+  margin: 0.15rem 0.45rem 0.2rem;
+  padding: 0.4rem 0.5rem 0.32rem;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--fill-edge);
+  box-shadow: none;
+  box-sizing: border-box;
+}
+
+.librarian.is-librarian .librarian-kicker-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.15rem 0 0.35rem;
+  margin: 0;
+}
+
+.librarian.is-librarian .librarian-kicker {
+  margin: 0;
+  padding: 0;
+  border-bottom: 0;
+}
+
+.librarian.is-librarian .catalog-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.22rem;
+}
+
+.librarian.is-librarian .catalog-actions .librarian-store {
+  width: 100%;
+  height: auto;
+  min-width: 0;
+  min-height: 1.9rem;
+  padding: 0.38rem 0.45rem 0.32rem;
+  border-width: 1px;
+  border-radius: 1px;
+  box-shadow: none;
+  transform: none;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  line-height: 1.15;
+}
+
+.librarian.is-librarian .librarian-stack,
+.librarian.is-librarian.is-catalog .librarian-stack {
+  margin: 0 0.45rem 0.55rem;
+  padding: 0.4rem 0.5rem 0.55rem;
+  border: 1px solid var(--fill-edge);
+  box-shadow: inset 0 1px 0 var(--fill-inset);
+  box-sizing: border-box;
+}
+
+.librarian.is-librarian .librarian-empty {
+  margin: 0;
+  padding: 0.15rem 0;
+  border: 0;
+  background: transparent;
+}
+
+.librarian.is-librarian .catalog-bag {
+  margin: 0 0 0.85rem;
+  padding: 0.4rem 0.45rem 0.3rem;
+  border-width: 1px;
+  border-style: solid;
+  transform: none;
+  box-sizing: border-box;
+}
+
+.librarian.is-librarian .catalog-bag > .catalog-head,
+.librarian.is-librarian .catalog-bag-title {
+  font-size: 1.05em;
+  font-weight: 400;
+  padding-bottom: 0.28rem;
+  margin: 0 0 0.55rem;
+  border-bottom-width: 1px;
+  border-bottom-style: solid;
+  transform: none;
+}
+
+.librarian.is-librarian .catalog-block > .catalog-head,
+.librarian.is-librarian .catalog-meta-head {
+  font-size: 0.68rem;
+  padding-bottom: 0.1rem;
+  margin: 0 0 0.2rem;
+  transform: none;
+}
+
+.librarian.is-librarian .catalog-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  column-gap: 0.7rem;
+  row-gap: 0.32rem;
+  padding: 0.55rem 0.08rem 0.62rem;
+}
+
+.librarian.is-librarian .librarian-status {
+  left: 0.5rem;
+  right: 0.5rem;
+  bottom: 0.4rem;
+  padding: 0.28rem 0.5rem;
+  transform: none;
+}
+
+.librarian.is-librarian .catalog-mini-shelf {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.55rem;
+  padding: 0.35rem 0 0.4rem;
+}
+
+.librarian.is-librarian a.catalog-mini-card {
+  min-height: 7.2rem;
+  margin: 0;
+  padding: 0.95rem 0.75rem 1.55rem 0.8rem;
+  transform: none;
+  box-sizing: border-box;
+  font-size: 1rem;
+}
+
+.librarian.is-librarian a.catalog-mini-card h1 {
+  margin: 0.45rem 0 0.25rem;
+  padding: 0;
+  font-size: 1.15rem !important;
+  font-weight: 600 !important;
+  line-height: 1.3;
+  letter-spacing: 0.02em;
+  text-transform: none !important;
+  border: 0;
+  text-shadow: none;
+}
+
+.librarian.is-librarian a.catalog-mini-card .kicker,
+.librarian.is-librarian a.catalog-mini-card .house {
+  display: block;
+  font-size: 0.68rem !important;
+  letter-spacing: 0.14em;
+  text-transform: uppercase !important;
+  line-height: 1.3;
+}
+
+.librarian.is-librarian a.catalog-mini-card .line {
+  margin: 0;
+  font-size: 0.92rem !important;
+  line-height: 1.35;
+  min-height: 0;
+  text-transform: none !important;
+}
+
+.librarian.is-librarian .catalog-onto-btn {
+  padding: 0.18rem 0.5rem;
+  transform: none;
+}
+
+html:not([data-sidecar]):not([data-sheet]) .librarian.is-librarian .catalog-bag-title {
+  font-size: 12px;
+}
+
+html:not([data-sidecar]):not([data-sheet]) .librarian.is-librarian .catalog-meta-head {
+  font-size: 8px;
+}
+
+/* —— Quire librarian seal sticker —— */
+.librarian.is-librarian .librarian-seal {
+  flex: 0 0 auto;
+  width: 2.55rem;
+  height: 2.55rem;
+  object-fit: cover;
+  object-position: center 42%;
+  border-radius: 50%;
+  border: 1px solid rgba(196, 165, 116, 0.5);
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.3),
+    0 2px 5px rgba(0, 0, 0, 0.35);
+  background: #152018;
+  transform: rotate(-6deg) scale(1.06);
+}
+.librarian.is-librarian .librarian-mast {
+  align-items: center;
+  gap: 0.55rem;
+}
+
+/* Librarian cabinet blotter slips — catalog cards, not detective wine clips */
+.librarian.is-librarian .hunt-toggle {
+  display: inline;
+  margin: 0 0 6px;
+  padding: 0;
+  background: none;
+  border: 0;
+  border-bottom: 1px dotted var(--stamp);
+  color: var(--stamp);
+  font-family: "IBM Plex Sans", sans-serif;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.librarian.is-librarian .hunt-toggle:hover {
+  color: var(--ink);
+  border-color: var(--ink);
+}
+
+.librarian.is-librarian .hunt-pad {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0 0 8px;
+  padding: 6px 7px 7px;
+  background: var(--slip);
+  border: 1px solid var(--rule);
+}
+
+.librarian.is-librarian .hunt-pad[hidden] {
+  display: none;
+}
+
+.librarian.is-librarian .hunt-pad .tagbay-input,
+.librarian.is-librarian .hunt-pad textarea.hunt-body {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 4px 6px;
+  border: 1px solid var(--rule);
+  background: #fffef6;
+  color: var(--ink);
+  font-family: "Special Elite", "Courier New", monospace;
+  font-size: 12px;
+}
+
+.librarian.is-librarian .hunt-pad textarea.hunt-body {
+  min-height: 3.2em;
+  resize: vertical;
+}
+
+.librarian.is-librarian .hunt-pad-tools {
+  display: flex;
+  gap: 6px;
+}
+
+.librarian.is-librarian .hunt-slips {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0 0 12px;
+}
+
+.librarian.is-librarian .hunt-slips > .catalog-head {
+  font-family: "Special Elite", "Courier New", monospace;
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--mute);
+  border-bottom: 1px solid var(--rule);
+  margin: 0 0 6px;
+}
+
+.librarian.is-librarian .hunt-slip {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  margin: 0;
+  padding: 5px 7px 6px 10px;
+  background:
+    repeating-linear-gradient(
+      180deg,
+      transparent 0 1.15em,
+      rgba(42, 90, 72, 0.12) 1.15em 1.22em
+    ),
+    #fffef6;
+  color: #243028;
+  border: 1px solid #c4b090;
+  border-left: 5px solid var(--stamp);
+  box-shadow: 1px 2px 0 rgba(0, 0, 0, 0.12);
+}
+
+.librarian.is-librarian .hunt-slip.hunt-slip-n2 {
+  border-left-color: var(--ok);
+}
+
+.librarian.is-librarian .hunt-slip.hunt-slip-n3 {
+  border-left-color: #c4a15a;
+}
+
+.librarian.is-librarian .hunt-slip-title {
+  font-family: "Libre Baskerville", "Times New Roman", serif;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.15;
+  color: #1c241c;
+  text-decoration: none;
+}
+
+.librarian.is-librarian .hunt-slip-title:hover {
+  color: var(--stamp);
+}
+
+.librarian.is-librarian .hunt-slip-body {
+  margin: 0;
+  font-family: "Special Elite", "Courier New", monospace;
+  font-size: 11px;
+  line-height: 1.3;
+  color: #2a382c;
+}
+
+.librarian.is-librarian .hunt-slip-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  margin-top: 2px;
+}
+
+.librarian.is-librarian .hunt-slip-tools {
+  display: flex;
+  gap: 4px;
+  margin-left: auto;
+}
+
+.librarian.is-librarian .hunt-slip .catalog-edit,
+.librarian.is-librarian .hunt-slip .catalog-drop {
+  font-size: 9px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 2px 6px;
+}

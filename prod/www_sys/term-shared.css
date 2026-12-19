@@ -1,0 +1,4835 @@
+/* =====================================================================
+   OIX terminals - SHARED base  (term-shared.css)
+   Loaded FIRST, via librarian.css. Then term-io, term-ab, term-cu,
+   term-dx, term-tps, in that order.
+
+   Split out of the old single librarian.css on 2026-10-07.
+   Holds everything that is not one terminal's own look:
+     - the cabinet frame shared by every terminal (.librarian root,
+       sidecar/dock chrome, modals, status, scrollbars)
+     - --term-io/ab/cu/dx/tps-* colour tokens (OIX stage 1 block)
+     - README / BIOS (.is-readme) and the QUEST CARDS deck (.is-cards)
+     - lore cards, attach picker, suggest list, catalog bones shared by
+       IO + AB + DX (.is-catalog)
+   A few single-terminal rules stay here on purpose: each one is tagged
+   [IO/AB/CU/TPS rule kept in shared ...] because a later shared rule
+   overrides it, and moving it into a terminal file (which loads later)
+   would flip who wins.
+   ===================================================================== */
+
+.librarian {
+  --booth: #2a3f3d;
+  --booth-hi: #3a5450;
+  --slip: #f6e2c8;
+  --slip-pink: #f3d4bc;
+  --rule: #8a4a38;
+  --ink: #24160e;
+  --stamp: #b4202a;
+  --ok: #2f6b4a;
+  --mute: #6a4a38;
+  display: none;
+  position: relative;
+  flex: 0 0 18.5rem;
+  width: 18.5rem;
+  min-width: 12rem;
+  max-width: none;
+  min-height: 0;
+  margin: 0 0.45rem 0 0;
+  padding: 0;
+  flex-direction: column;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      transparent 0 11px,
+      rgba(0, 0, 0, 0.12) 11px 12px
+    ),
+    linear-gradient(180deg, var(--booth-hi) 0 2.1rem, var(--booth) 2.1rem);
+  color: var(--ink);
+  font-family: "Special Elite", "Courier New", Courier, monospace;
+  font-size: 12px;
+  line-height: 1.35;
+  box-shadow:
+    inset 2px 2px 0 #ffffff22,
+    inset -1px -1px 0 #00000088;
+}
+body.readme-open #readme,
+body.cards-open #cards {
+  display: flex;
+}
+
+/* README — classic BIOS: clean blue and white. The letter for this room. */
+.librarian.is-readme {
+  --booth: #0000aa;
+  --booth-hi: #0000cc;
+  --slip: #0000aa;
+  --slip-pink: #0000aa;
+  --rule: #ffff55;
+  --ink: #ffffff;
+  --stamp: #55ffff;
+  --ok: #0000aa;
+  --mute: #aaaaaa;
+  flex-basis: 34rem;
+  width: 34rem;
+  min-width: 16rem;
+  max-width: none;
+  font-family: "IBM Plex Mono", "Share Tech Mono", "Courier New", monospace;
+  color: #ffffff;
+  background: #0000aa;
+  box-shadow: none;
+}
+
+/* DECK (cards) flips in from the BIOS chip - same column width as BIOS. */
+.librarian.is-cards {
+  flex-basis: 34rem;
+  width: 34rem;
+  min-width: 16rem;
+  max-width: none;
+}
+
+.librarian.is-readme .librarian-head {
+  font-family: "IBM Plex Mono", "Share Tech Mono", monospace;
+  color: #ffffff;
+  letter-spacing: 0.12em;
+}
+
+.librarian.is-readme .librarian-head strong::after { content: none; }
+
+.librarian.is-readme .librarian-count,
+.librarian.is-readme .librarian-path {
+  color: #55ffff;
+}
+
+.librarian.is-readme .librarian-head .tagbay-copy {
+  flex: 0 0 auto;
+  margin-left: 0;
+}
+
+.librarian-pop {
+  font-family: "IBM Plex Mono", "Share Tech Mono", monospace;
+  color: #ffffff;
+  border-color: #ffffff;
+  background: transparent;
+}
+
+.librarian.is-readme .librarian-kicker {
+  font-family: "IBM Plex Mono", "Share Tech Mono", monospace;
+  color: #ffff55;
+  border-bottom: 1px solid #ffffff;
+}
+
+.librarian.is-readme .librarian-composer {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  /* BIOS bezel around an IDE workbench */
+  background:
+    linear-gradient(180deg, #0000cc 0%, #000088 100%);
+  border: 1px solid #ffffff;
+  box-shadow: none;
+  box-sizing: border-box;
+  color: #ffffff;
+  margin: 0.15rem 0.45rem 0.15rem;
+  padding: 0.3rem 0.4rem 0.15rem;
+  gap: 0.25rem;
+}
+
+/* IDE editor surfaces — easier than Twine-plain / flat BIOS blue */
+.librarian.is-readme .librarian-letter,
+.librarian.is-readme .librarian-leaf {
+  /* machine body; sizes follow pane */
+  flex: 1 1 auto;
+  min-height: 0;
+  height: auto;
+  resize: none;
+  color: #e8ecf4;
+  background: #0b1020;
+  border: 1px solid #1e2a44;
+  border-radius: 2px;
+  box-shadow:
+    inset 3px 0 0 #55ffff66,
+    inset 0 0 0 1px #00000088;
+  padding: 0.55rem 0.65rem 0.65rem 0.75rem;
+  font-family: "IBM Plex Mono", "Share Tech Mono", "Courier New", monospace;
+  font-size: 12px;
+  line-height: 1.45;
+  tab-size: 2;
+  caret-color: #ffff55;
+  outline: none;
+}
+
+.librarian.is-readme .librarian-letter:focus,
+.librarian.is-readme .librarian-leaf:focus {
+  border-color: #55ffff;
+  box-shadow:
+    inset 3px 0 0 #ffff55,
+    0 0 0 1px #55ffff66;
+}
+
+.librarian.is-readme .librarian-leaf::placeholder {
+  color: #6a7690;
+}
+
+/* YAML headers pane — distinct from markdown body */
+.librarian.is-readme textarea.readme-headers {
+  color: #d8e8ff;
+  background: #0e1424;
+  box-shadow:
+    inset 3px 0 0 #c080ff99,
+    inset 0 0 0 1px #00000088;
+}
+
+.librarian.is-readme textarea.readme-headers:focus {
+  border-color: #c080ff;
+  box-shadow:
+    inset 3px 0 0 #e0a0ff,
+    0 0 0 1px #c080ff66;
+}
+
+.librarian.is-readme .librarian-store {
+  width: auto;
+  height: auto;
+  min-width: 0;
+  min-height: 0;
+  border-radius: 0;
+  border: 1px solid #ffffff;
+  background: #0000aa;
+  color: #ffffff;
+  box-shadow: none;
+  font-family: "IBM Plex Mono", "Share Tech Mono", monospace;
+  letter-spacing: 0.08em;
+}
+
+.librarian.is-readme .librarian-store:hover {
+  background: #ffffff;
+  color: #0000aa;
+}
+
+.librarian.is-readme .librarian-hint,
+.librarian.is-readme .librarian-status {
+  color: #aaaaaa;
+}
+
+.librarian.is-readme .readme-tabs {
+  display: flex;
+  gap: 0.35rem;
+  margin: 0 0 0.35rem;
+}
+
+.librarian.is-readme .readme-clay-tabs {
+  margin: 0 0 0.45rem;
+}
+
+.librarian.is-readme .readme-tab {
+  border: 1px solid #ffffff;
+  background: transparent;
+  color: #aaaaaa;
+  font-family: inherit;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 0.12rem 0.4rem 0.08rem;
+  cursor: pointer;
+}
+
+.librarian.is-readme .readme-tab.is-on {
+  color: #ffff55;
+  background: #0000cc;
+}
+
+.librarian.is-readme #readmeRoom,
+.librarian.is-readme #readmePage {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.librarian.is-readme #readmePage[hidden],
+.librarian.is-readme #readmeRoom[hidden] {
+  display: none;
+}
+
+.librarian.is-readme #readmePage label {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #ffff55;
+  margin: 0.2rem 0 0.15rem;
+  padding: 0.18rem 0.4rem;
+  background: #000066;
+  border: 1px solid #ffffff44;
+  border-bottom: 0;
+}
+.librarian.is-readme #readmePage label:first-of-type::before {
+  content: "●";
+  color: #c080ff;
+  font-size: 8px;
+}
+.librarian.is-readme #readmePage label:last-of-type::before {
+  content: "●";
+  color: #ffff55;
+  font-size: 8px;
+}
+
+.librarian.is-readme .readme-headers {
+  flex: 0 0 auto;
+  min-height: 6.5rem;
+  max-height: 9rem;
+  border-bottom: 0;
+}
+
+.librarian.is-readme .tagbay-crate-id {
+  color: #ffff55;
+}
+
+.librarian.is-readme .librarian-stack {
+  display: none;
+}
+
+.librarian.is-readme.librarian-off .librarian-stack {
+  display: block;
+  flex: 1 1 auto;
+  background: #0000aa;
+  border: 1px solid #ffffff;
+  color: #aaaaaa;
+}
+
+.librarian.is-readme,
+html[data-sidecar="readme"],
+html[data-sidecar="readme"] .go-shell {
+  scrollbar-width: thin;
+  scrollbar-color: var(--booth-hi) var(--slip);
+}
+
+.librarian.is-readme *::-webkit-scrollbar,
+html[data-sidecar="readme"] *::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.librarian.is-readme *::-webkit-scrollbar-track,
+html[data-sidecar="readme"] *::-webkit-scrollbar-track {
+  background: #000088;
+}
+
+.librarian.is-readme *::-webkit-scrollbar-thumb,
+html[data-sidecar="readme"] *::-webkit-scrollbar-thumb {
+  background: #55ffff;
+  border: 1px solid #ffffff;
+}
+
+.librarian.is-readme *::-webkit-scrollbar-thumb:hover,
+html[data-sidecar="readme"] *::-webkit-scrollbar-thumb:hover {
+  background: #ffff55;
+}
+
+.librarian.is-readme *::-webkit-scrollbar-button,
+html[data-sidecar="readme"] *::-webkit-scrollbar-button {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+.librarian.is-readme *::-webkit-scrollbar-corner,
+html[data-sidecar="readme"] *::-webkit-scrollbar-corner {
+  background: #0000aa;
+}
+
+/* —— README BIOS IDE dress hooks (Carl highlight can land here) —— */
+.librarian.is-readme .readme-pane,
+.librarian.is-readme .readme-ide {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+  gap: 0.2rem;
+}
+.librarian.is-readme .readme-pane-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.18rem 0.45rem;
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #ffff55;
+  background: #000066;
+  border: 1px solid #ffffff44;
+  border-bottom: 0;
+}
+.librarian.is-readme .readme-pane.is-yaml .readme-pane-bar {
+  color: #e0c8ff;
+}
+.librarian.is-readme .readme-pane.is-md .readme-pane-bar {
+  color: #ffff55;
+}
+.librarian.is-readme .readme-pane.is-yaml .librarian-leaf,
+.librarian.is-readme .readme-pane.is-yaml .readme-headers {
+  box-shadow:
+    inset 3px 0 0 #c080ff99,
+    inset 0 0 0 1px #00000088;
+}
+.librarian.is-readme .readme-pane.is-md .librarian-leaf,
+.librarian.is-readme .readme-pane.is-md .librarian-letter {
+  box-shadow:
+    inset 3px 0 0 #55ffff66,
+    inset 0 0 0 1px #00000088;
+}
+
+/* Selection */
+.librarian.is-readme .librarian-letter::selection,
+.librarian.is-readme .readme-headers::selection,
+.librarian.is-readme .librarian-leaf::selection {
+  background: rgba(85, 255, 255, 0.28);
+  color: #ffffff;
+}
+
+/* Token hooks — Carl can wrap/span these when highlight lands */
+.librarian.is-readme .tok-key { color: #c080ff; }
+.librarian.is-readme .tok-str { color: #7dffa0; }
+.librarian.is-readme .tok-num { color: #ffcc66; }
+.librarian.is-readme .tok-bool { color: #ff8866; }
+.librarian.is-readme .tok-comment { color: #6a7690; font-style: italic; }
+.librarian.is-readme .tok-head { color: #ffff55; font-weight: 600; }
+.librarian.is-readme .tok-em { color: #a8d4ff; font-style: italic; }
+.librarian.is-readme .tok-strong { color: #ffffff; font-weight: 700; }
+.librarian.is-readme .tok-tag,
+.librarian.is-readme .tok-hash { color: #55ffff; }
+.librarian.is-readme .tok-link { color: #7eb8ff; text-decoration: underline; text-underline-offset: 2px; }
+.librarian.is-readme .tok-code {
+  color: #ffd0a0;
+  background: #161c2e;
+  padding: 0 0.2em;
+  border-radius: 2px;
+}
+.librarian.is-readme .hl-line {
+  display: block;
+  background: rgba(85, 255, 255, 0.06);
+}
+.librarian.is-readme .readme-gutter {
+  color: #4a5670;
+  font-variant-numeric: tabular-nums;
+}
+
+/* [AB rule kept in shared: a later shared rule overrides it, so it must load before the terminal files] */
+.librarian.is-agent .librarian-head strong::after {
+  content: " · hunt";
+  display: inline-block;
+  font-family: "Share Tech Mono", "Courier New", monospace;
+  font-size: 0.62em;
+  letter-spacing: 0.16em;
+  color: #c9a227;
+  text-shadow: 1px 0 0 rgba(255, 40, 40, 0.35);
+}
+
+/* [IO rule kept in shared: a later shared rule overrides it, so it must load before the terminal files] */
+.librarian.is-librarian .librarian-head strong::after {
+  content: none;
+}
+
+/* [IO rule kept in shared: a later shared rule overrides it, so it must load before the terminal files] */
+.librarian.is-librarian .librarian-count,
+.librarian.is-librarian .librarian-path,
+.librarian.is-librarian .librarian-hint,
+.librarian.is-librarian .librarian-status,
+.librarian.is-librarian .librarian-kicker {
+  color: var(--mute);
+  text-shadow: none;
+  font-family: "IBM Plex Mono", "Share Tech Mono", monospace;
+}
+
+/* [IO rule kept in shared: a later shared rule overrides it, so it must load before the terminal files] */
+.librarian.is-librarian .librarian-kicker {
+  color: var(--rule);
+  border-bottom-color: rgba(196, 165, 116, 0.35);
+}
+
+/* [IO rule kept in shared: a later shared rule overrides it, so it must load before the terminal files] */
+.librarian.is-librarian .librarian-composer {
+  background: transparent;
+  border-bottom: 1px solid rgba(196, 165, 116, 0.28);
+}
+
+/* [IO rule kept in shared: a later shared rule overrides it, so it must load before the terminal files] */
+.librarian.is-librarian .librarian-stack,
+.librarian.is-librarian.is-catalog .librarian-stack {
+  background: rgba(0, 0, 0, 0.18);
+  border: 1px solid rgba(196, 165, 116, 0.28);
+  box-shadow: inset 0 1px 0 #ffffff10;
+  color: var(--ink);
+}
+
+/* [IO rule kept in shared: a later shared rule overrides it, so it must load before the terminal files] */
+.librarian.is-librarian.is-catalog .librarian-composer,
+.librarian.is-librarian .librarian-composer {
+  border-color: rgba(196, 165, 116, 0.28);
+  background: transparent;
+  box-shadow: none;
+}
+
+/* [IO rule kept in shared: a later shared rule overrides it, so it must load before the terminal files] */
+.librarian.is-librarian.is-catalog .librarian-modal-actions button,
+.librarian.is-librarian .librarian-modal-actions button {
+  border: 1px solid #b7ae9c;
+  background: #efe6c8;
+  color: #243028;
+  font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* [IO rule kept in shared: a later shared rule overrides it, so it must load before the terminal files] */
+.librarian.is-librarian .librarian-empty {
+  color: var(--mute);
+  background: transparent;
+  border-color: rgba(196, 165, 116, 0.28);
+}
+
+/* [IO rule kept in shared: a later shared rule overrides it, so it must load before the terminal files] */
+.librarian.is-librarian .librarian-kicker {
+  display: block;
+  flex: 0 0 auto;
+  margin: 0;
+  padding: 0;
+  border-bottom: 0;
+  font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--rule);
+}
+
+.catalog-mini-wrap {
+  position: relative;
+  display: block;
+  margin: 0;
+}
+.catalog-mini-tools {
+  position: absolute;
+  right: 0.35rem;
+  bottom: 0.35rem;
+  z-index: 2;
+  display: flex;
+  gap: 0.28rem;
+  margin: 0;
+  justify-content: flex-end;
+  pointer-events: none;
+}
+.catalog-mini-tools .catalog-edit,
+.catalog-mini-tools .catalog-drop {
+  pointer-events: auto;
+}
+.catalog-mini-tools .catalog-edit,
+.catalog-mini-tools .catalog-drop {
+  font: inherit;
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: lowercase;
+  padding: 0.12rem 0.4rem;
+  border: 1px solid var(--rule, #c4a574);
+  background: transparent;
+  color: var(--ink, #243028);
+  cursor: pointer;
+}
+
+/* [IO rule kept in shared: a later shared rule overrides it, so it must load before the terminal files] */
+.librarian.is-librarian .librarian-mast strong {
+  font-family: "Special Elite", "Courier New", monospace;
+  font-size: 1.2rem;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #f0e6c8;
+}
+/* [IO rule kept in shared: a later shared rule overrides it, so it must load before the terminal files] */
+.librarian.is-librarian .librarian-modal-card strong {
+  font-family: "Special Elite", "Courier New", monospace;
+  letter-spacing: 0.08em;
+  color: #243028;
+}
+
+/* [CU rule kept in shared: a later shared rule overrides it, so it must load before the terminal files] */
+.librarian.is-charlie .lore-pick {
+  border-bottom-color: rgba(201, 137, 45, 0.28);
+}
+
+.librarian-onto {
+  margin: 0 0 0.5rem;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  color: var(--mute);
+}
+
+/* [CU rule kept in shared: a later shared rule overrides it, so it must load before the terminal files] */
+.librarian.is-charlie .librarian-modal-card strong,
+.librarian.is-charlie .librarian-modal-card label {
+  font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+  color: #c9892d;
+}
+
+/* Librarian catalog — organization card, not ISSUE SLIP stamps. */
+.librarian.is-catalog .librarian-head strong::after {
+  content: " · catalog";
+}
+
+.librarian.is-catalog .librarian-composer {
+  background: var(--slip);
+  padding: 0.4rem 0.5rem 0.35rem;
+}
+
+.librarian.is-catalog .librarian-kicker {
+  margin-bottom: 0.35rem;
+}
+
+.librarian.is-catalog .librarian-stack {
+  margin: 0 0.45rem 0.55rem;
+  padding: 0.4rem 0.5rem 0.55rem;
+  background: var(--slip);
+  border: 1px solid #6a4030;
+  box-shadow:
+    1px 1px 0 #00000055,
+    2px 2px 0 #00000022;
+}
+
+.librarian.is-catalog .librarian-empty {
+  margin: 0;
+  padding: 0.15rem 0;
+  background: transparent;
+  border: 0;
+}
+
+/* [AB rule kept in shared: a later shared rule overrides it, so it must load before the terminal files] */
+.librarian.is-agent.is-catalog .librarian-modal-actions button,
+.librarian.is-agent .librarian-modal-actions button {
+  border: 1px solid #8a3038;
+  background: #1a0808;
+  color: #ffd0c8;
+  font-family: "Share Tech Mono", "Courier New", monospace;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.tagbay-label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+  margin: 0.35rem 0.45rem;
+  padding: 0.35rem 0.45rem 0.35rem 0.55rem;
+  background: var(--slip);
+  border: 1px solid #8a6a38;
+  box-shadow: 1px 1px 0 #00000044;
+  font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 12px;
+  color: var(--ink);
+}
+
+.tagbay-name {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.tagbay-count {
+  flex: 0 0 auto;
+  font-weight: 600;
+  font-size: 9px;
+  letter-spacing: 0.06em;
+  color: var(--mute);
+  text-transform: uppercase;
+}
+
+.tagbay-also {
+  display: none;
+  list-style: none;
+  margin: 0.15rem 0 0;
+  padding: 0;
+  flex: 1 0 100%;
+  font-family: "Special Elite", "Courier New", monospace;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  font-size: 10px;
+}
+
+.tagbay-label.is-open .tagbay-also {
+  display: block;
+}
+
+.tagbay-also a {
+  color: var(--rule) !important;
+  text-decoration: underline;
+}
+
+.tagbay-crate {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0 0.55rem 0.4rem;
+  font-size: 10px;
+}
+
+.tagbay-crate-id {
+  font-family: "IBM Plex Mono", "Courier New", monospace;
+  font-size: 9px;
+  letter-spacing: 0.02em;
+  color: #f4ead4;
+  user-select: all;
+}
+
+a.tagbay-crate-id {
+  text-decoration: none;
+  color: inherit;
+}
+
+a.tagbay-crate-id:hover {
+  text-decoration: underline;
+}
+
+.tagbay-off {
+  font-style: italic;
+  color: #c4b8a0;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  text-transform: none;
+}
+
+.tagbay-copy,
+.tagbay-issue {
+  font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border: 1px solid #8a6a38;
+  background: var(--slip);
+  color: var(--ink);
+  padding: 0.1rem 0.35rem;
+  cursor: pointer;
+}
+
+.tagbay-ledger-title {
+  font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.tagbay-ledger-blurb {
+  color: var(--mute);
+  max-width: 38rem;
+}
+
+.tagbay-ledger .tagbay-crate-id {
+  display: block;
+  color: var(--ink);
+  margin-top: 0.15rem;
+}
+
+.tagbay-ledger .tagbay-off {
+  display: block;
+  margin-top: 0.15rem;
+}
+
+/* [CU rule kept in shared: a later shared rule overrides it, so it must load before the terminal files] */
+.cork-pin.cork-thread {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.35em;
+}
+
+.tagbay-ledger-kicker {
+  font-family: "Share Tech Mono", "Courier New", monospace;
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #8a6a28;
+  margin: 1.1rem 0 0.35rem;
+}
+
+.tagbay-chain {
+  display: block;
+  margin-bottom: 0.15rem;
+  font-family: "Share Tech Mono", "Courier New", monospace;
+}
+
+.tagbay-chain a:not(.cork-rel) {
+  color: #ffc14a;
+  text-decoration: none;
+}
+
+html.deck-host-deep .librarian {
+  margin: 0;
+  box-shadow: none;
+  border-left: 1px solid #000;
+}
+
+.librarian-head {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: baseline;
+  gap: 0.4rem;
+  padding: 0.4rem 0.55rem 0.2rem;
+  font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #f4e6c8;
+}
+
+.librarian-head strong {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.librarian-head strong::after {
+  content: " · printouts";
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: #c4b48a;
+  font-size: 10px;
+}
+
+.librarian-pop {
+  flex: 0 0 auto;
+  margin-left: 0.15rem;
+  font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  border: 1px solid #8a6a38;
+  background: var(--slip);
+  color: var(--ink);
+  padding: 0.08rem 0.35rem;
+  cursor: pointer;
+}
+
+.librarian-pop:hover {
+  filter: brightness(1.08);
+}
+
+html[data-sidecar] .wwwExplorer_stage {
+  margin: 0;
+  padding: 0 0.35rem 0.35rem;
+}
+
+html[data-sidecar="readme"] body {
+  background: #0000aa;
+}
+html[data-sidecar="readme"] .wwwExplorer_windowTitleBar {
+  background-image: linear-gradient(to top, #000088, #0000cc);
+  border-color: #ffffff;
+}
+
+/* BIOS sidecar — align chrome + letter boxes on the same inset */
+html[data-sidecar="readme"] .wwwExplorer_stage {
+  padding: 0 0 0.35rem;
+}
+html[data-sidecar="readme"] .go-shell {
+  margin: 0;
+  background: #0000aa;
+  border: 0;
+  box-sizing: border-box;
+}
+html[data-sidecar="readme"] .wwwExplorer_windowTitleBar {
+  margin: 0.25rem 0.45rem 0;
+  border: 1px solid #ffffff;
+  box-sizing: border-box;
+  height: auto;
+  min-height: 2.35rem;
+  padding: 0.45rem 0.55rem;
+}
+
+html[data-sidecar="readme"] .wwwExplorer_mark {
+  background: #ffffff;
+  color: #0000aa;
+}
+
+.sheet-resize {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  width: 18px;
+  height: 18px;
+  z-index: 200;
+  cursor: nwse-resize;
+  background: linear-gradient(135deg, transparent 46%, currentColor 46%);
+  opacity: 0.55;
+  color: #5a4838;
+  -webkit-app-region: no-drag;
+  pointer-events: auto;
+}
+
+.sheet-resize:hover {
+  opacity: 0.9;
+}
+
+html[data-sidecar="readme"] .sheet-resize {
+  color: #ffff55;
+  opacity: 0.85;
+}
+/* —— OIX terminal tokens (stage 1) ——
+   Cabinets show as terminals: librarian=IO, detective=AB, charlie=CU, developer=DX, tps=TPS.
+   Ids / folders / routes are unchanged. Values below are the cabinets' existing colors,
+   kept on purpose; recolor a terminal here.
+   sdk-import-station refs (charlies-toys/sdk-import-station/public/shell/skin-*.css):
+     IO  skin-io.css  green  #38b433 / #00ff00 / bg #142710
+     AB  skin-ab.css  red    #c43a3a / #ff3b3b / bg #1a0c0c
+     CU  skin-cu.css  amber  #d4a017 / #ffcc33 / bg #1a1608 (file header says RX, so unconfirmed)
+     DX  no DX skin there; closest is DRX skin-dr.css purple #7b5cff + teal #2ec4b6 (not applied)
+     TPS no TPS terminal there */
+:root {
+  --term-io-bg: #2a3f3d;
+  --term-io-bar-lo: #1e2e2c;
+  --term-io-bar-hi: #3a5450;
+  --term-io-edge: #1e2e2c;
+  --term-io-chip: #4a6a50;
+  --term-io-chip-ink: #f4ead4;
+
+  --term-cu-bg: #24180c;
+  --term-cu-bar-lo: #161008;
+  --term-cu-bar-hi: #342410;
+  --term-cu-edge: #2a1c0c;
+  --term-cu-chip: #8a5a18;
+  --term-cu-chip-ink: #f4e6c8;
+
+  --term-ab-bg: #1a0c0c;
+  --term-ab-bar-lo: #120808;
+  --term-ab-bar-hi: #2a1014;
+  --term-ab-edge: #5c1c22;
+  --term-ab-chip: #5c1c22;
+  --term-ab-chip-ink: #f4ead4;
+
+  --term-dx-booth: #0000aa;
+  --term-dx-booth-hi: #1010c0;
+
+  --term-tps-bg: #1c1e18;
+  --term-tps-bar-lo: #141610;
+  --term-tps-bar-hi: #2e3028;
+  --term-tps-edge: #c42820;
+  --term-tps-chip: #c42820;
+  --term-tps-chip-ink: #eef0e4;
+}
+
+/* [TPS rule kept in shared: a later shared rule overrides it, so it must load before the terminal files] */
+.tps-coord strong {
+  font-weight: 500;
+  font-size: 0.82rem;
+  color: #1c1e18;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* [TPS rule kept in shared: a later shared rule overrides it, so it must load before the terminal files] */
+.librarian.is-tps .librarian-modal-card strong,
+.librarian.is-tps .librarian-modal-card label {
+  font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+  color: #c42820;
+}
+
+html[data-sidecar] .librarian,
+html[data-sidecar] body.readme-open #readme,
+html[data-sidecar] body.cards-open #cards {
+  display: flex !important;
+  flex: 1 1 auto;
+  width: auto !important;
+  max-width: none !important;
+  min-width: 0;
+  margin: 0;
+}
+
+html[data-sidecar] .librarian.is-readme {
+  flex-basis: auto !important;
+}
+
+/* Desk dock — smaller type so chrome stays one line. Rails keep full size. */
+html:not([data-sidecar]):not([data-sheet]) .librarian {
+  font-size: 11px;
+  line-height: 1.28;
+}
+
+html:not([data-sidecar]):not([data-sheet]) .librarian-head {
+  flex-wrap: nowrap;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+}
+
+html:not([data-sidecar]):not([data-sheet]) .librarian-head strong {
+  font-size: 11px;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+html:not([data-sidecar]):not([data-sheet]) .librarian-head strong::after {
+  font-size: 8px;
+  letter-spacing: 0.06em;
+}
+
+html:not([data-sidecar]):not([data-sheet]) .librarian-kicker {
+  font-size: 9px;
+  letter-spacing: 0.1em;
+}
+
+html:not([data-sidecar]):not([data-sheet]) .librarian-store,
+html:not([data-sidecar]):not([data-sheet]) .catalog-actions .librarian-store {
+  font-size: 9px;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+  padding: 0.28rem 0.35rem 0.22rem;
+}
+
+html:not([data-sidecar]):not([data-sheet]) .librarian.is-readme .readme-tab {
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+}
+
+/* [CU rule kept in shared: a later shared rule overrides it, so it must load before the terminal files] */
+html:not([data-sidecar]):not([data-sheet]) .charlie-slot {
+  font-size: 8px;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+}
+
+/* [CU rule kept in shared: a later shared rule overrides it, so it must load before the terminal files] */
+html:not([data-sidecar]):not([data-sheet]) .charlie-mark {
+  font-size: 0.88rem;
+  letter-spacing: 0.16em;
+}
+
+/* [TPS rule kept in shared: a later shared rule overrides it, so it must load before the terminal files] */
+html:not([data-sidecar]):not([data-sheet]) .tps-mark {
+  font-size: 0.92rem;
+  letter-spacing: 0.14em;
+}
+
+html:not([data-sidecar]):not([data-sheet]) .tagbay-label {
+  flex-wrap: nowrap;
+  font-size: 10px;
+  letter-spacing: 0.04em;
+}
+
+html:not([data-sidecar]):not([data-sheet]) .tagbay-crate-id {
+  font-size: 8px;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+html:not([data-sidecar]):not([data-sheet]) .catalog-head {
+  font-size: 8px;
+  letter-spacing: 0.1em;
+}
+
+html:not([data-sidecar]):not([data-sheet]) .catalog-row {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: baseline;
+  gap: 0.2rem 0.28rem;
+  font-size: 9px;
+}
+
+html:not([data-sidecar]):not([data-sheet]) .catalog-type {
+  order: 1;
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+html:not([data-sidecar]):not([data-sheet]) .catalog-label {
+  order: 2;
+  flex: 0 0 auto;
+  max-width: 42%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+html:not([data-sidecar]):not([data-sheet]) .catalog-value {
+  order: 3;
+  grid-column: auto;
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  word-break: normal;
+}
+
+html:not([data-sidecar]):not([data-sheet]) .catalog-tools {
+  order: 4;
+  flex: 0 0 auto;
+  margin-left: auto;
+}
+
+html:not([data-sidecar]):not([data-sheet]) .catalog-hit {
+  font-size: 9px;
+  white-space: nowrap;
+}
+
+/* Expanded / maximized — a little more dock, not a second page. */
+html.deck-dock-roomy:not([data-sidecar]):not([data-sheet]) .librarian {
+  flex: 0 0 21rem;
+  width: 21rem;
+  max-width: none;
+}
+
+html.deck-dock-roomy:not([data-sidecar]):not([data-sheet]) .librarian.is-readme,
+html.deck-dock-roomy:not([data-sidecar]):not([data-sheet]) .librarian.is-cards {
+  flex-basis: 36rem;
+  width: 36rem;
+  max-width: none;
+}
+
+@media (min-width: 980px) {
+  html:not([data-sidecar]):not([data-sheet]):not(.deck-dock-roomy) .librarian {
+    flex: 0 0 21rem;
+    width: 21rem;
+    max-width: none;
+  }
+
+  html:not([data-sidecar]):not([data-sheet]):not(.deck-dock-roomy) .librarian.is-readme,
+  html:not([data-sidecar]):not([data-sheet]):not(.deck-dock-roomy) .librarian.is-cards {
+    flex-basis: 34rem;
+    width: 34rem;
+    max-width: none;
+  }
+}
+
+.librarian-path {
+  flex: 0 0 auto;
+  padding: 0 0.55rem 0.35rem;
+  font-size: 9px;
+  letter-spacing: 0.04em;
+  color: #b8a888;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.librarian-composer {
+  flex: 0 0 auto;
+  margin: 0.15rem 0.45rem 0.45rem;
+  padding: 0.45rem 0.5rem 0.4rem 0.7rem;
+  background:
+    radial-gradient(circle at 0 0.55rem, var(--booth) 0.22rem, transparent 0.24rem) 0 0 / 100% 0.85rem repeat-y,
+    var(--slip);
+  box-shadow:
+    1px 1px 0 #00000055,
+    2px 2px 0 #00000022;
+  border: 1px solid #6a4030;
+}
+
+.librarian-kicker {
+  font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--rule);
+  margin: 0 0 0.3rem;
+  padding-bottom: 0.15rem;
+  border-bottom: 2px solid var(--rule);
+}
+
+.librarian-leaf {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 4.4rem;
+  resize: vertical;
+  padding: 0.35rem 0.3rem;
+  font: inherit;
+  font-size: 12px;
+  color: var(--ink);
+  background:
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0 1.15em,
+      #e2c4a8 1.15em 1.2em
+    );
+  border: 0;
+  border-bottom: 1px dashed #8a5a40;
+  box-shadow: none;
+  outline: none;
+}
+
+.librarian-leaf::placeholder {
+  color: #a08068;
+}
+
+.tagbay-input.librarian-leaf {
+  min-height: 1.8rem;
+  height: 1.8rem;
+  resize: none;
+  padding: 0.25rem 0.15rem;
+}
+
+.librarian-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.4rem;
+}
+
+.librarian-store {
+  min-width: 4.8rem;
+  padding: 0.22rem 0.55rem 0.18rem;
+  font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #f4efe4;
+  background: var(--ok);
+  border: 2px solid #1a3a28;
+  border-radius: 50%;
+  width: 3.4rem;
+  height: 3.4rem;
+  min-width: 0;
+  box-shadow: inset 0 0 0 2px #f4efe466;
+  cursor: pointer;
+}
+
+.librarian-store:active {
+  transform: translate(1px, 1px);
+}
+
+.librarian-hint {
+  font-size: 9px;
+  color: var(--mute);
+  letter-spacing: 0.04em;
+}
+
+.librarian-status {
+  min-height: 1.1rem;
+  margin: 0.25rem 0 0;
+  font-size: 10px;
+  color: var(--mute);
+  opacity: 1;
+  transition: opacity 0.45s ease;
+}
+
+.librarian-status.is-fade {
+  opacity: 0;
+}
+
+.librarian-status.is-err {
+  color: var(--stamp);
+}
+
+.librarian-stack {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  padding: 0 0.45rem 0.55rem;
+  scrollbar-width: thin;
+  scrollbar-color: #6a8a70 var(--booth);
+}
+
+.librarian-stack::-webkit-scrollbar {
+  width: 6px;
+}
+
+.librarian-stack::-webkit-scrollbar-track {
+  background: var(--booth);
+}
+
+.librarian-stack::-webkit-scrollbar-thumb {
+  background: #6a8a70;
+  border: 0;
+}
+
+.librarian-stack::-webkit-scrollbar-button {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+.librarian-empty {
+  margin: 0.55rem 0.2rem;
+  padding: 0.55rem 0.5rem;
+  background: var(--slip-pink);
+  border: 1px dashed var(--rule);
+  color: var(--mute);
+  font-size: 11px;
+}
+
+.librarian-thought {
+  position: relative;
+  margin: 0 0 0.38rem;
+  padding: 0.28rem 0.4rem 0.32rem 0.65rem;
+  font-family: "IBM Plex Mono", "Consolas", "Courier New", monospace;
+  font-size: 10px;
+  font-weight: 400;
+  line-height: 1.32;
+  letter-spacing: -0.015em;
+  -webkit-font-smoothing: antialiased;
+  background:
+    radial-gradient(circle at 0 0.45rem, var(--booth) 0.18rem, transparent 0.2rem) 0 0 / 100% 0.7rem repeat-y,
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0 1.32em,
+      rgba(138, 74, 56, 0.1) 1.32em 1.36em
+    ),
+    var(--slip);
+  border: 1px solid #6a4030;
+  box-shadow:
+    1px 1px 0 #00000044,
+    2px 3px 0 #00000018;
+}
+
+.librarian-thought:nth-child(odd) {
+  transform: rotate(-0.4deg);
+  background-color: var(--slip);
+}
+
+.librarian-thought:nth-child(even) {
+  transform: rotate(0.45deg);
+  background-color: var(--slip-pink);
+}
+
+.librarian-thought::before {
+  content: "FIELD NOTE";
+  display: block;
+  font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--rule);
+  margin-bottom: 0.12rem;
+  padding-bottom: 0.08rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.librarian-meta {
+  display: flex;
+  align-items: baseline;
+  gap: 0.3rem;
+  font-size: 8px;
+  letter-spacing: 0.02em;
+  color: var(--mute);
+  margin-bottom: 0.18rem;
+}
+
+.librarian-id {
+  font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--ink);
+}
+
+.librarian-drop {
+  margin-left: auto;
+  width: 1.85rem;
+  height: 1.85rem;
+  padding: 0;
+  font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--stamp);
+  background: transparent;
+  border: 1.5px solid var(--stamp);
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px var(--stamp);
+  cursor: pointer;
+  transform: rotate(12deg);
+}
+
+.librarian-drop:hover {
+  background: #b4202a18;
+}
+
+.librarian-drop:active {
+  transform: rotate(12deg) translate(1px, 1px);
+}
+
+.librarian-thought.is-amending {
+  transform: none;
+}
+
+.librarian-body {
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-size: 10px;
+  line-height: 1.32;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+  cursor: text;
+}
+
+.librarian-amend {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 3.4rem;
+  margin: 0;
+  padding: 0.15rem 0;
+  resize: vertical;
+  font: inherit;
+  font-size: 10px;
+  line-height: 1.32;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+  background: transparent;
+  border: 0;
+  border-bottom: 1px dashed var(--rule);
+  outline: none;
+}
+
+.librarian-thought.is-amending::after {
+  content: "Ctrl+Enter keep · Esc cancel";
+  display: block;
+  margin-top: 0.2rem;
+  font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+  font-size: 8px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--mute);
+}
+
+.lbr-chip {
+  display: inline;
+  font-weight: 500;
+  padding: 0 0.08rem;
+}
+
+.lbr-tag {
+  color: #2c4a8a;
+}
+
+.lbr-ns {
+  color: var(--ok);
+}
+
+.lbr-time {
+  color: #c45c26;
+}
+
+.lbr-cite,
+a.lbr-cite:link,
+a.lbr-cite:visited {
+  color: #6b3fa0;
+  text-decoration: none;
+}
+
+a.lbr-cite:hover {
+  text-decoration: underline;
+}
+
+.librarian-off .librarian-composer,
+.librarian-off .librarian-stack {
+  opacity: 0.72;
+}
+
+.catalog-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.22rem;
+}
+
+.catalog-actions .librarian-store {
+  width: 100%;
+  height: auto;
+  min-width: 0;
+  min-height: 0;
+  padding: 0.38rem 0.45rem 0.32rem;
+  border-radius: 1px;
+  border-width: 1px;
+  box-shadow: 1px 1px 0 #1a3a28;
+  letter-spacing: 0.12em;
+}
+
+.librarian-modal-actions .librarian-store {
+  width: auto;
+  height: auto;
+  min-width: 4.4rem;
+  min-height: 0;
+  padding: 0.22rem 0.55rem 0.18rem;
+  border-radius: 1px;
+  border-width: 1px;
+  box-shadow: none;
+}
+
+.catalog-block {
+  margin: 0 0 0.7rem;
+}
+
+.catalog-block:last-child {
+  margin-bottom: 0;
+}
+
+.catalog-head {
+  font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--mute);
+  margin: 0 0 0.28rem;
+  padding-bottom: 0.12rem;
+  border-bottom: 1px solid #00000033;
+}
+
+.catalog-row {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 0.08rem 0.35rem;
+  padding: 0.28rem 0;
+  border-bottom: 1px dotted #00000022;
+  font-size: 10px;
+}
+
+.catalog-tools {
+  display: flex;
+  gap: 0.15rem;
+  align-items: center;
+}
+
+.catalog-edit,
+.catalog-pop,
+.catalog-drop {
+  padding: 0 0.2rem;
+  border: 0;
+  background: transparent;
+  font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--mute);
+  cursor: pointer;
+}
+
+.catalog-drop {
+  color: var(--stamp);
+  font-size: 11px;
+  text-transform: none;
+}
+
+.catalog-label {
+  font-weight: 700;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.catalog-label:hover,
+.catalog-hit:hover {
+  text-decoration: underline;
+}
+
+.catalog-hit {
+  display: inline-block;
+  margin: 0 0.35em 0.15em 0;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.catalog-type {
+  font-family: "IBM Plex Mono", "Courier New", monospace;
+  font-size: 8px;
+  letter-spacing: 0.04em;
+  color: var(--mute);
+  text-transform: uppercase;
+}
+
+.catalog-chips {
+  display: block;
+  margin-top: 0.08rem;
+}
+
+.catalog-lore .catalog-type,
+.catalog-chips .catalog-type {
+  display: inline-block;
+  margin-right: 0.45em;
+}
+
+.catalog-lore .catalog-type:last-child,
+.catalog-chips .catalog-type:last-child {
+  margin-right: 0;
+}
+
+
+.catalog-value {
+  grid-column: 1 / -1;
+  color: var(--ink);
+  word-break: break-word;
+}
+
+.catalog-lore {
+  display: block;
+  padding: 0.32rem 0;
+  border-bottom: 0;
+  color: var(--ink) !important;
+  text-decoration: none;
+}
+
+.catalog-lore-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.2rem;
+  align-items: start;
+  border-bottom: 1px dotted #00000022;
+}
+
+.catalog-lore strong {
+  display: block;
+  font-size: 11px;
+}
+
+.catalog-line {
+  display: block;
+  margin-top: 0.12rem;
+  font-family: "Special Elite", "Courier New", Courier, monospace;
+  font-size: 10px;
+  font-style: italic;
+  color: var(--mute);
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.lore-pick {
+  display: block;
+  margin: 0 0 0.35rem;
+  padding: 0.28rem 0.2rem 0.32rem;
+  border-bottom: 1px dotted #00000022;
+  cursor: pointer;
+}
+
+.lore-pick input {
+  margin: 0 0.4rem 0 0;
+  vertical-align: top;
+}
+
+.lore-pick strong {
+  display: inline;
+  font-size: 12px;
+}
+
+.lore-pick em {
+  display: block;
+  margin-left: 1.4rem;
+  font-style: normal;
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--mute);
+}
+
+.lore-pick .catalog-line,
+.lore-pick .catalog-type {
+  margin-left: 1.4rem;
+}
+
+.lore-pick.is-on {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.lore-attach-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.45rem;
+  align-items: flex-end;
+  margin: 0 0 0.45rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px dotted #00000028;
+}
+
+.lore-attach-field {
+  flex: 1 1 6.5rem;
+  margin: 0 !important;
+  min-width: 5.5rem;
+}
+
+.lore-attach-field.lore-attach-q {
+  flex: 2 1 100%;
+}
+
+.lore-attach-filters select,
+.lore-attach-filters input {
+  width: 100%;
+  margin-top: 0.12rem;
+  font-size: 11px;
+}
+
+.lore-attach-count {
+  flex: 1 1 100%;
+  margin: 0;
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--mute);
+}
+
+.lore-attach-list {
+  max-height: min(52vh, 22rem);
+  overflow: auto;
+  padding-right: 0.15rem;
+}
+
+.lore-attach-list.is-deck {
+  max-height: min(58vh, 26rem);
+}
+
+.lore-attach-shelf {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(10.5rem, 1fr));
+  gap: 0.55rem 0.45rem;
+  align-items: start;
+}
+
+/* Attach picker uses the same traveler lorecards as the deck shelf */
+.librarian.is-cards .lore-attach-shelf {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(10.5rem, 1fr));
+  gap: 0.55rem 0.45rem;
+  align-items: start;
+}
+
+.librarian.is-cards .lore-attach-shelf .lorecard {
+  min-height: 8.5rem;
+  font-size: 0.78rem;
+  padding: 0.62rem 0.65rem 1.15rem 0.7rem;
+}
+
+.librarian.is-cards .lore-attach-face .card-shelf-item {
+  pointer-events: none;
+}
+
+
+.lore-attach-face {
+  position: relative;
+  display: block;
+  margin: 0 !important;
+  padding: 0 !important;
+  cursor: pointer;
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+  font-weight: 400 !important;
+  color: inherit !important;
+}
+
+.lore-attach-face > input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.lore-attach-face-body {
+  display: block;
+  border-radius: 2px;
+  outline: 1px solid transparent;
+  outline-offset: 2px;
+  transition: outline-color 0.12s ease, box-shadow 0.12s ease;
+}
+
+.lore-attach-face.is-on .lore-attach-face-body {
+  outline-color: var(--accent, #3a4a78);
+  box-shadow: 0 0 0 1px rgba(58, 74, 120, 0.35);
+}
+
+.lore-attach-face.was-on:not(.is-on) .lore-attach-face-body {
+  opacity: 0.55;
+}
+
+.lore-attach-fallback {
+  padding: 0.55rem 0.45rem;
+  background: #2a2824;
+  color: #e8e2d4;
+  border: 1px solid #5a5548;
+  font-size: 11px;
+}
+
+
+
+/* Deck scrollbars — light blotter */
+.librarian.is-cards,
+html[data-sidecar="cards"],
+.librarian.is-cards .librarian-modal-card,
+.librarian.is-cards .lore-attach-list,
+.librarian.is-cards .librarian-stack {
+  scrollbar-width: thin;
+  scrollbar-color: #a89c82 #efe6d0;
+}
+
+.librarian.is-cards *::-webkit-scrollbar,
+html[data-sidecar="cards"] *::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.librarian.is-cards *::-webkit-scrollbar-track,
+html[data-sidecar="cards"] *::-webkit-scrollbar-track {
+  background: #efe6d0;
+}
+
+.librarian.is-cards *::-webkit-scrollbar-thumb,
+html[data-sidecar="cards"] *::-webkit-scrollbar-thumb {
+  background: #c4baa4;
+  border: 1px solid #a89c82;
+  border-radius: 1px;
+}
+
+.librarian.is-cards *::-webkit-scrollbar-thumb:hover,
+html[data-sidecar="cards"] *::-webkit-scrollbar-thumb:hover {
+  background: #a89c82;
+}
+
+.librarian.is-cards *::-webkit-scrollbar-button,
+html[data-sidecar="cards"] *::-webkit-scrollbar-button {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+.librarian.is-cards *::-webkit-scrollbar-corner,
+html[data-sidecar="cards"] *::-webkit-scrollbar-corner {
+  background: #efe6d0;
+}
+
+.librarian.is-cards .lore-search-pad {
+  display: flex;
+  gap: 0.35rem;
+  margin: 0.35rem 0 0.65rem;
+}
+
+.librarian.is-cards .lore-search-pad input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.35rem 0.5rem;
+  border: 1px solid #c4baa4;
+  background: #f7f1dc;
+  color: #2a2418;
+  font-family: Literata, Georgia, serif;
+  font-size: 13px;
+}
+
+.librarian.is-cards .lore-search-pad input::placeholder {
+  color: #8a7a62;
+}
+
+.librarian.is-cards .lore-search-pad button {
+  padding: 0.35rem 0.7rem;
+  border: 1px solid #8a3030;
+  background: #b4202a;
+  color: #f7f1dc;
+  font-family: "Special Elite", "Courier New", monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.librarian.is-cards article.lore-chip.deck-hit {
+  display: block;
+  margin: 0 0 0.55rem;
+  padding: 0.55rem 0.65rem 0.6rem;
+  background: #f7f1dc;
+  color: #2a2418;
+  border: 1px solid #c4b898;
+  box-shadow: 1px 2px 0 rgba(40, 30, 10, 0.12);
+}
+
+.librarian.is-cards .lore-chip-title {
+  display: block;
+  font-family: "Special Elite", "Courier New", monospace;
+  color: #2a2418;
+  text-decoration: none;
+}
+
+.librarian.is-cards .lore-chip-class,
+.librarian.is-cards .lore-chip-house {
+  display: inline-block;
+  margin-right: 0.45rem;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  color: #6a4a38;
+}
+
+.librarian.is-cards .lore-chip-line {
+  margin: 0.25rem 0 0;
+  font-size: 12px;
+  color: #4a3224;
+}
+
+.librarian.is-cards .lore-chip-pop {
+  display: inline-block;
+  margin-top: 0.3rem;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #8a3030;
+}
+
+.lore-attach-thumb {
+  display: flex;
+  gap: 0;
+  min-height: 6.5rem;
+  background: var(--paper, #f7f1dc);
+  color: var(--ink, #2a2418);
+  border: 1px solid #c4b898;
+  box-shadow:
+    1px 1px 0 #d4cbb4,
+    2px 3px 6px rgba(40, 30, 10, 0.12);
+  overflow: hidden;
+  border-radius: 1px 2px 3px 1px;
+}
+
+.lore-attach-thumb-rail {
+  flex: 0 0 0.28rem;
+  background: var(--card-strip, var(--margin, #c45c4a));
+}
+
+.lore-attach-thumb-body {
+  flex: 1 1 auto;
+  padding: 0.4rem 0.45rem 0.45rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.18rem;
+  min-width: 0;
+}
+
+.lore-attach-thumb-house {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 8px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--mute, #6a6154);
+}
+
+.lore-attach-thumb strong {
+  display: block;
+  font-family: Literata, Georgia, serif;
+  font-size: 12px;
+  line-height: 1.25;
+  color: var(--ink, #2a2418);
+  font-weight: 600;
+}
+
+.lore-attach-thumb em {
+  display: block;
+  margin: 0;
+  font-style: normal;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 8px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--stamp, #8a5a32);
+}
+
+.lore-attach-thumb-maker,
+.lore-attach-thumb-line {
+  display: block;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 9px;
+  color: var(--mute, #6a6154);
+  line-height: 1.3;
+}
+
+.lore-attach-thumb-line {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Deck attach dialog — same light blotter cabinet as the shelf */
+.librarian.is-cards .librarian-modal {
+  background: rgba(58, 50, 38, 0.28);
+}
+
+.librarian.is-cards .librarian-modal-card {
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(255, 248, 230, 0.35), transparent 55%),
+    linear-gradient(180deg, #efe6d0 0%, var(--paper, #f7f1dc) 55%, #e4d9c0 100%);
+  color: var(--ink, #2a2418);
+  border: 1px solid #a89c82;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 248, 230, 0.35),
+    2px 3px 0 rgba(58, 50, 38, 0.18);
+}
+
+.librarian.is-cards .librarian-modal-card > strong {
+  color: #3a3226;
+  font-family: "Special Elite", "Courier New", monospace;
+  letter-spacing: 0.14em;
+}
+
+.librarian.is-cards .librarian-modal-card .librarian-onto,
+.librarian.is-cards .librarian-modal-card .lore-attach-count,
+.librarian.is-cards .librarian-modal-card .librarian-empty,
+.librarian.is-cards .librarian-modal-card .lore-attach-loading {
+  color: var(--mute, #6a6154);
+  font-family: "IBM Plex Mono", "Courier New", monospace;
+}
+
+.librarian.is-cards .lore-attach-filters {
+  border-bottom-color: rgba(58, 50, 38, 0.2);
+}
+
+.librarian.is-cards .lore-attach-field {
+  color: var(--mute, #6a6154) !important;
+  font-family: "IBM Plex Mono", "Courier New", monospace !important;
+}
+
+.librarian.is-cards .lore-attach-filters select,
+.librarian.is-cards .lore-attach-filters input {
+  background: var(--paper, #f7f1dc);
+  color: var(--ink, #2a2418);
+  border: 1px solid #b7ae9c;
+  border-radius: 1px;
+  font-family: "IBM Plex Mono", "Courier New", monospace;
+  padding: 0.28rem 0.35rem;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+
+.librarian.is-cards .lore-attach-filters select:focus,
+.librarian.is-cards .lore-attach-filters input:focus {
+  outline: 1px solid #8a5a32;
+  border-color: #8a5a32;
+}
+
+.librarian.is-cards .librarian-modal-actions button {
+  background: var(--paper, #f7f1dc);
+  color: var(--ink, #2a2418);
+  border: 1px solid #a89c82;
+  font-family: "IBM Plex Mono", monospace;
+}
+
+.librarian.is-cards .librarian-modal-actions button:hover {
+  background: #efe6d0;
+}
+
+.librarian.is-cards .lore-attach-face.is-on .lore-attach-face-body {
+  outline-color: var(--margin, #c45c4a);
+  box-shadow: 0 0 0 1px rgba(196, 92, 74, 0.35);
+}
+
+.librarian.is-cards .lore-attach-loading {
+  margin: 1.2rem 0.2rem;
+  padding: 0.85rem 0.6rem;
+  text-align: center;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border: 1px dashed #b7ae9c;
+  background: rgba(255, 248, 230, 0.45);
+}
+
+.librarian.is-cards .lore-attach-loading::after {
+  content: "";
+  display: inline-block;
+  width: 0.55rem;
+  height: 0.55rem;
+  margin-left: 0.45rem;
+  border: 1.5px solid #b7ae9c;
+  border-top-color: #8a5a32;
+  border-radius: 50%;
+  vertical-align: -1px;
+  animation: lore-attach-spin 0.7s linear infinite;
+}
+
+@keyframes lore-attach-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+
+.librarian-modal {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  background: rgba(20, 16, 12, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem 0.4rem;
+}
+
+.librarian-modal[hidden] {
+  display: none;
+}
+
+.librarian-modal-card {
+  width: 100%;
+  max-height: calc(100% - 0.5rem);
+  overflow: auto;
+  background: var(--slip);
+  border: 1px solid #6a4030;
+  box-shadow:
+    1px 1px 0 #00000055,
+    2px 2px 0 #00000022;
+  padding: 0.55rem 0.55rem 0.5rem;
+  color: var(--ink);
+}
+
+.librarian-modal-card strong {
+  display: block;
+  font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-size: 12px;
+  margin: 0 0 0.45rem;
+}
+
+.librarian-modal-card label {
+  display: block;
+  font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--rule);
+  margin: 0.35rem 0 0.12rem;
+}
+
+.librarian-modal-card select,
+.librarian-modal-card input,
+.librarian-modal-card textarea {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.catalog-check {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 11px;
+}
+
+.catalog-check input {
+  width: auto;
+}
+
+.librarian-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.35rem;
+  margin-top: 0.55rem;
+}
+
+.librarian-modal-actions button {
+  font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border: 1px solid #6a4030;
+  background: var(--slip);
+  color: var(--ink);
+  padding: 0.2rem 0.5rem;
+  cursor: pointer;
+}
+
+.catalog-onto {
+  display: flex;
+  gap: 0.3rem;
+  padding: 0 0.55rem 0.35rem;
+}
+
+.catalog-onto-btn {
+  font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  border: 1px solid #8a6a38;
+  background: transparent;
+  color: var(--ink);
+  padding: 0.1rem 0.4rem;
+  cursor: pointer;
+}
+
+.catalog-onto-btn.is-on {
+  background: var(--slip);
+}
+
+.catalog-onto.is-here-shell [data-catalog-onto="page"] {
+  display: none;
+}
+
+.catalog-bag {
+  margin: 0 0 0.7rem;
+  padding: 0.35rem 0.45rem 0.2rem;
+  border: 1px dotted transparent;
+}
+
+.catalog-bag.is-shell {
+  background: rgba(0, 0, 0, 0.06);
+  border-color: #8a6a3844;
+}
+
+.catalog-bag.is-on {
+  border-color: #8a6a38;
+}
+
+.catalog-bag > .catalog-head {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+
+/* CARDS — thin read-only lore shelf. Traveler dress, scaled for desk/sidecar.
+   Card BODY look lives on .lorecard house lookbooks (lorecard.css); do NOT set --lc-* here.
+   Strip hue is per-card (inline --card-strip), not this chrome. */
+.librarian.is-cards {
+  --mute: #6a6154;
+  --line: #b7ae9c;
+  --accent: #3a4a78;
+  --margin: #c45c4a;
+  /* do NOT set --card-strip / --lc-paper here — house class on each .lorecard must win */
+  --blotter: #c4baa4;
+  --booth: #3a3226;
+  --rule: #b7ae9c;
+  --stamp: #8a5a32;
+  font-family: Literata, Georgia, "Times New Roman", serif;
+  color: var(--ink);
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(255, 248, 230, 0.22), transparent 48%),
+    linear-gradient(180deg, #d2c8b0 0%, var(--blotter) 42%, #b4aa92 100%);
+  box-shadow: inset 0 0 0 1px #a89c82;
+}
+
+.librarian.is-cards .librarian-head {
+  color: #3a3226;
+  border-bottom: 1px solid rgba(58, 50, 38, 0.28);
+  font-family: "Special Elite", "Courier New", monospace;
+  letter-spacing: 0.12em;
+}
+
+.librarian.is-cards .librarian-head strong::after {
+  content: "";
+}
+
+.librarian.is-cards .librarian-count,
+.librarian.is-cards .librarian-path,
+.librarian.is-cards .librarian-hint,
+.librarian.is-cards .librarian-status,
+.librarian.is-cards .librarian-kicker {
+  color: var(--mute);
+  font-family: "IBM Plex Mono", "Courier New", monospace;
+}
+
+.librarian.is-cards .librarian-kicker {
+  letter-spacing: 0.18em;
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  color: var(--card-strip, var(--margin));
+}
+
+.librarian.is-cards .librarian-composer {
+  background: transparent;
+  border-bottom: 1px solid rgba(58, 50, 38, 0.18);
+}
+
+.librarian.is-cards .librarian-stack {
+  padding: 0.45rem 0.55rem 0.85rem;
+  overflow: auto;
+}
+
+.librarian.is-cards .librarian-empty {
+  color: var(--mute);
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 11px;
+  background: transparent;
+  border: 0;
+}
+
+.librarian.is-cards .card-shelf {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(11.5rem, 1fr));
+  gap: 0.65rem 0.55rem;
+  align-items: start;
+}
+
+.librarian.is-cards .card-shelf-item {
+  margin: 0;
+  min-width: 0;
+}
+
+/* Compact traveler card inside the shelf (not giant single papers). */
+.librarian.is-cards .lorecard {
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 9.5rem;
+  margin: 0;
+  padding: 0.72rem 0.75rem 1.35rem 0.8rem;
+  /* size/layout only — body paper/ink from lorecard.css house lookbook */
+  box-shadow:
+    1px 1px 0 #d4cbb4,
+    2px 3px 6px rgba(40, 30, 10, 0.14),
+    0 0 0 1px #c4b898;
+  border-radius: 1px 2px 3px 1px;
+  font-size: 0.82rem;
+}
+
+
+.librarian.is-cards .lorecard.house-charlie {
+  box-shadow:
+    1px 1px 0 #2a1e08,
+    2px 3px 6px rgba(0, 0, 0, 0.4),
+    0 0 0 1px #3a2a0c;
+}
+
+.librarian.is-cards .lorecard::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 0.28rem;
+  background: var(--card-strip, var(--lc-margin, #c45c4a));
+}
+
+.librarian.is-cards .lorecard::after {
+  content: "";
+  position: absolute;
+  bottom: 0.36rem;
+  left: 50%;
+  width: 0.55rem;
+  height: 0.55rem;
+  margin-left: -0.275rem;
+  border-radius: 50%;
+  background: var(--blotter);
+  box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.22);
+}
+
+.librarian.is-cards .lorecard > :first-child {
+  margin-top: 0.1rem;
+}
+
+.librarian.is-cards .lorecard p {
+  margin: 0;
+  padding: 0 0 0.08rem;
+  line-height: 1.35;
+}
+
+.librarian.is-cards .lorecard p:empty {
+  display: none;
+}
+
+.librarian.is-cards .lorecard .kicker {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.58rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--card-strip, var(--margin));
+}
+
+.librarian.is-cards .lorecard .made,
+.librarian.is-cards .lorecard .house {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.52rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--mute);
+}
+
+.librarian.is-cards .lorecard h1 {
+  margin: 0.1rem 0 0.25rem;
+  padding: 0;
+  font-family: "Special Elite", "Courier New", monospace;
+  font-size: 0.98rem;
+  font-weight: 400;
+  line-height: 1.2rem;
+  color: var(--ink);
+}
+
+.librarian.is-cards .lorecard .line {
+  font-family: Literata, Georgia, serif;
+  font-style: italic;
+  font-size: 0.82rem;
+  min-height: 2.1rem;
+}
+
+.librarian.is-cards .lorecard .id {
+  position: absolute;
+  right: 0.5rem;
+  bottom: 0.3rem;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.04em;
+  color: var(--mute);
+}
+
+.librarian.is-cards .lorecard.has-back {
+  padding-bottom: 0.85rem;
+}
+
+.librarian.is-cards .lorecard.has-back .id {
+  display: none;
+}
+
+.librarian.is-cards .lorecard .card-back {
+  margin: 0.55rem 0 0;
+  padding: 0.55rem 0 0.15rem;
+  border-top: 1px solid var(--line);
+}
+
+.librarian.is-cards .lorecard .card-meta-row {
+  display: grid;
+  grid-template-columns: 6.5rem 1fr;
+  gap: 0.28rem 0.55rem;
+  margin: 0;
+  padding: 0.18rem 0;
+  align-items: baseline;
+}
+
+.librarian.is-cards .lorecard .card-back dt,
+.librarian.is-cards .lorecard .card-back dd {
+  margin: 0;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.78rem;
+  line-height: 1.35;
+  color: var(--mute);
+}
+
+.librarian.is-cards .lorecard .card-back dd {
+  color: var(--ink);
+  word-break: break-word;
+}
+
+.librarian.is-cards .lorecard .card-back a.card-meta-crate-link,
+.librarian.is-cards .lorecard .card-back a.card-meta-crate-id {
+  color: var(--card-strip, var(--margin, #8a5a32));
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+.librarian.is-cards .lorecard .card-back a.card-meta-crate-id code {
+  font-size: 0.72rem;
+  letter-spacing: 0.02em;
+}
+
+.librarian.is-cards .card-shelf-item.is-open .lorecard {
+  min-height: 0;
+  font-size: 0.92rem;
+  padding: 0.85rem 0.9rem 1.2rem 0.95rem;
+}
+
+
+/* Face first — click opens the full shelf (meta / back). */
+.librarian.is-cards .card-shelf-item {
+  cursor: pointer;
+}
+
+.librarian.is-cards .card-shelf-item:focus-visible {
+  outline: 2px solid var(--card-strip, var(--margin));
+  outline-offset: 2px;
+}
+
+.librarian.is-cards .card-shelf-item .lorecard .card-back,
+.librarian.is-cards .card-shelf-item .lorecard .edges,
+.librarian.is-cards .card-shelf-item .lorecard .lore-edges,
+.librarian.is-cards .card-shelf-item .lorecard .from,
+.librarian.is-cards .card-shelf-item .lorecard .id,
+.librarian.is-cards .card-shelf-item .lorecard .cite,
+.librarian.is-cards .card-shelf-item .lorecard .foot {
+  display: none !important;
+}
+
+.librarian.is-cards .card-shelf-item.is-open {
+  grid-column: 1 / -1;
+}
+
+.librarian.is-cards .card-shelf-item.is-open .lorecard .card-back {
+  display: block !important;
+}
+
+.librarian.is-cards .card-shelf-item.is-open .lorecard .edges,
+.librarian.is-cards .card-shelf-item.is-open .lorecard .lore-edges,
+.librarian.is-cards .card-shelf-item.is-open .lorecard .from,
+.librarian.is-cards .card-shelf-item.is-open .lorecard .id,
+.librarian.is-cards .card-shelf-item.is-open .lorecard .cite,
+.librarian.is-cards .card-shelf-item.is-open .lorecard .foot {
+  display: block !important;
+}
+
+.librarian.is-cards .card-shelf-item.is-open .lorecard .card-meta-row {
+  display: grid !important;
+}
+
+html[data-sidecar="cards"] .librarian.is-cards {
+  flex-basis: auto !important;
+  width: auto !important;
+  max-width: none !important;
+}
+
+html[data-sidecar="cards"] .librarian.is-cards .card-shelf {
+  grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
+  gap: 0.85rem 0.75rem;
+  padding: 0.2rem;
+}
+
+@media (max-width: 1024px) {
+  .librarian.is-cards .card-shelf {
+    grid-template-columns: repeat(auto-fill, minmax(10.5rem, 1fr));
+  }
+}
+
+@media (max-width: 800px) {
+  .librarian.is-cards .card-shelf {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* README BIOS CodeMirror — color only; do NOT fight CM gutter layout */
+.librarian.is-readme .readme-pane .CodeMirror,
+.librarian.is-readme .CodeMirror {
+  width: 100%;
+  border: 1px solid #1e2a44;
+  border-left: 3px solid #55ffff99;
+  border-radius: 0 0 2px 2px;
+  background: #0b1020 !important;
+  color: #e8ecf4;
+  font-family: "IBM Plex Mono", "Share Tech Mono", "Courier New", monospace;
+  font-size: 12px;
+  line-height: 1.45;
+  box-shadow: none;
+}
+.librarian.is-readme .readme-pane.is-yaml .CodeMirror {
+  background: #0e1424 !important;
+  border-left-color: #c080ff99;
+}
+.librarian.is-readme .CodeMirror-scroll {
+  min-height: 8rem;
+}
+.librarian.is-readme .CodeMirror-gutters {
+  background: #070b16 !important;
+  border-right: 1px solid #1c2740;
+}
+.librarian.is-readme .readme-pane.is-yaml .CodeMirror-gutters {
+  background: #0a0e1a !important;
+  border-right-color: #3a2a55;
+}
+.librarian.is-readme .CodeMirror-linenumber {
+  color: #4a5670;
+  font-variant-numeric: tabular-nums;
+  padding: 0 0.4rem 0 0.2rem;
+}
+.librarian.is-readme .CodeMirror-cursor {
+  border-left: 2px solid #ffff55 !important;
+}
+.librarian.is-readme .CodeMirror-selected,
+.librarian.is-readme .CodeMirror-focused .CodeMirror-selected {
+  background: rgba(85, 255, 255, 0.22) !important;
+}
+.librarian.is-readme .CodeMirror-focused {
+  border-color: #55ffff;
+  outline: none;
+}
+.librarian.is-readme .readme-pane.is-yaml .CodeMirror-focused {
+  border-color: #c080ff;
+}
+.librarian.is-readme .cm-s-material-darker.CodeMirror {
+  background: #0b1020 !important;
+}
+.librarian.is-readme .readme-pane.is-yaml .cm-s-material-darker.CodeMirror {
+  background: #0e1424 !important;
+}
+.librarian.is-readme .cm-s-material-darker .CodeMirror-gutters {
+  background: #070b16 !important;
+  border-right: 1px solid #1c2740;
+}
+.librarian.is-readme textarea.librarian-letter[style*="display: none"],
+.librarian.is-readme textarea.readme-headers[style*="display: none"],
+.librarian.is-readme textarea.librarian-leaf[style*="display: none"] {
+  border: 0 !important;
+  box-shadow: none !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+.librarian.is-readme .readme-pane-bar + .CodeMirror,
+.librarian.is-readme .readme-pane-bar + textarea {
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+}
+
+/* README BIOS — markdown / token glance (Cursor-ish) */
+.librarian.is-readme .cm-s-material-darker .cm-header {
+  font-weight: 700;
+}
+.librarian.is-readme .cm-s-material-darker .cm-header-1 { color: #e06c75; font-size: 1.15em; }
+.librarian.is-readme .cm-s-material-darker .cm-header-2 { color: #e5c07b; font-size: 1.08em; }
+.librarian.is-readme .cm-s-material-darker .cm-header-3 { color: #98c379; }
+.librarian.is-readme .cm-s-material-darker .cm-header-4 { color: #56b6c2; }
+.librarian.is-readme .cm-s-material-darker .cm-header-5 { color: #c678dd; }
+.librarian.is-readme .cm-s-material-darker .cm-header-6 { color: #7f8aa3; }
+.librarian.is-readme .cm-s-material-darker .cm-formatting-header {
+  opacity: 0.55;
+  font-weight: 600;
+}
+.librarian.is-readme .cm-s-material-darker .cm-strong { color: #d19a66; font-weight: 700; }
+.librarian.is-readme .cm-s-material-darker .cm-em { color: #c678dd; font-style: italic; }
+.librarian.is-readme .cm-s-material-darker .cm-link { color: #61afef; text-decoration: underline; text-underline-offset: 2px; }
+.librarian.is-readme .cm-s-material-darker .cm-url { color: #56b6c2; }
+.librarian.is-readme .cm-s-material-darker .cm-quote { color: #7f8aa3; font-style: italic; }
+.librarian.is-readme .cm-s-material-darker .cm-hr,
+.librarian.is-readme .cm-s-material-darker .cm-formatting-hr {
+  color: #ffff55;
+  font-weight: 400;
+}
+.librarian.is-readme .cm-s-material-darker .cm-formatting-list,
+.librarian.is-readme .cm-s-material-darker .cm-formatting-quote,
+.librarian.is-readme .cm-s-material-darker .cm-formatting-strong,
+.librarian.is-readme .cm-s-material-darker .cm-formatting-em,
+.librarian.is-readme .cm-s-material-darker .cm-formatting-link {
+  color: #5c6a84;
+}
+/* fenced / inline code (markdown mode uses comment for code) */
+.librarian.is-readme .cm-s-material-darker .cm-comment {
+  color: #e5c07b;
+  background: rgba(229, 192, 123, 0.12);
+  border-radius: 2px;
+  font-family: "IBM Plex Mono", "Share Tech Mono", "Courier New", monospace;
+}
+/* PocketGo {{tokens}} */
+.librarian.is-readme .cm-s-material-darker .cm-pg-token {
+  color: #ff55ff;
+  background: rgba(255, 85, 255, 0.14);
+  border-radius: 2px;
+  font-weight: 600;
+  font-family: "IBM Plex Mono", "Share Tech Mono", "Courier New", monospace;
+}
+/* [[wiki]] doors */
+.librarian.is-readme .cm-s-material-darker .cm-pg-wiki {
+  color: #55ffff;
+  background: rgba(85, 255, 255, 0.10);
+  border-radius: 2px;
+  font-weight: 600;
+}
+/* #hashtags */
+.librarian.is-readme .cm-s-material-darker .cm-pg-hash {
+  color: #98c379;
+  font-weight: 600;
+}
+
+/* dress / div / span tokens — lane next to insert magenta */
+.librarian.is-readme .cm-s-material-darker .cm-pg-token-dress {
+  color: #ffb86c;
+  background: rgba(255, 184, 108, 0.14);
+  border-radius: 2px;
+  font-weight: 600;
+  font-family: "IBM Plex Mono", "Share Tech Mono", "Courier New", monospace;
+}
+
+/* BIOS panes: markdown grows with sidecar; headers stay shorter */
+.librarian.is-readme #readmePage {
+  gap: 0.45rem;
+}
+.librarian.is-readme #readmeRoom {
+  flex: 1 1 auto;
+  min-height: 0;
+}
+.librarian.is-readme .readme-pane.is-yaml {
+  flex: 0 1 30%;
+  min-height: 5.5rem;
+  max-height: 38%;
+}
+.librarian.is-readme .readme-pane.is-md {
+  flex: 1 1 auto;
+  min-height: 10rem;
+}
+.librarian.is-readme #readmeRoom .readme-pane.is-md {
+  flex: 1 1 auto;
+  min-height: 0;
+  height: 100%;
+}
+.librarian.is-readme .readme-pane .CodeMirror {
+  flex: 1 1 auto;
+  min-height: 0;
+}
+.librarian.is-readme .readme-clay-tabs:not([hidden]) {
+  margin: 0 0 0.25rem;
+}
+.librarian.is-readme .readme-clay-tabs .readme-tab {
+  text-transform: lowercase;
+}
+
+/* BIOS chrome — one identity row, grouped actions */
+.librarian.is-readme .librarian-head.bios-id {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 0.35rem 0.55rem;
+  box-sizing: border-box;
+  margin: 0.25rem 0.45rem 0;
+  padding: 0.35rem 0.45rem;
+  border: 1px solid #ffffff;
+  border-bottom: 1px solid #ffffff;
+  background: #000088;
+}
+.librarian.is-readme .librarian-head.bios-id strong {
+  letter-spacing: 0.16em;
+  font-size: 11px;
+  color: #ffff55;
+  flex: 0 0 auto;
+  cursor: pointer;
+}
+.librarian.is-readme .librarian-head.bios-id .librarian-path {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 11px;
+  color: #ffff55;
+  letter-spacing: 0.08em;
+}
+.librarian.is-readme .librarian-head.bios-id .tagbay-crate {
+  flex: 0 1 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin-left: auto;
+  max-width: 55%;
+  min-width: 0;
+  padding: 0;
+  font-size: 9px;
+  opacity: 0.85;
+}
+.librarian.is-readme .librarian-head.bios-id .tagbay-crate .tagbay-copy {
+  margin-left: 0;
+}
+.librarian.is-readme .librarian-head.bios-id .tagbay-copy[data-refresh] {
+  flex: 0 0 auto;
+  margin-left: 0;
+}
+.librarian.is-readme .librarian-head.bios-id .tagbay-crate-id {
+  max-width: 9rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.librarian.is-readme .librarian-head.bios-id .tagbay-copy[data-refresh],
+.librarian.is-readme .librarian-head.bios-id .librarian-pop {
+  flex: 0 0 auto;
+  margin-left: 0;
+}
+.librarian.is-readme .librarian-kicker {
+  display: none !important;
+}
+.librarian.is-readme .bios-actions {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 0.35rem 0.55rem;
+  flex: 0 0 auto;
+  padding: 0.25rem 0 0;
+  border-top: 1px solid #1e2a44;
+  margin: 0.2rem 0 0;
+}
+.librarian.is-readme .bios-act-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+.librarian.is-readme .bios-act-group + .bios-act-group {
+  padding-left: 0.65rem;
+  border-left: 1px solid #2a3550;
+}
+.librarian.is-readme .bios-act-primary .librarian-store {
+  background: #12203a;
+  border-color: #55ffff;
+  color: #55ffff;
+}
+
+
+.librarian.is-readme .bios-act-lore .librarian-store {
+  border-color: #c080ff66;
+  color: #e0b0ff;
+}
+.librarian.is-readme .readme-tabs {
+  margin: 0.15rem 0 0.35rem;
+}
+
+/* BIOS three doors: room letter · shell · paper */
+.librarian.is-readme .bios-doors {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  margin: 0.05rem 0 0.25rem;
+  padding: 0.1rem 0 0.25rem;
+  border-bottom: 1px solid #1e2a44;
+  flex: 0 0 auto;
+}
+.librarian.is-readme .bios-doors .readme-tab {
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: lowercase;
+  padding: 0.28rem 0.55rem;
+  border: 1px solid #2a3550;
+  background: #0a1020;
+  color: #8a96b0;
+}
+.librarian.is-readme .bios-doors .readme-tab.is-on {
+  color: #0b1020;
+  background: #55ffff;
+  border-color: #55ffff;
+  font-weight: 700;
+}
+.librarian.is-readme .bios-doors .readme-tab[data-readme-door="shell"].is-on {
+  background: #c080ff;
+  border-color: #c080ff;
+  color: #0b1020;
+}
+.librarian.is-readme .bios-doors .readme-tab[data-readme-door="paper"].is-on,
+.librarian.is-readme .bios-doors .readme-tab[data-readme-door="note"].is-on {
+  background: #ffff55;
+  border-color: #ffff55;
+  color: #0b1020;
+}
+.librarian.is-readme .bios-doors .readme-tab[data-readme-door="room"].is-on {
+  background: #55ffff;
+  border-color: #55ffff;
+}
+
+/* BIOS coat / css door */
+.librarian.is-readme .bios-doors .readme-tab[data-readme-door="coat"].is-on {
+  background: #98c379;
+  border-color: #98c379;
+  color: #0b1020;
+}
+.librarian.is-readme .readme-pane.is-css .readme-pane-bar {
+  color: #98c379;
+}
+.librarian.is-readme .readme-pane.is-css .CodeMirror {
+  border-left-color: #98c37999;
+}
+.librarian.is-readme #readmeCoatPane {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+  position: relative;
+  overflow: hidden;
+}
+.librarian.is-readme #readmeCoatPane[hidden] {
+  display: none !important;
+  visibility: hidden !important;
+  height: 0 !important;
+  max-height: 0 !important;
+  overflow: hidden !important;
+  flex: 0 0 0 !important;
+  pointer-events: none !important;
+}
+.librarian.is-readme #readmeCoatPane[hidden] .CodeMirror,
+.librarian.is-readme #readmeCoatPane[hidden] .readme-pane {
+  display: none !important;
+}
+.librarian.is-readme #readmeCoatPane .readme-pane.is-css {
+  flex: 1 1 auto;
+  min-height: 0;
+  height: 100%;
+  overflow: hidden;
+}
+.librarian.is-readme #readmeRoom[hidden],
+.librarian.is-readme #readmePage[hidden] {
+  display: none !important;
+}
+.librarian.is-readme #readmeRoom[hidden] .CodeMirror,
+.librarian.is-readme #readmePage[hidden] .CodeMirror {
+  display: none !important;
+}
+
+/* coat leak hard stop */
+.librarian.is-readme #readmeCoatPane:not([hidden]) {
+  z-index: 2;
+}
+.librarian.is-readme .readme-pane.is-css .CodeMirror {
+  position: relative !important;
+  max-height: 100%;
+}
+
+/* room letter view (rendered) */
+.librarian.is-readme .readme-pane-bar {
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+.librarian.is-readme .readme-pane-bar .readme-letter-edit {
+  margin-left: auto;
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 0.15rem 0.45rem;
+  border: 1px solid #2a3550;
+  background: #0a1020;
+  color: #55ffff;
+  cursor: pointer;
+}
+.librarian.is-readme .readme-pane-bar .readme-letter-edit:hover {
+  border-color: #55ffff;
+}
+.librarian.is-readme .readme-letter-view {
+  flex: 1 1 auto;
+  align-self: stretch;
+  min-height: 0;
+  height: auto;
+  overflow: auto;
+  padding: 0.55rem 0.7rem 0.7rem;
+  background: #0000aa;
+  color: #ffffff;
+  /* letter print — readable serif for screen + paper */
+  font-family: var(--letter-font, var(--font-bitter), Georgia, serif);
+  font-size: 11pt;
+  font-weight: 400;
+  line-height: 1.55;
+  letter-spacing: 0.01em;
+  border: 1px solid #ffffff55;
+  border-top: none;
+  box-shadow: none;
+  scrollbar-width: thin;
+  scrollbar-color: #55ffff #000088;
+}
+.librarian.is-readme .readme-letter-view[hidden] {
+  display: none !important;
+}
+.librarian.is-readme .readme-pane.is-letter.is-printout {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+  height: 100%;
+}
+.librarian.is-readme .readme-pane.is-letter.is-editing {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+  height: 100%;
+}
+.librarian.is-readme .readme-pane.is-letter.is-editing .CodeMirror {
+  flex: 1 1 auto;
+  min-height: 22rem;
+  height: auto !important;
+}
+
+.librarian.is-readme .readme-pane.is-letter.is-printout textarea.librarian-leaf,
+.librarian.is-readme .readme-pane.is-letter.is-printout .CodeMirror {
+  display: none !important;
+  height: 0 !important;
+  min-height: 0 !important;
+  border: none !important;
+  overflow: hidden !important;
+}
+.librarian.is-readme .readme-pane.is-letter.is-editing .readme-letter-view {
+  display: none !important;
+}
+.librarian.is-readme .readme-pane-bar .readme-letter-edit[data-letter-edit],
+.librarian.is-readme .readme-pane-bar .readme-letter-edit[data-letter-cancel] {
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+.librarian.is-readme .readme-letter-view h1,
+.librarian.is-readme .readme-letter-view h2,
+.librarian.is-readme .readme-letter-view h3,
+.librarian.is-readme .readme-letter-view h4,
+.librarian.is-readme .readme-letter-view h5,
+.librarian.is-readme .readme-letter-view h6 {
+  font-family: inherit;
+  font-weight: 600;
+  line-height: 1.3;
+  text-shadow: none;
+  text-transform: none;
+  margin: 0.65rem 0 0.2rem;
+}
+.librarian.is-readme .readme-letter-view h1 {
+  font-size: 1.35em;
+  letter-spacing: 0.02em;
+  color: #ffffff;
+  margin-top: 0.85rem;
+  margin-bottom: 0.3rem;
+  border-bottom: 1px solid #ffffff44;
+  padding-bottom: 0.2rem;
+}
+.librarian.is-readme .readme-letter-view h2 {
+  font-size: 1.2em;
+  letter-spacing: 0.015em;
+  color: #ffff55;
+  margin-top: 0.75rem;
+}
+.librarian.is-readme .readme-letter-view h3 {
+  font-size: 1.1em;
+  letter-spacing: 0.01em;
+  color: #55ffff;
+  margin-top: 0.65rem;
+}
+.librarian.is-readme .readme-letter-view h4 {
+  font-size: 1.05em;
+  letter-spacing: 0.01em;
+  color: #cccccc;
+  margin-top: 0.55rem;
+}
+.librarian.is-readme .readme-letter-view h5 {
+  font-size: 1em;
+  letter-spacing: 0.01em;
+  color: #bbbbbb;
+  margin-top: 0.5rem;
+}
+.librarian.is-readme .readme-letter-view h6 {
+  font-size: 0.95em;
+  letter-spacing: 0.01em;
+  color: #aaaaaa;
+  margin-top: 0.45rem;
+}
+.librarian.is-readme .readme-letter-view h1:first-child,
+.librarian.is-readme .readme-letter-view h2:first-child,
+.librarian.is-readme .readme-letter-view h3:first-child {
+  margin-top: 0.15rem;
+}
+.librarian.is-readme .readme-letter-view p {
+  margin: 0 0 0.45rem;
+  white-space: pre-wrap;
+  color: #ffffff;
+}
+.librarian.is-readme .readme-letter-view p.md-gap,
+.librarian.is-readme .readme-letter-view .md-gap {
+  display: block;
+  height: 0.55em;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  line-height: 0;
+  overflow: hidden;
+}
+.librarian.is-readme .readme-letter-view ul,
+.librarian.is-readme .readme-letter-view ol {
+  margin: 0 0 0.45rem 0;
+  padding-left: 1.4em;
+  list-style-position: outside;
+  color: #eeeeee;
+}
+.librarian.is-readme .readme-letter-view li {
+  margin: 0.08rem 0;
+  padding-left: 0.15em;
+}
+.librarian.is-readme .readme-letter-view code {
+  font-family: inherit;
+  font-size: 0.95em;
+  font-weight: 400;
+  color: #ffff55;
+  background: #000088;
+  padding: 0.02rem 0.2rem;
+  border: 1px solid #ffffff33;
+}
+.librarian.is-readme .readme-letter-view pre {
+  background: #000088;
+  border: 1px solid #ffffff44;
+  padding: 0.4rem 0.5rem;
+  overflow: auto;
+  font-size: 10.5px;
+  letter-spacing: 0.02em;
+  margin: 0 0 0.5rem;
+  white-space: pre-wrap;
+  color: #eeeeee;
+}
+.librarian.is-readme .readme-letter-view a {
+  color: #ffff55;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.librarian.is-readme .readme-letter-view strong {
+  font-weight: 400;
+  color: #ffff55;
+}
+.librarian.is-readme .readme-letter-view em {
+  font-style: normal;
+  color: #55ffff;
+}
+.librarian.is-readme .readme-letter-view hr {
+  border: none;
+  border-top: 1px solid #ffffff44;
+  margin: 0.55rem 0;
+}
+.librarian.is-readme .readme-letter-view table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0.35rem 0 0.55rem;
+  font-size: 10.5px;
+  letter-spacing: 0.02em;
+}
+.librarian.is-readme .readme-letter-view th,
+.librarian.is-readme .readme-letter-view td {
+  border: 1px solid #ffffff33;
+  padding: 0.2rem 0.35rem;
+  text-align: left;
+  vertical-align: top;
+}
+.librarian.is-readme .readme-letter-view th {
+  color: #ffff55;
+  background: #000088;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: none;
+}
+.librarian.is-readme .readme-letter-view td {
+  color: #eeeeee;
+}
+.librarian.is-readme .readme-letter-view blockquote {
+  margin: 0.35rem 0 0.5rem;
+  padding: 0.25rem 0.55rem;
+  border-left: 2px solid #55ffff;
+  color: #cccccc;
+  background: #00008855;
+}
+.librarian.is-readme .readme-letter-view::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+.librarian.is-readme .readme-letter-view::-webkit-scrollbar-track {
+  background: #000088;
+}
+.librarian.is-readme .readme-letter-view::-webkit-scrollbar-thumb {
+  background: #55ffff;
+  border: 1px solid #ffff55;
+}
+.librarian.is-readme .readme-letter-view .readme-letter-empty,
+.librarian.is-readme .readme-letter-view .readme-letter-fallback {
+  opacity: 0.75;
+  white-space: pre-wrap;
+}
+.librarian.is-readme .readme-pane-bar .readme-letter-label {
+  flex: 1 1 auto;
+}
+.librarian.is-readme .readme-pane.is-letter {
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+
+.librarian.is-readme .readme-letter-door-edit {
+  margin-left: 0.35rem;
+  border-color: #55ffff !important;
+  color: #55ffff !important;
+  background: #001a2a !important;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+.librarian.is-readme .readme-letter-door-edit:hover {
+  background: #003040 !important;
+  color: #ffff55 !important;
+  border-color: #ffff55 !important;
+}
+.librarian.is-readme .readme-pane-bar .readme-letter-edit:not([hidden]) {
+  display: inline-block;
+}
+
+
+.librarian.is-readme .readme-pane.is-letter.is-editing .readme-letter-view,
+.librarian.is-readme .readme-pane.is-letter.is-editing #readmeRoomView {
+  display: none !important;
+  height: 0 !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: none !important;
+  overflow: hidden !important;
+  flex: 0 0 0 !important;
+}
+.librarian.is-readme .readme-pane.is-letter.is-editing textarea.librarian-leaf {
+  display: none !important;
+}
+.librarian.is-readme .readme-pane.is-letter.is-printout textarea.librarian-leaf,
+.librarian.is-readme .readme-pane.is-letter.is-printout .CodeMirror {
+  display: none !important;
+  height: 0 !important;
+  min-height: 0 !important;
+  border: none !important;
+  overflow: hidden !important;
+}
+.librarian.is-readme .bios-act-primary .readme-letter-edit-btn {
+  border-color: #55ffff;
+  color: #55ffff;
+}
+.librarian.is-readme .bios-act-primary .readme-letter-edit-btn:hover {
+  border-color: #ffff55;
+  color: #ffff55;
+}
+.librarian.is-readme .bios-act-primary .readme-letter-edit-btn[hidden] {
+  display: none !important;
+}
+
+
+
+.librarian.is-readme .readme-coat-split {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+  overflow: hidden;
+  border: 1px solid #1e2a44;
+  border-top: none;
+}
+.librarian.is-readme .readme-coat-split[data-coat-tab="css"] .readme-coat-palette {
+  display: none !important;
+}
+.librarian.is-readme .readme-coat-split[data-coat-tab="vars"] .readme-coat-editor {
+  display: none !important;
+}
+.librarian.is-readme .readme-coat-palette {
+  flex: 1 1 auto;
+  width: auto;
+  max-width: none;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.4rem;
+  padding: 0.45rem 0.5rem;
+  background: #070b16;
+  overflow: auto;
+  min-height: 0;
+}
+.librarian.is-readme .readme-coat-editor {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  position: relative;
+}
+.librarian.is-readme .readme-coat-editor .CodeMirror {
+  flex: 1 1 auto;
+  height: 100% !important;
+  min-height: 0;
+}
+.librarian.is-readme .readme-coat-editor textarea.librarian-leaf {
+  flex: 1 1 auto;
+  height: 100%;
+  min-height: 0;
+}
+.librarian.is-readme .readme-coat-tabs {
+  margin-left: auto;
+  display: flex;
+  gap: 0.25rem;
+}
+.librarian.is-readme .readme-coat-tab {
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.15rem 0.45rem;
+  border: 1px solid #2a3550;
+  background: #0a1020;
+  color: #8b9bb4;
+  cursor: pointer;
+}
+.librarian.is-readme .readme-coat-tab:hover,
+.librarian.is-readme .readme-coat-tab.is-on {
+  border-color: #55ffff;
+  color: #55ffff;
+}
+.librarian.is-readme .readme-coat-label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.CodeMirror-hints {
+  z-index: 80;
+  background: #0a1020 !important;
+  border: 1px solid #55ffff !important;
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 11px;
+}
+.CodeMirror-hint {
+  color: #c8d0e0 !important;
+  padding: 0.15rem 0.45rem;
+}
+li.CodeMirror-hint-active {
+  background: #1e2a44 !important;
+  color: #55ffff !important;
+}
+.librarian.is-readme .readme-coat-palette[hidden] {
+  display: none !important;
+}
+.librarian.is-readme .readme-coat-palette-label {
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #55ffff;
+  width: 100%;
+}
+.librarian.is-readme .readme-coat-palette-rows {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 0.35rem;
+  width: 100%;
+}
+.librarian.is-readme .readme-coat-swatch {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem;
+  flex: 1 1 16rem;
+  max-width: 22rem;
+  width: auto;
+  box-sizing: border-box;
+  padding: 0.25rem 0.35rem 0.25rem 0.25rem;
+  border: 1px solid #2a3550;
+  background: #0a1020;
+  color: #c8d0e0;
+  font-size: 10px;
+  cursor: default;
+}
+.librarian.is-readme .readme-coat-swatch input[type="color"] {
+  width: 1.35rem;
+  height: 1.35rem;
+  padding: 0;
+  border: 1px solid #ffffff55;
+  background: transparent;
+  cursor: pointer;
+}
+.librarian.is-readme .readme-coat-swatch-name {
+  font-family: "IBM Plex Mono", monospace;
+  color: #ffff55;
+}
+.librarian.is-readme .readme-coat-swatch-hex {
+  font-family: "IBM Plex Mono", monospace;
+  color: #8b9bb4;
+  flex: 1 1 100%;
+  word-break: break-all;
+  font-size: 9px;
+}
+.librarian.is-readme .readme-coat-palette-empty {
+  font-size: 11px;
+  color: #8b9bb4;
+  width: 100%;
+  line-height: 1.4;
+}
+.librarian.is-readme .readme-coat-palette-empty code {
+  color: #55ffff;
+}
+.librarian.is-readme .readme-coat-palette-add {
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.2rem 0.45rem;
+  border: 1px solid #2a3550;
+  background: #0a1020;
+  color: #55ffff;
+  cursor: pointer;
+}
+.librarian.is-readme .readme-coat-palette-add:hover {
+  border-color: #55ffff;
+}
+.librarian.is-readme #readmeCoatPane .readme-pane.is-css {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  height: 100%;
+}
+.librarian.is-readme #readmeCoatPane .readme-pane.is-css > .readme-coat-split {
+  flex: 1 1 auto;
+}
+
+.librarian.is-readme .readme-coat-swatch input[type="range"] {
+  width: 4.2rem;
+  vertical-align: middle;
+  accent-color: #55ffff;
+}
+.librarian.is-readme .readme-coat-swatch-alpha {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 9px;
+  color: #8b9bb4;
+  min-width: 2.2rem;
+}
+
+.librarian.is-readme #readmeHelpPane {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+}
+.librarian.is-readme #readmeHelpPane[hidden] {
+  display: none !important;
+}
+.librarian.is-readme #readmeHelpPane .readme-pane.is-help {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.librarian.is-readme #readmeHelpBar {
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+.librarian.is-readme .readme-help-pages {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  margin-left: auto;
+}
+.librarian.is-readme .readme-help-page {
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.15rem 0.4rem;
+  border: 1px solid #2a3550;
+  background: #0a1020;
+  color: #8b9bb4;
+  cursor: pointer;
+}
+.librarian.is-readme .readme-help-page.is-on,
+.librarian.is-readme .readme-help-page:hover {
+  border-color: #55ffff;
+  color: #55ffff;
+}
+
+.librarian.is-readme {
+  position: relative;
+}
+
+.librarian.is-readme #readmeHostsPane {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  gap: 0.45rem;
+}
+.librarian.is-readme #readmeHostsPane[hidden] {
+  display: none !important;
+}
+.librarian.is-readme .readme-hosts-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  padding: 0.25rem 0.35rem;
+}
+.librarian.is-readme .readme-hosts-select {
+  font: inherit;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  background: #0a1020;
+  color: #c8d4e8;
+  border: 1px solid #2a3550;
+  padding: 0.2rem 0.45rem;
+  min-width: 12rem;
+  max-width: 100%;
+}
+.librarian.is-readme .readme-hosts-select:focus {
+  outline: none;
+  border-color: #55ffff;
+  color: #55ffff;
+}
+.librarian.is-readme #readmeHostsPane .readme-pane.is-hosts-shell {
+  flex: 0 0 auto;
+  max-height: 22%;
+  min-height: 3.5rem;
+  display: flex;
+  flex-direction: column;
+}
+.librarian.is-readme #readmeHostsPane .readme-pane.is-hosts-shell[hidden],
+.librarian.is-readme #readmeHostsPane .readme-pane.is-hosts-roam[hidden] {
+  display: none !important;
+}
+.librarian.is-readme #readmeHostsPane .readme-pane.is-hosts-roam {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding: 0.35rem 0.5rem 0.7rem;
+}
+.librarian.is-readme #readmeHostsPane .readme-hosts-scheme {
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  color: #55ffff;
+  margin: 0 0 0.3rem;
+}
+.librarian.is-readme #readmeHostsPane .is-hosts-roam label {
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #8a9bb8;
+  margin-top: 0.35rem;
+}
+.librarian.is-readme #readmeHostsPane .readme-hosts-disconnect {
+  margin-top: 0.65rem;
+  align-self: flex-start;
+}
+.librarian.is-readme #readmeHostsPane .readme-hosts-roam-hint {
+  font-size: 10px;
+  color: #6e7a90;
+  margin: 0.4rem 0 0;
+}
+.librarian.is-readme #readmeHostsPane .readme-pane.is-hosts-shell .CodeMirror {
+  min-height: 4.2rem;
+  max-height: 8.5rem;
+}
+.librarian.is-readme #readmeHostsPane .readme-pane.is-hosts-shell .CodeMirror-scroll {
+  min-height: 4.2rem;
+  max-height: 8.5rem;
+}
+.librarian.is-readme #readmeHostsPane .readme-pane.is-hosts-letter {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.librarian.is-readme #readmeHostsHeaders {
+  min-height: 3.5rem;
+  background: #000055;
+  color: #aaccff;
+  border: 1px solid #334466;
+}
+
+.librarian.is-readme .readme-hosts-meta-btn {
+  font: inherit;
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  padding: 0.15rem 0.45rem;
+  background: #0a1020;
+  color: #9eb0cc;
+  border: 1px solid #2a3550;
+  cursor: pointer;
+}
+.librarian.is-readme .readme-hosts-meta-btn[aria-pressed="true"] {
+  color: #55ffff;
+  border-color: #55ffff;
+}
+.librarian.is-readme .readme-hosts-select.is-host-off,
+.librarian.is-readme .readme-hosts-select option.is-host-off {
+  color: #667788;
+  opacity: 0.75;
+}
+
+.librarian.is-readme .readme-hosts-fab {
+  margin-right: 0.25rem;
+}
+
+.librarian.is-readme .bios-act-help {
+  margin-left: auto;
+  margin-right: 0.35rem;
+  padding-right: 0.15rem;
+}
+
+
+/* BIOS Crates finder — compact data-sheet chrome */
+.librarian.is-readme #readmeCratesPane {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+  gap: 0.4rem;
+}
+.librarian.is-readme #readmeCratesPane[hidden] {
+  display: none !important;
+}
+.librarian.is-readme .readme-crates-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  padding: 0.25rem 0.35rem;
+  border-bottom: 1px solid #2a3550;
+}
+.librarian.is-readme .readme-crates-mode {
+  flex: 0 0 auto;
+  font-family: "Share Tech Mono", ui-monospace, monospace;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  background: #0a1020;
+  color: #ffff55;
+  border: 1px solid #2a3550;
+  padding: 0.2rem 0.3rem;
+  min-width: 5.4rem;
+  height: 1.7rem;
+  cursor: pointer;
+}
+.librarian.is-readme .readme-crates-mode:focus {
+  outline: none;
+  border-color: #55ffff;
+  color: #ffff55;
+}
+.librarian.is-readme .readme-crates-q {
+  flex: 1 1 12rem;
+  font-family: "Share Tech Mono", ui-monospace, monospace;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  background: #0a1020;
+  color: #ffff55;
+  border: 1px solid #2a3550;
+  padding: 0.25rem 0.5rem;
+  min-width: 8rem;
+}
+.librarian.is-readme .readme-crates-q::placeholder {
+  color: #667788;
+}
+.librarian.is-readme .readme-crates-q:focus {
+  outline: none;
+  border-color: #55ffff;
+  color: #ffff55;
+}
+.librarian.is-readme .readme-crates-results {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  padding: 0.2rem 0.35rem 0.6rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+.librarian.is-readme .readme-crates-empty {
+  margin: 0.6rem 0.2rem;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  color: #8b9bb4;
+}
+.librarian.is-readme .readme-crates-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.55rem;
+  padding: 0.35rem 0.4rem;
+  border: 1px solid #2a3550;
+  background: #070c18;
+}
+.librarian.is-readme .readme-crates-row:hover {
+  border-color: #55ffff;
+}
+.librarian.is-readme .readme-crates-meta {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+.librarian.is-readme .readme-crates-title {
+  font-size: 12px;
+  color: #e8f0ff;
+  letter-spacing: 0.02em;
+  word-break: break-word;
+}
+.librarian.is-readme .readme-crates-pocket {
+  margin-top: 0.12rem;
+  font-size: 10px;
+  color: #8b9bb4;
+  word-break: break-all;
+}
+.librarian.is-readme .readme-crates-id {
+  margin-top: 0.18rem;
+  font-family: "Share Tech Mono", ui-monospace, monospace;
+  font-size: 11px;
+  color: #ffff55;
+  letter-spacing: 0.04em;
+  word-break: break-all;
+}
+.librarian.is-readme .readme-crates-acts {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  flex: 0 0 auto;
+}
+.librarian.is-readme .readme-crates-btn {
+  font: inherit;
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.18rem 0.45rem;
+  background: #0a1020;
+  color: #ffff55;
+  border: 1px solid #ffffff;
+  cursor: pointer;
+}
+.librarian.is-readme .readme-crates-btn:hover {
+  border-color: #55ffff;
+  color: #55ffff;
+}
+.librarian.is-readme .readme-crates-fab {
+  margin-right: 0.25rem;
+}
+.librarian.is-readme .readme-crates-fab {
+  position: static;
+  right: auto;
+  bottom: auto;
+  z-index: auto;
+  font-size: inherit;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: inherit;
+  border: 1px solid #ffffff;
+  background: transparent;
+  color: #ffff55;
+  cursor: pointer;
+  box-shadow: none;
+}
+.librarian.is-readme .readme-crates-fab.is-on,
+.librarian.is-readme .readme-crates-fab[aria-pressed="true"] {
+  border-color: #55ffff;
+  color: #55ffff;
+}
+
+
+
+
+.librarian.is-readme .readme-help-fab,
+.librarian.is-readme .readme-hosts-fab {
+  position: static;
+  right: auto;
+  bottom: auto;
+  z-index: auto;
+  font-size: inherit;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: inherit;
+  border: 1px solid #ffffff;
+  background: transparent;
+  color: #ffff55;
+  cursor: pointer;
+  box-shadow: none;
+}
+.librarian.is-readme .readme-help-fab:hover,
+.librarian.is-readme .readme-help-fab.is-on,
+.librarian.is-readme .readme-hosts-fab:hover,
+.librarian.is-readme .readme-hosts-fab.is-on {
+  border-color: #ffff55;
+  background: #122038;
+  color: #ffff55;
+}
+.librarian.is-readme .readme-help-fab.is-on,
+.librarian.is-readme .readme-hosts-fab.is-on {
+  color: #ffff55;
+  border-color: #55ffff;
+}
+
+.librarian.is-readme .readme-pane.is-letter .CodeMirror,
+.librarian.is-readme .readme-pane.is-letter textarea.librarian-leaf {
+  font-family: var(--font-glass, "Share Tech Mono"), "IBM Plex Mono", "Consolas", monospace !important;
+  font-size: 14px !important;
+  font-weight: 400 !important;
+  line-height: 1.5 !important;
+  background: #0000aa !important;
+  color: #ffffff !important;
+}
+.librarian.is-readme .readme-pane.is-letter .CodeMirror {
+  border-color: #ffffff55 !important;
+}
+.librarian.is-readme .readme-pane.is-letter .CodeMirror pre,
+.librarian.is-readme .readme-pane.is-letter .CodeMirror .CodeMirror-line {
+  font-weight: 400 !important;
+}
+
+
+
+
+
+/* col-resize-grips — drag left edge of docked cabinet/BIOS to resize */
+.librarian .colResize {
+  position: absolute;
+  left: -3px;
+  top: 0;
+  bottom: 0;
+  width: 7px;
+  z-index: 40;
+  cursor: col-resize;
+  background: transparent;
+  -webkit-app-region: no-drag;
+}
+.librarian .colResize:hover,
+.librarian .colResize.is-dragging {
+  background: color-mix(in srgb, #0000cd 35%, transparent);
+}
+html.col-resizing,
+html.col-resizing * {
+  cursor: col-resize !important;
+  user-select: none !important;
+}
+
+
+/* dock order when BIOS + cabinet both open on desk: page | cabinet | BIOS */
+.wwwExplorer_stage > .go-shell { order: 0; }
+.wwwExplorer_stage > .librarian:not(.is-readme) { order: 1; }
+.wwwExplorer_stage > .librarian.is-readme { order: 2; }
+
+
+
+/* Attach lore — clickable chips. Default uses house tokens so Agent is not IO-green. */
+.lore-attach-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+.lore-pick.lore-chip {
+  display: flex !important;
+  flex-direction: row;
+  align-items: stretch;
+  gap: 0;
+  margin: 0;
+  padding: 0.4rem 0.45rem 0.4rem 0.55rem;
+  border: 1px solid var(--line, #c4b898);
+  border-left: 3px solid var(--chip-strip, var(--stamp, #3d6b48));
+  background: var(--paper, #f7f1dc);
+  cursor: pointer;
+  box-sizing: border-box;
+  position: relative;
+}
+.lore-pick.lore-chip input[type="checkbox"] {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+}
+.lore-pick-body {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.18rem;
+}
+.lore-chip-top {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.55rem;
+}
+.lore-pick.lore-chip strong {
+  display: inline;
+  font-size: 0.92rem;
+  line-height: 1.25;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--ink, #243028);
+}
+.lore-pick-meta {
+  display: inline;
+  margin: 0;
+  font-style: normal;
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--mute, #5a6a54);
+  line-height: 1.3;
+}
+.lore-chip-line {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  font-size: 0.78rem;
+  line-height: 1.35;
+  color: var(--mute, #5a6a54);
+  opacity: 0.9;
+}
+.lore-pick.lore-chip.is-checked {
+  border-color: var(--rule, #c4a574);
+  border-left-color: var(--chip-strip, var(--stamp, #3d6b48));
+  background: color-mix(in srgb, var(--paper, #f7f1dc) 88%, var(--rule, #c4a574));
+  box-shadow: inset 0 0 0 1px rgba(196, 165, 116, 0.35);
+}
+.lore-pick.lore-chip.is-checked strong {
+  color: var(--ink, #243028);
+}
+.lore-pick.lore-chip.was-on:not(.is-checked) {
+  opacity: 0.55;
+}
+.lore-pick.lore-chip:hover {
+  border-color: var(--rule, #c4a574);
+  background: #fff8e8;
+}
+
+
+/* Suggest list — house tokens so it is not locked to IO green */
+.librarian-modal-card.has-suggest-host {
+  overflow: visible;
+}
+.librarian-suggest {
+  position: absolute;
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  max-height: 10.5rem;
+  overflow-x: hidden;
+  overflow-y: auto;
+  margin: 0;
+  padding: 0.2rem;
+  box-sizing: border-box;
+  background: var(--paper, #f7f1dc);
+  border: 1px solid var(--line, #c4b898);
+  box-shadow: 0 8px 20px rgba(20, 24, 18, 0.35);
+  scrollbar-width: thin;
+  scrollbar-color: var(--rule, #c4a574) var(--paper, #f7f1dc);
+  pointer-events: auto;
+}
+.librarian-suggest[hidden] {
+  display: none !important;
+}
+.librarian-suggest-item {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  text-align: left;
+  margin: 0;
+  padding: 0.32rem 0.45rem;
+  border: 0;
+  border-radius: 0;
+  background: var(--paper, #f7f1dc);
+  color: var(--ink, #243028);
+  font-family: inherit;
+  font-size: 0.85rem;
+  line-height: 1.3;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  cursor: pointer;
+}
+.librarian-suggest-item + .librarian-suggest-item {
+  border-top: 1px solid var(--line, #c4b898);
+}
+.librarian-suggest-item:hover,
+.librarian-suggest-item.is-on {
+  background: color-mix(in srgb, var(--paper, #f7f1dc) 82%, var(--rule, #c4a574));
+  color: var(--ink, #243028);
+}
+
+/* —— Skyline approved stamp: BIOS top chrome —— */
+.librarian.is-readme .skyline-stamp {
+  position: absolute;
+  right: 10px;
+  top: 6px;
+  bottom: auto;
+  z-index: 6;
+  flex: none;
+  width: 58px;
+  height: 58px;
+  object-fit: contain;
+  pointer-events: none;
+  filter: drop-shadow(0 0 0 1px rgba(255, 255, 255, 0.28));
+  transform: rotate(-9deg);
+  opacity: 0.92;
+}
+/* leave room in the BIOS id bar so refresh/pop aren't under the stamp */
+.librarian.is-readme .librarian-head.bios-id {
+  padding-right: 4.25rem;
+}
+
+.librarian.is-readme .readme-coat-type {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.25rem;
+  padding: 0.35rem 0.4rem;
+  border: 1px solid #1e2a44;
+  background: #0a1020;
+}
+.librarian.is-readme .readme-coat-type .readme-coat-swatch-name {
+  font-size: 9px;
+  letter-spacing: 0.06em;
+  color: #8aa0b8;
+}
+.librarian.is-readme .readme-coat-type-input,
+.librarian.is-readme .readme-coat-font-select {
+  width: 100%;
+  box-sizing: border-box;
+  font-size: 11px;
+  font-family: ui-monospace, Consolas, monospace;
+  color: #e8ecf4;
+  background: #070b16;
+  border: 1px solid #2a3550;
+  padding: 0.2rem 0.35rem;
+}
+.librarian.is-readme .readme-coat-font-select {
+  color: #55ffff;
+}
+.librarian.is-readme .readme-coat-palette-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-top: 0.25rem;
+}
+
+/* BIOS plus bar — collapse file actions when crowded */
+.librarian.is-readme .bios-act-file {
+  position: relative;
+}
+.librarian.is-readme .bios-plus-toggle {
+  border-color: #55ffff66;
+  color: #55ffff;
+  min-width: 1.6rem;
+  font-weight: 700;
+}
+.librarian.is-readme .bios-act-file.is-plus-collapsed .bios-plus-tray {
+  display: none;
+}
+.librarian.is-readme .bios-act-file.is-plus-collapsed:hover .bios-plus-tray,
+.librarian.is-readme .bios-act-file.is-plus-collapsed:focus-within .bios-plus-tray {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem;
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 0.25rem);
+  z-index: 40;
+  padding: 0.35rem 0.4rem;
+  background: #070b16;
+  border: 1px solid #2a3550;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+  min-width: 11rem;
+}
+.librarian.is-readme .bios-act-file.is-plus-open .bios-plus-tray {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem;
+}
+.librarian.is-readme .bios-plus-tray {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+/* BAY-003-BUG06 — keep Hosts/Crates/Help on-screen at narrow widths */
+.librarian.is-readme .bios-actions {
+  flex-wrap: wrap;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: visible;
+  scrollbar-width: thin;
+}
+.librarian.is-readme .bios-act-help {
+  margin-left: auto;
+  flex-shrink: 0;
+  position: sticky;
+  right: 0;
+  z-index: 8;
+  background: transparent;
+  box-shadow: none;
+  padding-left: 0.35rem;
+}
+.librarian.is-readme .bios-act-help .librarian-store {
+  flex-shrink: 0;
+}
+@media (max-width: 640px) {
+  .librarian.is-readme .bios-act-help {
+    order: -1;
+    width: 100%;
+    margin-left: 0;
+    margin-bottom: 0.15rem;
+    justify-content: flex-end;
+    border-left: none;
+    padding-left: 0;
+    box-shadow: none;
+    background: transparent;
+    position: static;
+  }
+  .librarian.is-readme .bios-act-help + .bios-act-group,
+  .librarian.is-readme .bios-act-group + .bios-act-help {
+    border-left: none;
+    padding-left: 0;
+  }
+}
+
+/* BIOS source-pane pipe table grid (Obsidian-style) */
+.librarian.is-readme .bios-md-table-wrap {
+  display: block;
+  margin: 0.35rem 0;
+  max-width: 100%;
+  overflow-x: auto;
+  border: 1px solid #2a3550;
+  background: #0a1020;
+  border-radius: 2px;
+}
+
+.librarian.is-readme .bios-md-table-wrap,
+.librarian.is-readme .bios-md-table-wrap * {
+  pointer-events: auto !important;
+}
+.librarian.is-readme table.bios-md-table th,
+.librarian.is-readme table.bios-md-table td {
+  cursor: text;
+  -webkit-user-modify: read-write;
+  user-select: text;
+}
+.librarian.is-readme .CodeMirror-widget .bios-md-table-wrap {
+  pointer-events: auto !important;
+}
+
+.librarian.is-readme .bios-md-table-wrap.is-editing {
+  border-color: #55ffff;
+  box-shadow: 0 0 0 1px #55ffff44;
+}
+.librarian.is-readme table.bios-md-table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 0.85em;
+  color: #e8e8e8;
+}
+.librarian.is-readme table.bios-md-table th,
+.librarian.is-readme table.bios-md-table td {
+  border: 1px solid #2a3550;
+  padding: 0.22em 0.45em;
+  min-width: 3.5em;
+  vertical-align: top;
+  outline: none;
+}
+.librarian.is-readme table.bios-md-table th {
+  background: #12203a;
+  color: #ffff55;
+  font-weight: 650;
+}
+.librarian.is-readme table.bios-md-table td:focus,
+.librarian.is-readme table.bios-md-table th:focus {
+  background: #1a2a4a;
+  box-shadow: inset 0 0 0 1px #55ffff;
+}
+.librarian.is-readme .bios-md-table-chrome {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  padding: 0.28rem 0.35rem;
+  border-top: 1px solid #2a3550;
+  background: #070b16;
+}
+.librarian.is-readme .bios-md-table-btn {
+  font: inherit;
+  font-size: 0.72em;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.15rem 0.4rem;
+  border: 1px solid #3a4560;
+  background: transparent;
+  color: #a0b0d0;
+  cursor: pointer;
+}
+.librarian.is-readme .bios-md-table-btn:hover {
+  border-color: #55ffff;
+  color: #55ffff;
+}
+
+/* —— BIOS selects: CRT chrome, not system / paper cream ——
+   Overrides global select.librarian-leaf paper styling inside is-readme. */
+.librarian.is-readme select,
+.librarian.is-readme .readme-hosts-select,
+.librarian.is-readme .readme-crates-mode,
+.librarian.is-readme .readme-coat-font-select,
+.librarian.is-readme .librarian-modal-card select,
+.librarian.is-readme select.librarian-leaf,
+.librarian.is-readme select.tagbay-input,
+.librarian.is-readme select.librarian-leaf.tagbay-input {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  color-scheme: dark;
+  box-sizing: border-box;
+  font-family: "IBM Plex Mono", "Share Tech Mono", ui-monospace, monospace !important;
+  font-size: 11px !important;
+  letter-spacing: 0.04em;
+  color: #c8d4e8 !important;
+  background-color: #0a1020 !important;
+  background-image: linear-gradient(45deg, transparent 50%, #55ffff 50%),
+    linear-gradient(135deg, #55ffff 50%, transparent 50%) !important;
+  background-position: calc(100% - 12px) calc(50% - 2px), calc(100% - 7px) calc(50% - 2px) !important;
+  background-size: 5px 5px, 5px 5px !important;
+  background-repeat: no-repeat !important;
+  border: 1px solid #2a3550 !important;
+  border-radius: 0 !important;
+  padding: 0.22rem 1.45rem 0.22rem 0.4rem !important;
+  box-shadow: none !important;
+  outline: none;
+  cursor: pointer;
+}
+.librarian.is-readme select:hover,
+.librarian.is-readme .readme-hosts-select:hover,
+.librarian.is-readme .readme-crates-mode:hover,
+.librarian.is-readme .readme-coat-font-select:hover,
+.librarian.is-readme .librarian-modal-card select:hover {
+  border-color: #3a5070 !important;
+  color: #e8ecf4 !important;
+}
+.librarian.is-readme select:focus,
+.librarian.is-readme .readme-hosts-select:focus,
+.librarian.is-readme .readme-crates-mode:focus,
+.librarian.is-readme .readme-coat-font-select:focus,
+.librarian.is-readme .librarian-modal-card select:focus,
+.librarian.is-readme select.librarian-leaf:focus {
+  outline: none !important;
+  border-color: #55ffff !important;
+  color: #55ffff !important;
+  box-shadow: 0 0 0 1px #55ffff44 !important;
+}
+.librarian.is-readme select:disabled {
+  opacity: 0.55;
+  cursor: default;
+  color: #667788 !important;
+}
+.librarian.is-readme select option,
+.librarian.is-readme .readme-hosts-select option,
+.librarian.is-readme .readme-crates-mode option,
+.librarian.is-readme .readme-coat-font-select option,
+.librarian.is-readme .librarian-modal-card select option,
+.librarian.is-readme select.librarian-leaf option {
+  background: #0a1020;
+  color: #c8d4e8;
+}
+.librarian.is-readme select option:checked,
+.librarian.is-readme select option:hover {
+  background: #12203a;
+  color: #55ffff;
+}
+/* crates mode keeps yellow accent label, still dark panel */
+.librarian.is-readme .readme-crates-mode {
+  color: #ffff55 !important;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.librarian.is-readme .readme-crates-mode:focus {
+  color: #ffff55 !important;
+}
+
+/* BIOS custom dropdown — replaces native select popup (untouchable in Epiphany/GTK) */
+.librarian.is-readme select.bios-dd-native,
+.librarian-modal-card select.bios-dd-native {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  border: 0 !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+.librarian.is-readme .bios-dd,
+.librarian-modal-card .bios-dd {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  min-width: 0;
+  max-width: 100%;
+  vertical-align: middle;
+}
+.librarian.is-readme .bios-dd-btn,
+.librarian-modal-card .bios-dd-btn {
+  appearance: none;
+  -webkit-appearance: none;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 5.4rem;
+  text-align: left;
+  font-family: "IBM Plex Mono", "Share Tech Mono", ui-monospace, monospace;
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  color: #c8d4e8;
+  background: #0a1020;
+  border: 1px solid #2a3550;
+  border-radius: 0;
+  padding: 0.22rem 1.45rem 0.22rem 0.4rem;
+  cursor: pointer;
+  background-image: linear-gradient(45deg, transparent 50%, #55ffff 50%),
+    linear-gradient(135deg, #55ffff 50%, transparent 50%);
+  background-position: calc(100% - 12px) calc(50% - 2px), calc(100% - 7px) calc(50% - 2px);
+  background-size: 5px 5px, 5px 5px;
+  background-repeat: no-repeat;
+}
+.librarian.is-readme .bios-dd-btn:hover,
+.librarian-modal-card .bios-dd-btn:hover {
+  border-color: #3a5070;
+  color: #e8ecf4;
+}
+.librarian.is-readme .bios-dd.is-open .bios-dd-btn,
+.librarian.is-readme .bios-dd-btn:focus,
+.librarian-modal-card .bios-dd.is-open .bios-dd-btn,
+.librarian-modal-card .bios-dd-btn:focus {
+  outline: none;
+  border-color: #55ffff;
+  color: #55ffff;
+  box-shadow: 0 0 0 1px #55ffff44;
+}
+.librarian.is-readme .readme-crates-mode.bios-dd .bios-dd-btn,
+.librarian.is-readme .bios-dd.readme-crates-mode .bios-dd-btn {
+  color: #ffff55;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.librarian.is-readme .bios-dd-list,
+.librarian-modal-card .bios-dd-list {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(100% + 2px);
+  z-index: 80;
+  margin: 0;
+  padding: 0.15rem 0;
+  list-style: none;
+  max-height: 14rem;
+  overflow-y: auto;
+  background: #0a1020;
+  border: 1px solid #55ffff;
+  box-shadow: 0 6px 18px #000000aa;
+}
+.librarian.is-readme .bios-dd-opt,
+.librarian-modal-card .bios-dd-opt {
+  margin: 0;
+  padding: 0.28rem 0.5rem;
+  font-family: "IBM Plex Mono", "Share Tech Mono", ui-monospace, monospace;
+  font-size: 11px;
+  letter-spacing: 0.03em;
+  color: #c8d4e8;
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.librarian.is-readme .bios-dd-opt:hover,
+.librarian.is-readme .bios-dd-opt.is-selected,
+.librarian-modal-card .bios-dd-opt:hover,
+.librarian-modal-card .bios-dd-opt.is-selected {
+  background: #12203a;
+  color: #55ffff;
+}
+.librarian.is-readme .bios-dd-opt.is-disabled {
+  opacity: 0.45;
+  cursor: default;
+  color: #667788;
+}
+.librarian.is-readme .bios-dd.is-host-off .bios-dd-btn,
+.librarian.is-readme .bios-dd-opt.is-host-off {
+  color: #667788;
+  opacity: 0.85;
+}
+.librarian.is-readme .readme-hosts-bar .bios-dd {
+  flex: 1 1 auto;
+  min-width: 12rem;
+  max-width: 100%;
+}
+.librarian.is-readme .librarian-modal-card .bios-dd {
+  display: block;
+  width: 100%;
+  margin-top: 0.12rem;
+}
+
+/* ==== QUEST CARDS deck pane — CARDS_PHASE2 facelift ====
+   Same quest look as go.trays: walnut pane, brass plate header, clear
+   buttons, a dark felt well holding square paper card faces with strips.
+   Restyle only: every class/data hook the JS uses is unchanged. */
+#cards.librarian.is-cards {
+  --q-walnut-0: #1c1009;
+  --q-walnut-1: #2a190e;
+  --q-walnut-2: #3a2415;
+  --q-walnut-3: #56361f;
+  --q-brass-hi: #f3dc98;
+  --q-brass: #caa24e;
+  --q-brass-lo: #8c6a2a;
+  --q-engrave: #2a1a07;
+  --q-cream: #f3e6c8;
+  --q-cream-dim: #d4c29e;
+  --q-paper: #f7efd9;
+  --q-ink: #1e140c;
+  color: var(--q-cream);
+  background:
+    repeating-linear-gradient(179deg, rgba(0, 0, 0, 0.13) 0 1px, transparent 1px 5px),
+    repeating-linear-gradient(181deg, rgba(255, 214, 160, 0.045) 0 2px, transparent 2px 11px),
+    linear-gradient(180deg, var(--q-walnut-2) 0%, var(--q-walnut-1) 45%, var(--q-walnut-0) 100%);
+  border-left: 1px solid #0e0703;
+  box-shadow: inset 1px 0 0 rgba(255, 228, 180, 0.12);
+}
+
+/* header: brass nameplate + small paper tool buttons */
+#cards.librarian.is-cards .librarian-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 10px 7px;
+  border-bottom: 1px solid #0e0703;
+  box-shadow: 0 1px 0 rgba(255, 228, 180, 0.1);
+  color: var(--q-cream);
+  white-space: nowrap;
+}
+
+#cards.librarian.is-cards .librarian-mast {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+#cards.librarian.is-cards .librarian-mast strong {
+  display: inline-block;
+  padding: 5px 12px 4px;
+  font-family: "Special Elite", "Courier New", monospace;
+  font-size: 16px;
+  font-weight: 400;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--q-engrave);
+  background: linear-gradient(180deg, var(--q-brass-hi) 0%, var(--q-brass) 50%, var(--q-brass-lo) 100%);
+  border: 1px solid #5a4018;
+  border-radius: 2px;
+  box-shadow: inset 0 1px 0 rgba(255, 250, 220, 0.7), 0 2px 4px rgba(0, 0, 0, 0.5);
+  text-shadow: 0 1px 0 rgba(255, 240, 200, 0.5);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+#cards.librarian.is-cards .librarian-head strong::after {
+  content: "";
+}
+
+#cards.librarian.is-cards .librarian-count {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  color: var(--q-brass-hi);
+}
+
+#cards.librarian.is-cards .librarian-head-tools {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-left: auto;
+}
+
+#cards.librarian.is-cards .librarian-head-tools .tagbay-copy,
+#cards.librarian.is-cards .librarian-head-tools .librarian-pop {
+  min-width: 26px;
+  height: 24px;
+  margin: 0;
+  padding: 0 6px;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 13px;
+  line-height: 22px;
+  color: var(--q-ink);
+  background: var(--q-paper);
+  border: 1px solid #b8a67e;
+  border-radius: 2px;
+  box-shadow: 0 2px 3px rgba(0, 0, 0, 0.45);
+  cursor: pointer;
+}
+
+#cards.librarian.is-cards .librarian-head-tools .tagbay-copy:hover,
+#cards.librarian.is-cards .librarian-head-tools .librarian-pop:hover {
+  background: #fffaf0;
+  outline: 2px solid var(--q-brass-hi);
+}
+
+#cards.librarian.is-cards .librarian-path {
+  padding: 6px 11px 0;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: var(--q-cream-dim);
+}
+
+#cards.librarian.is-cards .tagbay-crate {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 11px 8px;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 10px;
+  color: var(--q-cream-dim);
+}
+
+#cards.librarian.is-cards .tagbay-crate a,
+#cards.librarian.is-cards .tagbay-crate .tagbay-crate-id {
+  color: var(--q-brass-hi);
+  text-decoration: none;
+}
+
+#cards.librarian.is-cards .tagbay-crate .tagbay-copy,
+#cards.librarian.is-cards .tagbay-crate .tagbay-issue {
+  padding: 2px 7px;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--q-ink);
+  background: var(--q-paper);
+  border: 1px solid #b8a67e;
+  border-radius: 2px;
+  cursor: pointer;
+}
+
+/* composer: DECK label, search, two clear buttons */
+#cards.librarian.is-cards .librarian-composer {
+  margin: 0 10px 8px;
+  padding: 9px 10px 10px;
+  background:
+    repeating-linear-gradient(179deg, rgba(0, 0, 0, 0.12) 0 1px, transparent 1px 5px),
+    linear-gradient(180deg, var(--q-walnut-3), var(--q-walnut-2));
+  border: 1px solid #0e0703;
+  border-top: 4px solid var(--q-brass);
+  border-radius: 4px;
+  box-shadow: inset 0 1px 0 rgba(255, 228, 180, 0.16), 0 4px 10px rgba(0, 0, 0, 0.45);
+}
+
+#cards.librarian.is-cards .librarian-kicker {
+  margin: 0 0 3px;
+  font-family: "Special Elite", "Courier New", monospace;
+  font-size: 14px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--q-brass-hi);
+}
+
+#cards.librarian.is-cards .librarian-hint {
+  margin: 0 0 8px;
+  font-family: Literata, Georgia, serif;
+  font-style: italic;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--q-cream);
+}
+
+#cards.librarian.is-cards .lore-search-pad {
+  display: flex;
+  gap: 6px;
+  margin: 0 0 8px;
+}
+
+#cards.librarian.is-cards .lore-search-pad input {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 32px;
+  padding: 0 10px;
+  font-family: Literata, Georgia, serif;
+  font-size: 13px;
+  color: var(--q-ink);
+  background: var(--q-paper);
+  border: 1px solid #5a4018;
+  border-radius: 2px;
+  box-shadow: inset 0 2px 3px rgba(60, 36, 8, 0.22);
+}
+
+#cards.librarian.is-cards .lore-search-pad input::placeholder {
+  color: #7a6048;
+}
+
+#cards.librarian.is-cards .lore-search-pad input:focus {
+  outline: 2px solid var(--q-brass);
+  outline-offset: 1px;
+}
+
+#cards.librarian.is-cards .lore-search-pad button {
+  flex: 0 0 auto;
+  height: 32px;
+  padding: 0 14px;
+  font-family: "Special Elite", "Courier New", monospace;
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--q-engrave);
+  background: linear-gradient(180deg, var(--q-brass-hi), var(--q-brass) 55%, var(--q-brass-lo));
+  border: 1px solid #5a4018;
+  border-radius: 2px;
+  box-shadow: inset 0 1px 0 rgba(255, 250, 220, 0.7), 0 2px 4px rgba(0, 0, 0, 0.45);
+  cursor: pointer;
+}
+
+#cards.librarian.is-cards .catalog-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7px;
+}
+
+#cards.librarian.is-cards .catalog-actions .librarian-store {
+  width: 100%;
+  height: 34px;
+  margin: 0;
+  padding: 0 8px;
+  font-family: "Special Elite", "Courier New", monospace;
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--q-ink);
+  background: var(--q-paper);
+  border: 1px solid #b8a67e;
+  border-left: 5px solid var(--q-brass);
+  border-radius: 2px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+  cursor: pointer;
+}
+
+#cards.librarian.is-cards .catalog-actions .librarian-store[data-new-card] {
+  color: var(--q-engrave);
+  background: linear-gradient(180deg, var(--q-brass-hi), var(--q-brass) 55%, var(--q-brass-lo));
+  border: 1px solid #5a4018;
+  box-shadow: inset 0 1px 0 rgba(255, 250, 220, 0.7), 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+#cards.librarian.is-cards .catalog-actions .librarian-store:hover {
+  filter: brightness(1.06);
+  outline: 2px solid var(--q-brass-hi);
+}
+
+#cards.librarian.is-cards .librarian-status {
+  margin: 6px 0 0;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 11px;
+  color: var(--q-brass-hi);
+}
+
+#cards.librarian.is-cards .librarian-status:empty {
+  display: none;
+}
+
+/* the shelf: felt well, square paper faces */
+#cards.librarian.is-cards .librarian-stack {
+  margin: 0 10px 10px;
+  padding: 10px;
+  background: linear-gradient(180deg, #140b05, #20130a);
+  border: 1px solid #0e0703;
+  border-radius: 4px;
+  box-shadow: inset 0 5px 12px rgba(0, 0, 0, 0.72), 0 1px 0 rgba(255, 228, 180, 0.1);
+}
+
+#cards.librarian.is-cards .librarian-empty {
+  margin: 4px 2px;
+  font-family: Literata, Georgia, serif;
+  font-style: italic;
+  font-size: 13px;
+  color: var(--q-cream-dim);
+}
+
+#cards.librarian.is-cards .card-shelf {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 10px;
+  align-items: start;
+}
+
+#cards.librarian.is-cards .card-shelf-item .lorecard {
+  border-radius: 2px;
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.2), 0 5px 10px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(0, 0, 0, 0.35);
+}
+
+#cards.librarian.is-cards .card-shelf-item:not(.is-open) .lorecard {
+  display: flex;
+  flex-direction: column;
+  aspect-ratio: 1 / 1;
+  min-height: 0;
+  padding: 13px 11px 12px;
+  overflow: hidden;
+  font-size: 12px;
+}
+
+#cards.librarian.is-cards .card-shelf-item .lorecard::before {
+  height: 6px;
+}
+
+#cards.librarian.is-cards .card-shelf-item:not(.is-open) .lorecard::after {
+  display: none;
+}
+
+#cards.librarian.is-cards .card-shelf-item .lorecard .kicker {
+  padding-right: 58px;
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  color: color-mix(in srgb, var(--card-strip, var(--lc-margin)) 78%, #000);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#cards.librarian.is-cards .card-shelf-item .lorecard .house,
+#cards.librarian.is-cards .card-shelf-item .lorecard .made {
+  top: 13px;
+  right: 10px;
+  max-width: 56px;
+  font-size: 8px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#cards.librarian.is-cards .card-shelf-item .lorecard h1 {
+  font-family: Literata, Georgia, serif;
+  font-weight: 600;
+  letter-spacing: normal;
+  text-transform: none;
+  margin: 5px 0 5px;
+  font-size: 15px;
+  line-height: 1.2;
+  color: var(--lc-ink, #1e140c);
+}
+
+#cards.librarian.is-cards .card-shelf-item:not(.is-open) .lorecard h1 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+#cards.librarian.is-cards .card-shelf-item .lorecard .line {
+  min-height: 0;
+  font-size: 12px;
+  line-height: 1.38;
+  color: var(--lc-ink, #1e140c);
+}
+
+#cards.librarian.is-cards .card-shelf-item:not(.is-open) .lorecard .line {
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+#cards.librarian.is-cards .card-shelf-item:hover .lorecard,
+#cards.librarian.is-cards .card-shelf-item:focus .lorecard {
+  box-shadow: 0 0 0 3px var(--q-brass-hi), 0 6px 12px rgba(0, 0, 0, 0.6);
+}
+
+#cards.librarian.is-cards .card-shelf-item.is-open .lorecard {
+  padding: 16px 16px 20px;
+  font-size: 13px;
+}
+
+#cards.librarian.is-cards .card-shelf-item.is-open .lorecard h1 {
+  font-size: 19px;
+}
+
+#cards.librarian.is-cards .card-shelf-item.is-open .lorecard .line {
+  font-size: 14px;
+}
+
+/* deck search hits */
+#cards.librarian.is-cards .lore-chip.deck-hit {
+  position: relative;
+  margin: 0 0 8px;
+  padding: 9px 11px 9px 14px;
+  color: var(--q-ink);
+  background: var(--q-paper);
+  border: 1px solid #b8a67e;
+  border-left: 5px solid var(--q-brass);
+  border-radius: 2px;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.5);
+}
+
+#cards.librarian.is-cards .lore-chip.deck-hit .lore-chip-title {
+  display: block;
+  margin: 0 0 3px;
+  font-family: Literata, Georgia, serif;
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--q-ink);
+  text-decoration: none;
+}
+
+#cards.librarian.is-cards .lore-chip.deck-hit .lore-chip-title:hover {
+  text-decoration: underline;
+}
+
+#cards.librarian.is-cards .lore-chip.deck-hit .lore-chip-class,
+#cards.librarian.is-cards .lore-chip.deck-hit .lore-chip-house {
+  margin-right: 8px;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #6a4a38;
+}
+
+#cards.librarian.is-cards .lore-chip.deck-hit .lore-chip-line {
+  margin: 4px 0 0;
+  font-family: Literata, Georgia, serif;
+  font-style: italic;
+  font-size: 12px;
+  line-height: 1.38;
+  color: #3e2a1c;
+}
+
+#cards.librarian.is-cards .lore-chip.deck-hit .lore-chip-pop {
+  position: absolute;
+  top: 8px;
+  right: 9px;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 10px;
+  color: #6a4a38;
+}
+
+/* scrollbars in the well */
+#cards.librarian.is-cards .librarian-stack {
+  scrollbar-width: thin;
+  scrollbar-color: var(--q-brass-lo) #140b05;
+}
+
+/* attach picker / new card modal: paper sheet with a brass edge */
+#cards.librarian.is-cards .librarian-modal-card {
+  color: var(--q-ink);
+  background: var(--q-paper);
+  border: 1px solid #5a4018;
+  border-top: 4px solid var(--q-brass);
+  border-radius: 3px;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.6);
+}
+
+#cards.librarian.is-cards .librarian-modal-card > strong {
+  font-family: "Special Elite", "Courier New", monospace;
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--q-engrave);
+}
+
+#cards.librarian.is-cards .librarian-modal-actions button {
+  height: 28px;
+  padding: 0 12px;
+  font-family: "Special Elite", "Courier New", monospace;
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--q-ink);
+  background: #fffaf0;
+  border: 1px solid #b8a67e;
+  border-radius: 2px;
+  cursor: pointer;
+}
+
+#cards.librarian.is-cards .librarian-modal-actions .librarian-store {
+  color: var(--q-engrave);
+  background: linear-gradient(180deg, var(--q-brass-hi), var(--q-brass) 55%, var(--q-brass-lo));
+  border: 1px solid #5a4018;
+}

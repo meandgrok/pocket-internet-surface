@@ -1,0 +1,759 @@
+/* tags - go.code.tags, after hours
+   environment: tags (on ~hosts/code.tags/_shell.md)
+   dark signal room: clean rows, one mono family, two sharp accents
+   (acid chartreuse + misregistered magenta), faint scan in the panes.
+   Scope: everything under main#browserWindow. No :root, no chrome,
+   no shared vars: private --tg-* only. Overrides tag panel (.taglook
+   .tagbay-*) from here; tagbay.css is not loaded on this shell. */
+
+main#browserWindow {
+  --tg-void: #070908;
+  --tg-bg: #0b0e0d;
+  --tg-pane: #101413;
+  --tg-pane-2: #141a18;
+  --tg-line: #1f2724;
+  --tg-line-2: #2b3531;
+  --tg-ink: #c7d0ca;
+  --tg-dim: #8a958f;
+  --tg-mute: #59645e;
+  --tg-acid: #c6f432;
+  --tg-mag: #ff3d7f;
+  --tg-font: "IBM Plex Mono", "Share Tech Mono", Consolas, monospace;
+  --tg-rail: clamp(12rem, 17vw, 17rem);
+
+  /* fill the stage, inner panes scroll */
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+  min-width: 0;
+  height: auto;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  box-sizing: border-box;
+  background: var(--tg-bg);
+}
+main#browserWindow > .md-gap { display: none; }
+
+main#browserWindow .yard,
+main#browserWindow .yard * {
+  font-family: var(--tg-font);
+  box-sizing: border-box;
+}
+main#browserWindow .yard {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  flex: 1 1 auto;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  color: var(--tg-ink);
+  font-size: 13px;
+  line-height: 1.45;
+}
+main#browserWindow .yard p {
+  white-space: normal;
+  margin: 0;
+}
+main#browserWindow .yard a {
+  color: var(--tg-ink);
+  text-decoration: none;
+}
+main#browserWindow .yard a:hover {
+  color: var(--tg-acid);
+}
+
+main#browserWindow .spread {
+  display: grid;
+  grid-template-columns: var(--tg-rail) minmax(0, 1fr);
+  min-height: 0;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* ---------- rail: the word index ---------- */
+main#browserWindow .rail {
+  min-height: 0;
+  overflow: auto;
+  padding: 14px 0 18px;
+  background: var(--tg-void);
+  border-right: 1px solid var(--tg-line-2);
+  scrollbar-width: thin;
+  scrollbar-color: var(--tg-line-2) transparent;
+}
+main#browserWindow .shop-mark {
+  padding: 0 14px 10px;
+  border-bottom: 1px solid var(--tg-line);
+}
+main#browserWindow .shop-mark p {
+  font-size: 11px;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--tg-mute);
+}
+main#browserWindow .shop-mark-sub {
+  margin-top: 2px;
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--tg-ink);
+  text-shadow: -1px 0 0 #ff3d7f99, 1px 0 0 #c6f43266;
+}
+main#browserWindow .stack-mark,
+main#browserWindow .root-up,
+main#browserWindow .here-line {
+  padding: 0 14px;
+}
+main#browserWindow .stack-mark {
+  margin-top: 12px;
+}
+main#browserWindow .stack-mark p,
+main#browserWindow .root-up p,
+main#browserWindow .here-line .here {
+  font-size: 10.5px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--tg-mute);
+}
+main#browserWindow .stack-mark p::before {
+  content: "// ";
+  color: var(--tg-mag);
+}
+main#browserWindow .root-up a.crumbback {
+  color: var(--tg-dim);
+  border-bottom: 1px dashed var(--tg-line-2);
+}
+main#browserWindow .root-up a.crumbback:hover {
+  color: var(--tg-acid);
+  border-bottom-color: var(--tg-acid);
+}
+main#browserWindow .here-line {
+  margin: 2px 0 8px;
+}
+main#browserWindow .rail ul.dir {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--tg-line);
+}
+main#browserWindow .rail ul.dir li {
+  margin: 0;
+  padding: 0;
+}
+main#browserWindow .rail ul.dir a {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 8px;
+  padding: 5px 14px 5px 12px;
+  border-left: 2px solid transparent;
+  border-bottom: 1px solid var(--tg-line);
+  font-size: 12.5px;
+  color: var(--tg-ink);
+}
+main#browserWindow .rail ul.dir a .name {
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+main#browserWindow .rail ul.dir a .tag-n {
+  font-size: 11px;
+  color: var(--tg-mute);
+  font-variant-numeric: tabular-nums;
+}
+main#browserWindow .rail ul.dir a .tag-n::before { content: "["; color: var(--tg-line-2); }
+main#browserWindow .rail ul.dir a .tag-n::after { content: "]"; color: var(--tg-line-2); }
+main#browserWindow .rail ul.dir a:hover {
+  background: var(--tg-pane);
+  border-left-color: var(--tg-line-2);
+}
+main#browserWindow .rail ul.dir a.on {
+  background: var(--tg-pane-2);
+  border-left-color: var(--tg-acid);
+  color: var(--tg-acid);
+}
+main#browserWindow .rail ul.dir a.on .name::before {
+  content: "> ";
+  color: var(--tg-mag);
+}
+main#browserWindow .rail ul.dir a.on .tag-n { color: var(--tg-acid); }
+
+/* ---------- content pane ---------- */
+main#browserWindow .content {
+  min-height: 0;
+  height: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding: 18px 22px 26px;
+  background:
+    repeating-linear-gradient(0deg, #ffffff04 0 1px, transparent 1px 3px),
+    var(--tg-bg);
+  scrollbar-width: thin;
+  scrollbar-color: var(--tg-line-2) transparent;
+}
+main#browserWindow .content > * {
+  max-width: none;
+  min-width: 0;
+  flex: 0 0 auto;
+}
+/* reading order: word header, tag panel, then the meta/string stamps */
+main#browserWindow .content {
+  display: flex;
+  flex-direction: column;
+}
+main#browserWindow .content > .kraft { order: 1; }
+main#browserWindow .content > .look-wrap { order: 2; }
+main#browserWindow .content > .top-stamp { order: 3; }
+
+/* word header: misregistered */
+main#browserWindow .kraft:not(:has(*)) { display: none; }
+main#browserWindow .kraft {
+  position: relative;
+  margin: 0 0 16px;
+  padding: 0 0 12px 14px;
+  border-left: 3px solid var(--tg-acid);
+  border-bottom: 1px solid var(--tg-line-2);
+}
+main#browserWindow .kraft h1 {
+  margin: 0 0 4px;
+  font-size: 34px;
+  line-height: 1.05;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--tg-ink);
+  text-shadow: -2px 0 0 #ff3d7fcc, 2px 1px 0 #c6f43255;
+}
+main#browserWindow .kraft h1::after {
+  content: "_";
+  margin-left: 4px;
+  color: var(--tg-acid);
+  text-shadow: none;
+}
+main#browserWindow .kraft p,
+main#browserWindow .kraft em {
+  font-size: 12px;
+  font-style: normal;
+  color: var(--tg-dim);
+}
+
+/* labels: odd little monospace stamps */
+main#browserWindow .shelf-head p,
+main#browserWindow .manifest-head p {
+  font-size: 10.5px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--tg-mute);
+  margin: 0 0 6px;
+}
+main#browserWindow .shelf-head p::before,
+main#browserWindow .manifest-head p::before {
+  content: "\2310 ";
+  color: var(--tg-mag);
+  letter-spacing: 0;
+}
+
+main#browserWindow .top-stamp {
+  display: grid;
+  gap: 10px;
+  margin: 16px 0 0;
+  padding: 10px 0 0;
+  border-top: 1px solid var(--tg-line-2);
+}
+main#browserWindow .meta:not(:has(*)) { display: none; }
+main#browserWindow .meta::before {
+  content: "\2310 meta";
+  display: block;
+  margin: 0 0 6px;
+  font-size: 10.5px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--tg-mute);
+}
+main#browserWindow .meta .chips,
+main#browserWindow .meta .chips.chips-all {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 6px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+main#browserWindow .meta .chip {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 8px;
+  max-width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 3px 8px;
+  background: var(--tg-pane);
+  border: 1px solid var(--tg-line-2);
+  border-left: 2px solid var(--tg-mag);
+  border-radius: 0;
+  box-shadow: none;
+  font-size: 12px;
+}
+main#browserWindow .meta .chip-label {
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--tg-mute);
+  text-decoration: none;
+}
+main#browserWindow .meta .chip-label::after {
+  content: "";
+}
+main#browserWindow .meta .chip-values {
+  display: inline;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+main#browserWindow .meta .chip-value,
+main#browserWindow .meta .chip-value a {
+  font-size: 12px;
+  color: var(--tg-ink);
+  text-decoration: none;
+  border-bottom: 1px dashed var(--tg-line-2);
+}
+main#browserWindow .meta .chip-sep {
+  font-size: 12px;
+  color: var(--tg-line-2);
+}
+main#browserWindow .meta a:focus-visible,
+main#browserWindow .meta .chip:focus-within {
+  outline: 1px solid var(--tg-acid);
+  outline-offset: 1px;
+}
+main#browserWindow .meta .chip-label:hover,
+main#browserWindow .meta .chip-value:hover {
+  color: var(--tg-acid);
+  border-bottom-color: var(--tg-acid);
+}
+/* any meta inserts that ship as form controls get the same dark skin */
+main#browserWindow .top-stamp input,
+main#browserWindow .top-stamp select,
+main#browserWindow .top-stamp textarea {
+  font-family: var(--tg-font);
+  font-size: 12px;
+  color: var(--tg-ink);
+  background: var(--tg-bg);
+  border: 1px solid var(--tg-line-2);
+  border-radius: 0;
+  padding: 4px 8px;
+  outline: none;
+}
+main#browserWindow .top-stamp input:focus,
+main#browserWindow .top-stamp select:focus,
+main#browserWindow .top-stamp textarea:focus {
+  border-color: var(--tg-acid);
+}
+main#browserWindow .top-stamp button {
+  font-family: var(--tg-font);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--tg-acid);
+  background: var(--tg-pane-2);
+  border: 1px solid var(--tg-line-2);
+  border-radius: 0;
+  padding: 4px 10px;
+  box-shadow: none;
+  cursor: pointer;
+}
+main#browserWindow .top-stamp button:hover,
+main#browserWindow .top-stamp button:focus-visible {
+  background: var(--tg-acid);
+  color: var(--tg-void);
+  outline: none;
+}
+main#browserWindow .yard-shelf-wrap {
+  padding: 8px 0 0;
+  border-top: 1px dashed var(--tg-line-2);
+}
+main#browserWindow .card-shelf.is-empty {
+  min-height: 0;
+  font-size: 11.5px;
+  color: var(--tg-mute);
+}
+main#browserWindow .card-shelf.is-empty::before {
+  content: "nothing strung yet";
+}
+main#browserWindow .card-shelf-item {
+  margin: 0 0 6px;
+}
+main#browserWindow details.stamp-lid {
+  margin: 0 0 6px;
+  border: 1px solid var(--tg-line-2);
+  background: var(--tg-pane);
+}
+main#browserWindow details.stamp-lid > summary.stamp-lid-head {
+  cursor: pointer;
+  list-style: none;
+  padding: 5px 10px;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--tg-dim);
+}
+main#browserWindow details.stamp-lid > summary.stamp-lid-head::-webkit-details-marker { display: none; }
+main#browserWindow details.stamp-lid > summary.stamp-lid-head::before {
+  content: "+ ";
+  color: var(--tg-acid);
+}
+main#browserWindow details.stamp-lid[open] > summary.stamp-lid-head::before { content: "- "; }
+
+/* ---------- look-through: the tag panel ---------- */
+main#browserWindow .look-wrap {
+  margin: 0;
+  padding: 10px 0 0;
+  border-top: 1px solid var(--tg-line-2);
+}
+main#browserWindow .look-wrap > p:empty { display: none; }
+main#browserWindow .taglook-empty {
+  padding: 10px 12px;
+  font-size: 12px;
+  color: var(--tg-mute);
+  border: 1px dashed var(--tg-line-2);
+}
+main#browserWindow .taglook-empty::before {
+  content: "$ ";
+  color: var(--tg-acid);
+}
+
+main#browserWindow .taglook .tagbay {
+  margin: 0;
+  padding: 0;
+  background: none;
+  border: 0;
+  box-shadow: none;
+  color: var(--tg-ink);
+}
+main#browserWindow .taglook .tagbay-mast {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 0 0 10px;
+  padding: 0 0 6px;
+  border-bottom: 1px solid var(--tg-line);
+  background: none;
+}
+main#browserWindow .taglook .tagbay-sys {
+  order: 2;
+  font-size: 10.5px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--tg-mute);
+}
+main#browserWindow .taglook .tagbay-sys span {
+  color: var(--tg-mag);
+}
+main#browserWindow .taglook .tagbay-mast h1 {
+  order: 1;
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: var(--tg-acid);
+  text-shadow: -1px 0 0 #ff3d7f99;
+}
+main#browserWindow .taglook .tagbay-cursor {
+  display: inline-block;
+  width: 0.55em;
+  height: 0.9em;
+  margin-left: 3px;
+  vertical-align: -0.08em;
+  background: var(--tg-acid);
+  animation: tg-blink 1.1s steps(2, start) infinite;
+}
+@keyframes tg-blink { to { visibility: hidden; } }
+
+main#browserWindow .taglook,
+main#browserWindow .taglook .tagbay {
+  display: block;
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+}
+main#browserWindow .taglook .tagbay-cites {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: 10px 14px;
+  margin: 0 0 10px;
+}
+main#browserWindow .taglook .tagbay-threads {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  margin: 0 0 10px;
+}
+main#browserWindow .taglook .tagbay-chest {
+  min-width: 0;
+  width: auto;
+  max-width: none;
+}
+main#browserWindow .taglook .tagbay-chest {
+  margin: 0;
+  padding: 0;
+  background: var(--tg-pane);
+  border: 1px solid var(--tg-line);
+  border-top: 1px solid var(--tg-line-2);
+  box-shadow: none;
+}
+main#browserWindow .taglook .tagbay-chest-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 5px 10px;
+  border-bottom: 1px solid var(--tg-line);
+  background: var(--tg-pane-2);
+}
+main#browserWindow .taglook .tagbay-chest-head h2 {
+  margin: 0;
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--tg-dim);
+}
+main#browserWindow .taglook .tagbay-n {
+  font-size: 11px;
+  color: var(--tg-acid);
+  font-variant-numeric: tabular-nums;
+}
+main#browserWindow .taglook .tagbay-chest ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+main#browserWindow .taglook .tagbay-hit {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1px 10px;
+  align-items: baseline;
+  min-width: 0;
+  margin: 0;
+  padding: 5px 10px;
+  border-bottom: 1px solid var(--tg-line);
+  background: none;
+  font-size: 12.5px;
+}
+main#browserWindow .taglook .tagbay-hit:last-child { border-bottom: 0; }
+main#browserWindow .taglook .tagbay-hit.is-here {
+  box-shadow: inset 2px 0 0 var(--tg-acid);
+}
+main#browserWindow .taglook .tagbay-note {
+  flex: 1 1 12rem;
+  min-width: 0;
+  color: var(--tg-ink);
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+main#browserWindow .taglook .tagbay-where {
+  flex: 0 1 auto;
+  margin-left: auto;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+main#browserWindow .taglook .tagbay-hit,
+main#browserWindow .taglook .tagbay-hit *,
+main#browserWindow .taglook .thread-claim,
+main#browserWindow .taglook .thread-sources {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-overflow: clip;
+}
+main#browserWindow .taglook .tagbay-where,
+main#browserWindow .taglook .tagbay-meta,
+main#browserWindow .taglook .tagbay-crate-id,
+main#browserWindow .taglook .hit-path {
+  font-size: 10.5px;
+  color: var(--tg-mute);
+  letter-spacing: 0.04em;
+}
+
+/* threads: one sentence per row */
+main#browserWindow .taglook .thread-rail-item,
+main#browserWindow .taglook .thread-sentence {
+  display: block;
+  width: 100%;
+}
+main#browserWindow .taglook .thread-pair-sep {
+  color: var(--tg-mute);
+}
+main#browserWindow .taglook .thread-claim {
+  font-size: 12.5px;
+  color: var(--tg-dim);
+}
+main#browserWindow .taglook .thread-verb a,
+main#browserWindow .taglook .cork-rel {
+  color: var(--tg-mag);
+}
+main#browserWindow .taglook .thread-objects a {
+  color: var(--tg-ink);
+  border-bottom: 1px solid var(--tg-line-2);
+}
+main#browserWindow .taglook .thread-objects a:hover,
+main#browserWindow .taglook .thread-verb a:hover {
+  color: var(--tg-acid);
+}
+main#browserWindow .taglook .thread-sources {
+  margin-top: 2px;
+  font-size: 11px;
+  color: var(--tg-mute);
+}
+main#browserWindow .taglook .thread-sources-lab {
+  margin-right: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 10px;
+}
+main#browserWindow .taglook .thread-page {
+  color: var(--tg-dim);
+}
+main#browserWindow .taglook .thread-page + .thread-page::before {
+  content: " / ";
+  color: var(--tg-line-2);
+}
+main#browserWindow .taglook .charlie-bin-words {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 12px;
+}
+main#browserWindow .taglook .charlie-bin-word a { color: var(--tg-ink); }
+main#browserWindow .taglook .charlie-bin-cite,
+main#browserWindow .taglook .charlie-bin-cite-meta,
+main#browserWindow .taglook .charlie-bin-rel {
+  font-size: 11px;
+  color: var(--tg-mute);
+}
+
+/* ---------- dock: plate + search ---------- */
+main#browserWindow .dock {
+  position: relative;
+  z-index: 2;
+  background: var(--tg-void);
+  border-top: 1px solid var(--tg-line-2);
+  box-shadow: 0 -1px 0 #ff3d7f33;
+}
+main#browserWindow .dock-inner {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) minmax(12rem, 26rem);
+  align-items: center;
+  gap: 6px 18px;
+  padding: 8px 16px;
+}
+main#browserWindow .plate p {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--tg-ink);
+  text-shadow: -2px 0 0 #ff3d7fcc, 2px 0 0 #c6f43288;
+}
+main#browserWindow .hand p {
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--tg-mute);
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+main#browserWindow .scanner p { margin: 0; }
+main#browserWindow .tag-search {
+  display: flex;
+  align-items: stretch;
+  margin: 0;
+  border: 1px solid var(--tg-line-2);
+  background: var(--tg-bg);
+}
+main#browserWindow .tag-search:focus-within {
+  border-color: var(--tg-acid);
+}
+main#browserWindow .tag-search input[type="search"] {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  padding: 6px 10px;
+  border: 0;
+  border-radius: 0;
+  outline: none;
+  background: transparent;
+  color: var(--tg-ink);
+  caret-color: var(--tg-acid);
+  font-size: 13px;
+}
+main#browserWindow .tag-search input[type="search"]::placeholder {
+  color: var(--tg-mute);
+}
+main#browserWindow .tag-search button {
+  margin: 0;
+  padding: 0 14px;
+  border: 0;
+  border-left: 1px solid var(--tg-line-2);
+  border-radius: 0;
+  background: var(--tg-pane-2);
+  color: var(--tg-acid);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: none;
+}
+main#browserWindow .tag-search button:hover {
+  background: var(--tg-acid);
+  color: var(--tg-void);
+}
+
+/* JS drawer bits (only appear on go.tags pockets) stay quiet */
+main#browserWindow .crate-pull,
+main#browserWindow .yard-scrim {
+  display: none;
+}
+
+/* ---------- narrow ---------- */
+@media (max-width: 900px) {
+  main#browserWindow .dock-inner {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+  main#browserWindow .hand { display: none; }
+}
+@media (max-width: 720px) {
+  main#browserWindow .spread {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+  main#browserWindow .rail {
+    max-height: 34vh;
+    padding: 10px 0 0;
+    border-right: 0;
+    border-bottom: 1px solid var(--tg-line-2);
+  }
+  main#browserWindow .shop-mark {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    padding-bottom: 8px;
+  }
+  main#browserWindow .shop-mark-sub { margin: 0; font-size: 15px; }
+  main#browserWindow .stack-mark { display: none; }
+  main#browserWindow .root-up,
+  main#browserWindow .here-line { display: inline-block; padding-right: 0; margin: 6px 0; }
+  main#browserWindow .content {
+    padding: 14px 12px 20px;
+  }
+  main#browserWindow .kraft h1 { font-size: 28px; }
+  main#browserWindow .taglook .tagbay-cites,
+  main#browserWindow .taglook .tagbay-threads {
+    grid-template-columns: 1fr;
+  }
+  main#browserWindow .dock-inner {
+    padding: 8px 12px;
+    gap: 12px;
+  }
+  main#browserWindow .plate p { font-size: 18px; }
+}

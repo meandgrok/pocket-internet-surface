@@ -1,0 +1,1090 @@
+/* =====================================================================
+   mira.css - MIRA (the OIX BIOS / readme editor) facelift, 2026-10-09
+   Loaded LAST by librarian.css, after the term-*.css files, so it wins
+   over the older BIOS rules in term-shared.css without editing them.
+
+   Scope: only MIRA. Every rule hangs off .librarian.is-readme (the MIRA
+   cabinet, docked or popped) or html[data-sidecar="readme"] (the MIRA
+   window chrome). Cabinets IO / AB / CU / DX / TPS are not touched.
+
+   THEMES: the swatches in MIRA's title strip set
+     <html data-mira-theme="blue|red|amber|green">  (saved in localStorage
+     key "oix-mira-theme"). Blue is the default when nothing is saved.
+   - Retune a theme: edit its block below.
+   - Add a theme: copy a block, change the name in the selector
+     (e.g. :root[data-mira-theme="violet"]), then add the name to
+     MIRA_THEMES at the bottom of librarian.js so it gets a swatch.
+     --mira-swatch is the colour of its little swatch square.
+   ===================================================================== */
+
+/* Departure Mono (OFL, Helena Zhang) - pixel mono, crisp at 11px / 22px */
+@font-face {
+  font-family: "Departure Mono";
+  src: url("/styles/fonts/DepartureMono-Regular.woff2") format("woff2");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ---------------------------------------------------------------------
+   TOKENS - shared type + BLUE (default)
+   --------------------------------------------------------------------- */
+:root {
+  /* type - pixel chrome, pixel-crisp code */
+  --mira-font-ui: "Departure Mono", "IBM Plex Mono", "Share Tech Mono", monospace;
+  --mira-font-label: "Silkscreen", "Departure Mono", monospace;  /* labels only */
+  --mira-font-code: "Departure Mono", "IBM Plex Mono", "Courier New", monospace;
+  --mira-size: 11px;        /* chrome, buttons, address */
+  --mira-size-label: 8px;   /* pane labels, small chips (Silkscreen is cut for 8px) */
+  --mira-size-code: 11px;   /* editors */
+  --mira-line-height: 1.36; /* editors */
+  --mira-gap: 6px;          /* gutter between strip, tabs, panels, footer */
+  --mira-pad: 8px;          /* inset inside panels */
+
+  /* surfaces + ink */
+  --mira-swatch: #4f7cff;
+  --mira-bg: #0a1330;        /* window body */
+  --mira-panel: #101c42;     /* strip, pane labels, footer */
+  --mira-panel-2: #070d22;   /* editor surface */
+  --mira-gutter: #0a1229;    /* line-number gutter */
+  --mira-edge: #22346a;      /* hairlines + borders */
+  --mira-edge-hi: #3a55a0;   /* hover / focus borders */
+  --mira-text: #dbe4ff;
+  --mira-dim: #7d8cbd;
+  --mira-faint: #4a5a8c;
+  --mira-accent: #6f9bff;    /* active tab, focus, primary button */
+  --mira-accent-ink: #050a1c;/* text sitting on --mira-accent */
+  --mira-mark: #f0d67a;      /* MIRA wordmark */
+  --mira-select: rgba(111, 155, 255, 0.24);
+  --mira-line: rgba(111, 155, 255, 0.07);   /* current line */
+  --mira-cursor: #f0d67a;
+
+  /* syntax - YAML */
+  --mira-syn-key: #8fb0ff;
+  --mira-syn-value: #dbe4ff;
+  --mira-syn-string: #bcd59a;
+  --mira-syn-number: #e8c27a;
+  --mira-syn-meta: #5d6d9f;      /* --- fences, colons */
+  /* syntax - markdown + pocket tokens */
+  --mira-syn-token: #c9a6ff;      /* {{title}} {{deck}} {{paper}} */
+  --mira-syn-token-bg: rgba(201, 166, 255, 0.07);
+  --mira-syn-dress: #8f87c4;      /* {{div:..}} {{/div}} {{.class}} - structure, dimmer */
+  --mira-syn-link: #7fd0e0;       /* [[links]] */
+  --mira-syn-link-bg: transparent;
+  --mira-syn-hash: #9ccf9a;       /* #tags */
+  --mira-syn-heading: #f0d67a;    /* ### heading text */
+  --mira-syn-heading-mark: #8a7a4a; /* the ### itself */
+  --mira-syn-comment: #5d6d9f;
+  --mira-syn-code: #e0b98a;       /* `code` */
+  --mira-syn-code-bg: rgba(224, 185, 138, 0.07);
+  --mira-syn-strong: #ffffff;
+  --mira-syn-em: #b7c6f0;
+  --mira-syn-quote: #8593c2;
+  --mira-syn-url: #7fa6c9;
+  --mira-syn-punct: #5d6d9f;      /* list bullets, ** _ [ ] marks */
+  --mira-syn-linenum: #3c4b7a;
+  --mira-syn-linenum-on: #8fa0d6; /* line number of the current line */
+}
+
+/* ---- RED - oxblood terminal ---- */
+:root[data-mira-theme="red"] {
+  --mira-swatch: #d0504a;
+  --mira-bg: #1c0b0c;
+  --mira-panel: #2a1113;
+  --mira-panel-2: #130708;
+  --mira-gutter: #180909;
+  --mira-edge: #4a2125;
+  --mira-edge-hi: #7a3a3e;
+  --mira-text: #f3dcd6;
+  --mira-dim: #b08480;
+  --mira-faint: #74504d;
+  --mira-accent: #e0645c;
+  --mira-accent-ink: #1a0607;
+  --mira-mark: #f2c7a0;
+  --mira-select: rgba(224, 100, 92, 0.24);
+  --mira-line: rgba(224, 100, 92, 0.07);
+  --mira-cursor: #f2c7a0;
+  --mira-syn-key: #ef8c80;
+  --mira-syn-value: #f3dcd6;
+  --mira-syn-string: #d8c48e;
+  --mira-syn-number: #f0b27a;
+  --mira-syn-meta: #82524f;
+  --mira-syn-token: #f0a0b8;
+  --mira-syn-token-bg: rgba(240, 160, 184, 0.07);
+  --mira-syn-dress: #a8737a;
+  --mira-syn-link: #e8c08a;
+  --mira-syn-hash: #c8c08a;
+  --mira-syn-heading: #f2c7a0;
+  --mira-syn-heading-mark: #8a5e4a;
+  --mira-syn-comment: #82524f;
+  --mira-syn-code: #e8b090;
+  --mira-syn-code-bg: rgba(232, 176, 144, 0.07);
+  --mira-syn-strong: #fff2ee;
+  --mira-syn-em: #e2b8b0;
+  --mira-syn-quote: #a07874;
+  --mira-syn-url: #c09a80;
+  --mira-syn-punct: #82524f;
+  --mira-syn-linenum: #5a3234;
+  --mira-syn-linenum-on: #c08a84;
+}
+
+/* ---- AMBER - warm phosphor ---- */
+:root[data-mira-theme="amber"] {
+  --mira-swatch: #e0a030;
+  --mira-bg: #17110a;
+  --mira-panel: #221a0e;
+  --mira-panel-2: #100b05;
+  --mira-gutter: #140e07;
+  --mira-edge: #4a3818;
+  --mira-edge-hi: #7a5c26;
+  --mira-text: #f4e2c0;
+  --mira-dim: #b49464;
+  --mira-faint: #74603e;
+  --mira-accent: #f0b040;
+  --mira-accent-ink: #1a1004;
+  --mira-mark: #ffd27a;
+  --mira-select: rgba(240, 176, 64, 0.22);
+  --mira-line: rgba(240, 176, 64, 0.07);
+  --mira-cursor: #ffd27a;
+  --mira-syn-key: #f0b860;
+  --mira-syn-value: #f4e2c0;
+  --mira-syn-string: #c8cc8a;
+  --mira-syn-number: #f09a5a;
+  --mira-syn-meta: #806a44;
+  --mira-syn-token: #f2c98a;
+  --mira-syn-token-bg: rgba(242, 201, 138, 0.07);
+  --mira-syn-dress: #a8885a;
+  --mira-syn-link: #a8d0a0;
+  --mira-syn-hash: #c8c87a;
+  --mira-syn-heading: #ffd27a;
+  --mira-syn-heading-mark: #8a6a3a;
+  --mira-syn-comment: #806a44;
+  --mira-syn-code: #e8a878;
+  --mira-syn-code-bg: rgba(232, 168, 120, 0.07);
+  --mira-syn-strong: #fff4dc;
+  --mira-syn-em: #e2c89a;
+  --mira-syn-quote: #a48a60;
+  --mira-syn-url: #b8a070;
+  --mira-syn-punct: #806a44;
+  --mira-syn-linenum: #5a4626;
+  --mira-syn-linenum-on: #c4a060;
+}
+
+/* ---- GREEN - quiet P1 phosphor ---- */
+:root[data-mira-theme="green"] {
+  --mira-swatch: #4fbf6a;
+  --mira-bg: #08150e;
+  --mira-panel: #0e2016;
+  --mira-panel-2: #050e09;
+  --mira-gutter: #07110b;
+  --mira-edge: #1e4029;
+  --mira-edge-hi: #33683f;
+  --mira-text: #d4f0dc;
+  --mira-dim: #7ea88a;
+  --mira-faint: #4a6e55;
+  --mira-accent: #5fd07a;
+  --mira-accent-ink: #04120a;
+  --mira-mark: #c8f0a0;
+  --mira-select: rgba(95, 208, 122, 0.22);
+  --mira-line: rgba(95, 208, 122, 0.07);
+  --mira-cursor: #c8f0a0;
+  --mira-syn-key: #7fd896;
+  --mira-syn-value: #d4f0dc;
+  --mira-syn-string: #c8e08a;
+  --mira-syn-number: #e0c87a;
+  --mira-syn-meta: #4f7a5c;
+  --mira-syn-token: #9ad8c8;
+  --mira-syn-token-bg: rgba(154, 216, 200, 0.07);
+  --mira-syn-dress: #6a9a80;
+  --mira-syn-link: #a8d8f0;
+  --mira-syn-hash: #c8e08a;
+  --mira-syn-heading: #c8f0a0;
+  --mira-syn-heading-mark: #5a8a4a;
+  --mira-syn-comment: #4f7a5c;
+  --mira-syn-code: #d8d08a;
+  --mira-syn-code-bg: rgba(216, 208, 138, 0.07);
+  --mira-syn-strong: #f0fff4;
+  --mira-syn-em: #b0d8bc;
+  --mira-syn-quote: #6e9a7a;
+  --mira-syn-url: #8ab8a0;
+  --mira-syn-punct: #4f7a5c;
+  --mira-syn-linenum: #2e5038;
+  --mira-syn-linenum-on: #7eb08a;
+}
+
+/* =====================================================================
+   BODY + WINDOW
+   ===================================================================== */
+:root .librarian.is-readme {
+  --booth: var(--mira-bg);
+  --booth-hi: var(--mira-panel);
+  --slip: var(--mira-bg);
+  --slip-pink: var(--mira-bg);
+  --rule: var(--mira-edge);
+  --ink: var(--mira-text);
+  --stamp: var(--mira-accent);
+  --ok: var(--mira-bg);
+  --mute: var(--mira-dim);
+  background: var(--mira-bg);
+  color: var(--mira-text);
+  font-family: var(--mira-font-ui);
+  font-size: var(--mira-size);
+  line-height: 1.3;
+  -webkit-font-smoothing: auto;
+  border-left: 1px solid var(--mira-edge);
+}
+:root .librarian.is-readme,
+:root .librarian.is-readme *,
+html[data-sidecar="readme"] .wwwExplorer_chrome,
+html[data-sidecar="readme"] .wwwExplorer_chrome * {
+  text-shadow: none !important;
+}
+:root .librarian.is-readme button,
+:root .librarian.is-readme input,
+:root .librarian.is-readme select,
+:root .librarian.is-readme textarea {
+  font-family: var(--mira-font-ui);
+}
+
+/* popped-out MIRA window chrome */
+html[data-sidecar="readme"] body,
+html[data-sidecar="readme"] .go-shell,
+html[data-sidecar="readme"] .wwwExplorer_stage {
+  background: var(--mira-bg);
+}
+html[data-sidecar="readme"] .wwwExplorer_chrome {
+  background: var(--mira-bg);
+}
+html[data-sidecar="readme"] .wwwExplorer_windowTitleBar {
+  margin: 0;
+  min-height: 0;
+  padding: 5px 8px;
+  background: var(--mira-panel);
+  background-image: none;
+  border: 0;
+  border-bottom: 1px solid var(--mira-edge);
+  color: var(--mira-text);
+}
+html[data-sidecar="readme"] .wwwExplorer_title {
+  font-family: var(--mira-font-ui);
+  font-size: var(--mira-size);
+  color: var(--mira-dim);
+  letter-spacing: 0.02em;
+}
+html[data-sidecar="readme"] .wwwExplorer_mark {
+  font-family: var(--mira-font-label);
+  font-size: var(--mira-size-label);
+  letter-spacing: 0.08em;
+  padding: 3px 6px;
+  background: var(--mira-mark);
+  color: var(--mira-accent-ink);
+  border: 0;
+  box-shadow: none;
+}
+html[data-sidecar="readme"] .sheet-resize {
+  color: var(--mira-faint);
+}
+
+/* the composer is now a flat body, not a white bezel */
+:root .librarian.is-readme .librarian-composer {
+  background: var(--mira-bg);
+  border: 0;
+  margin: 0;
+  padding: var(--mira-gap) var(--mira-gap) 0;
+  gap: var(--mira-gap);
+  color: var(--mira-text);
+}
+
+/* =====================================================================
+   TOP STRIP  - MIRA mark | swatches | address | crate | COPY REFRESH POP
+   ===================================================================== */
+:root .librarian.is-readme .librarian-head.bios-id {
+  margin: 0;
+  padding: 5px var(--mira-pad);
+  gap: 8px;
+  min-height: 0;
+  background: var(--mira-panel);
+  border: 0;
+  border-bottom: 1px solid var(--mira-edge);
+  font-family: var(--mira-font-ui);
+  font-size: var(--mira-size);
+  letter-spacing: 0;
+  color: var(--mira-text);
+}
+:root .librarian.is-readme .librarian-head.bios-id strong {
+  font-family: var(--mira-font-label);
+  font-size: var(--mira-size-label);
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  color: var(--mira-mark);
+  padding: 2px 0;
+}
+:root .librarian.is-readme .librarian-head.bios-id .librarian-path {
+  font-size: var(--mira-size);
+  letter-spacing: 0.02em;
+  color: var(--mira-text);
+  text-transform: none;
+}
+:root .librarian.is-readme .librarian-head.bios-id .tagbay-crate {
+  font-size: var(--mira-size);
+  color: var(--mira-faint);
+  opacity: 1;
+  gap: 6px;
+}
+:root .librarian.is-readme .librarian-head.bios-id .tagbay-crate-id {
+  color: var(--mira-dim);
+  text-decoration: none;
+  max-width: 8.5rem;
+}
+:root .librarian.is-readme .librarian-head.bios-id .tagbay-crate-id:hover {
+  color: var(--mira-text);
+}
+:root .librarian.is-readme .librarian-head .tagbay-copy,
+:root .librarian.is-readme .librarian-head .librarian-pop {
+  font-family: var(--mira-font-label);
+  font-size: var(--mira-size-label);
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  line-height: 1;
+  height: auto;
+  padding: 3px 6px 3px;
+  background: transparent;
+  color: var(--mira-dim);
+  border: 1px solid var(--mira-edge);
+  border-radius: 0;
+  box-shadow: none;
+}
+:root .librarian.is-readme .librarian-head .tagbay-copy:hover,
+:root .librarian.is-readme .librarian-head .librarian-pop:hover {
+  color: var(--mira-text);
+  border-color: var(--mira-edge-hi);
+  background: var(--mira-bg);
+}
+
+/* theme swatches (markup from librarian.js, class .mira-swatches) */
+:root .librarian.is-readme .mira-swatches {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 3px;
+  padding: 0 2px;
+}
+:root .librarian.is-readme .mira-swatch {
+  box-sizing: border-box;
+  width: 9px;
+  height: 9px;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--mira-edge);
+  border-radius: 0;
+  background: var(--sw, #888);
+  cursor: pointer;
+  opacity: 0.55;
+}
+:root .librarian.is-readme .mira-swatch:hover { opacity: 0.9; }
+:root .librarian.is-readme .mira-swatch.is-on {
+  opacity: 1;
+  outline: 1px solid var(--mira-text);
+  outline-offset: 1px;
+}
+:root .librarian.is-readme .mira-swatch[data-mira-theme-pick="blue"]  { --sw: #4f7cff; }
+:root .librarian.is-readme .mira-swatch[data-mira-theme-pick="red"]   { --sw: #d0504a; }
+:root .librarian.is-readme .mira-swatch[data-mira-theme-pick="amber"] { --sw: #e0a030; }
+:root .librarian.is-readme .mira-swatch[data-mira-theme-pick="green"] { --sw: #4fbf6a; }
+
+/* Skyline stamp: smaller, parked at the right end of the tab row */
+:root .librarian.is-readme .skyline-stamp {
+  width: 30px;
+  height: 30px;
+  top: 30px;
+  right: 10px;
+  opacity: 0.8;
+  filter: none;
+}
+:root .librarian.is-readme .librarian-head.bios-id {
+  padding-right: var(--mira-pad);
+}
+
+/* =====================================================================
+   TABS  - room letter | shell | page | css
+   ===================================================================== */
+:root .librarian.is-readme .bios-doors {
+  gap: 0;
+  margin: 0;
+  padding: 0 44px 0 0; /* room for the stamp */
+  border-bottom: 1px solid var(--mira-edge);
+  align-items: flex-end;
+}
+:root .librarian.is-readme .bios-doors .readme-tab,
+:root .librarian.is-readme .readme-tab {
+  font-family: var(--mira-font-ui);
+  font-size: var(--mira-size);
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  text-transform: lowercase;
+  line-height: 1;
+  padding: 6px 12px 5px;
+  margin: 0 2px -1px 0;
+  background: transparent;
+  color: var(--mira-dim);
+  border: 1px solid transparent;
+  border-bottom: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+:root .librarian.is-readme .bios-doors .readme-tab:hover,
+:root .librarian.is-readme .readme-tab:hover {
+  color: var(--mira-text);
+  background: var(--mira-panel);
+}
+/* one look for every door; was cyan / violet / yellow / green per door */
+:root .librarian.is-readme .bios-doors .readme-tab.is-on,
+:root .librarian.is-readme .bios-doors .readme-tab[data-readme-door].is-on,
+:root .librarian.is-readme .readme-tab.is-on {
+  color: var(--mira-text);
+  background: var(--mira-panel-2);
+  border-color: var(--mira-edge);
+  box-shadow: inset 0 2px 0 var(--mira-accent);
+  font-weight: 400;
+}
+
+/* =====================================================================
+   PANELS  - headers / markdown / css / letter
+   ===================================================================== */
+:root .librarian.is-readme #readmePage {
+  gap: var(--mira-gap);
+}
+:root .librarian.is-readme .readme-pane {
+  gap: 0;
+}
+:root .librarian.is-readme .readme-pane-bar,
+:root .librarian.is-readme .readme-pane.is-yaml .readme-pane-bar,
+:root .librarian.is-readme .readme-pane.is-md .readme-pane-bar,
+:root .librarian.is-readme .readme-pane.is-css .readme-pane-bar,
+:root .librarian.is-readme #readmePage label {
+  font-family: var(--mira-font-label);
+  font-size: var(--mira-size-label);
+  font-weight: 400;
+  /* Silkscreen's lowercase are small caps: "headers · shell" reads as small caps */
+  text-transform: lowercase;
+  letter-spacing: 0.1em;
+  color: var(--mira-dim);
+  background: var(--mira-panel);
+  border: 1px solid var(--mira-edge);
+  border-bottom: 0;
+  padding: 4px var(--mira-pad) 3px;
+  min-height: 0;
+}
+:root .librarian.is-readme .readme-letter-label,
+:root .librarian.is-readme .readme-coat-label {
+  font-family: var(--mira-font-label);
+  font-size: var(--mira-size-label);
+  color: var(--mira-dim);
+  letter-spacing: 0.1em;
+  text-transform: lowercase;
+}
+
+/* plain textareas (before CodeMirror loads, and the letter / help leafs) */
+:root .librarian.is-readme .librarian-letter,
+:root .librarian.is-readme .librarian-leaf,
+:root .librarian.is-readme textarea.readme-headers,
+:root .librarian.is-readme .readme-pane.is-yaml .librarian-leaf,
+:root .librarian.is-readme .readme-pane.is-yaml .readme-headers,
+:root .librarian.is-readme .readme-pane.is-md .librarian-leaf,
+:root .librarian.is-readme .readme-pane.is-md .librarian-letter {
+  font-family: var(--mira-font-code);
+  font-size: var(--mira-size-code);
+  line-height: var(--mira-line-height);
+  color: var(--mira-text);
+  background: var(--mira-panel-2);
+  border: 1px solid var(--mira-edge);
+  border-radius: 0;
+  box-shadow: none;
+  caret-color: var(--mira-cursor);
+  padding: var(--mira-pad);
+}
+:root .librarian.is-readme .librarian-letter:focus,
+:root .librarian.is-readme .librarian-leaf:focus,
+:root .librarian.is-readme textarea.readme-headers:focus {
+  border-color: var(--mira-edge-hi);
+  box-shadow: none;
+}
+:root .librarian.is-readme .librarian-leaf::placeholder { color: var(--mira-faint); }
+:root .librarian.is-readme .librarian-letter::selection,
+:root .librarian.is-readme .readme-headers::selection,
+:root .librarian.is-readme .librarian-leaf::selection {
+  background: var(--mira-select);
+  color: inherit;
+}
+/* rendered room letter / help printout */
+:root .librarian.is-readme .readme-letter-view {
+  background: var(--mira-panel-2);
+  color: var(--mira-text);
+  border: 1px solid var(--mira-edge);
+}
+
+/* ---- CodeMirror surfaces ---- */
+:root .librarian.is-readme .CodeMirror,
+:root .librarian.is-readme .readme-pane .CodeMirror,
+:root .librarian.is-readme .readme-pane.is-yaml .CodeMirror,
+:root .librarian.is-readme .readme-pane.is-css .CodeMirror,
+:root .librarian.is-readme .cm-s-material-darker.CodeMirror,
+:root .librarian.is-readme .readme-pane.is-yaml .cm-s-material-darker.CodeMirror {
+  background: var(--mira-panel-2) !important;
+  color: var(--mira-text);
+  font-family: var(--mira-font-code);
+  font-size: var(--mira-size-code);
+  line-height: var(--mira-line-height);
+  border: 1px solid var(--mira-edge);
+  border-left: 1px solid var(--mira-edge);
+  border-radius: 0;
+  box-shadow: none;
+}
+:root .librarian.is-readme .CodeMirror-focused,
+:root .librarian.is-readme .readme-pane.is-yaml .CodeMirror-focused {
+  border-color: var(--mira-edge-hi);
+}
+:root .librarian.is-readme .CodeMirror-gutters,
+:root .librarian.is-readme .readme-pane.is-yaml .CodeMirror-gutters,
+:root .librarian.is-readme .cm-s-material-darker .CodeMirror-gutters {
+  background: var(--mira-gutter) !important;
+  border-right: 1px solid var(--mira-edge);
+}
+:root .librarian.is-readme .CodeMirror-linenumber,
+:root .librarian.is-readme .cm-s-material-darker .CodeMirror-linenumber,
+:root .librarian.is-readme .readme-gutter {
+  color: var(--mira-syn-linenum);
+  font-family: var(--mira-font-code);
+  padding: 0 6px 0 4px;
+}
+:root .librarian.is-readme .CodeMirror-activeline-gutter .CodeMirror-linenumber,
+:root .librarian.is-readme .cm-s-material-darker .CodeMirror-activeline-gutter .CodeMirror-linenumber {
+  color: var(--mira-syn-linenum-on);
+}
+:root .librarian.is-readme .CodeMirror-focused .CodeMirror-activeline-background,
+:root .librarian.is-readme .cm-s-material-darker.CodeMirror-focused .CodeMirror-activeline-background,
+:root .librarian.is-readme .hl-line {
+  background: var(--mira-line);
+}
+:root .librarian.is-readme .CodeMirror-activeline-background,
+:root .librarian.is-readme .cm-s-material-darker .CodeMirror-activeline-background,
+:root .librarian.is-readme .CodeMirror-activeline-gutter,
+:root .librarian.is-readme .cm-s-material-darker .CodeMirror-activeline-gutter {
+  background: transparent;
+}
+:root .librarian.is-readme .CodeMirror-focused .CodeMirror-activeline-gutter,
+:root .librarian.is-readme .cm-s-material-darker.CodeMirror-focused .CodeMirror-activeline-gutter {
+  background: var(--mira-line);
+}
+:root .librarian.is-readme .CodeMirror-cursor {
+  border-left: 2px solid var(--mira-cursor) !important;
+}
+:root .librarian.is-readme .CodeMirror-selected,
+:root .librarian.is-readme .CodeMirror-focused .CodeMirror-selected,
+:root .librarian.is-readme .cm-s-material-darker .CodeMirror-selected,
+:root .librarian.is-readme .cm-s-material-darker.CodeMirror-focused .CodeMirror-selected {
+  background: var(--mira-select) !important;
+}
+:root .librarian.is-readme .CodeMirror-line::selection,
+:root .librarian.is-readme .CodeMirror-line > span::selection,
+:root .librarian.is-readme .CodeMirror-line > span > span::selection {
+  background: var(--mira-select);
+}
+
+/* =====================================================================
+   SYNTAX  - one class per piece, one token per class
+   ===================================================================== */
+/* base text in both modes */
+:root .librarian.is-readme .cm-s-material-darker .CodeMirror-code,
+:root .librarian.is-readme .cm-s-material-darker .cm-variable,
+:root .librarian.is-readme .cm-s-material-darker .cm-variable-2,
+:root .librarian.is-readme .cm-s-material-darker .cm-variable-3 {
+  color: var(--mira-syn-value);
+}
+/* YAML (headers pane) */
+:root .librarian.is-readme .readme-pane.is-yaml .cm-s-material-darker .cm-atom,
+:root .librarian.is-readme .readme-pane .cm-s-material-darker .cm-atom {
+  color: var(--mira-syn-key);
+}
+:root .librarian.is-readme .cm-s-material-darker .cm-string,
+:root .librarian.is-readme .cm-s-material-darker .cm-string-2 {
+  color: var(--mira-syn-string);
+}
+:root .librarian.is-readme .cm-s-material-darker .cm-number,
+:root .librarian.is-readme .cm-s-material-darker .cm-keyword {
+  color: var(--mira-syn-number);
+}
+:root .librarian.is-readme .cm-s-material-darker .cm-meta,
+:root .librarian.is-readme .cm-s-material-darker .cm-def {
+  color: var(--mira-syn-meta);
+}
+/* markdown headings: one quiet heading colour, ### mark dimmer */
+:root .librarian.is-readme .cm-s-material-darker .cm-header,
+:root .librarian.is-readme .cm-s-material-darker .cm-header-1,
+:root .librarian.is-readme .cm-s-material-darker .cm-header-2,
+:root .librarian.is-readme .cm-s-material-darker .cm-header-3,
+:root .librarian.is-readme .cm-s-material-darker .cm-header-4,
+:root .librarian.is-readme .cm-s-material-darker .cm-header-5,
+:root .librarian.is-readme .cm-s-material-darker .cm-header-6 {
+  color: var(--mira-syn-heading);
+  font-size: 1em;
+  font-weight: 400;
+}
+:root .librarian.is-readme .cm-s-material-darker .cm-formatting-header {
+  color: var(--mira-syn-heading-mark);
+  opacity: 1;
+  font-weight: 400;
+}
+:root .librarian.is-readme .cm-s-material-darker .cm-strong { color: var(--mira-syn-strong); font-weight: 400; }
+:root .librarian.is-readme .cm-s-material-darker .cm-em { color: var(--mira-syn-em); font-style: italic; }
+:root .librarian.is-readme .cm-s-material-darker .cm-link { color: var(--mira-syn-link); text-decoration: none; }
+:root .librarian.is-readme .cm-s-material-darker .cm-url { color: var(--mira-syn-url); }
+:root .librarian.is-readme .cm-s-material-darker .cm-quote { color: var(--mira-syn-quote); font-style: normal; }
+:root .librarian.is-readme .cm-s-material-darker .cm-hr,
+:root .librarian.is-readme .cm-s-material-darker .cm-formatting-hr { color: var(--mira-syn-meta); }
+:root .librarian.is-readme .cm-s-material-darker .cm-formatting-list,
+:root .librarian.is-readme .cm-s-material-darker .cm-formatting-quote,
+:root .librarian.is-readme .cm-s-material-darker .cm-formatting-strong,
+:root .librarian.is-readme .cm-s-material-darker .cm-formatting-em,
+:root .librarian.is-readme .cm-s-material-darker .cm-formatting-link {
+  color: var(--mira-syn-punct);
+}
+/* markdown `code` (CodeMirror calls it comment) */
+:root .librarian.is-readme .cm-s-material-darker .cm-comment {
+  color: var(--mira-syn-code);
+  background: var(--mira-syn-code-bg);
+  border-radius: 0;
+  font-family: var(--mira-font-code);
+  font-style: normal;
+}
+/* real comments in YAML + CSS stay dim */
+:root .librarian.is-readme .readme-pane.is-yaml .cm-s-material-darker .cm-comment,
+:root .librarian.is-readme .readme-pane.is-css .cm-s-material-darker .cm-comment {
+  color: var(--mira-syn-comment);
+  background: transparent;
+}
+/* pocket {{tokens}} */
+:root .librarian.is-readme .cm-s-material-darker .cm-pg-token {
+  color: var(--mira-syn-token);
+  background: var(--mira-syn-token-bg);
+  border-radius: 0;
+  font-weight: 400;
+  font-family: var(--mira-font-code);
+}
+/* structure tokens {{div:..}} {{/div}} {{span}} {{.class}} {{#id}} */
+:root .librarian.is-readme .cm-s-material-darker .cm-pg-token-dress {
+  color: var(--mira-syn-dress);
+  background: transparent;
+  border-radius: 0;
+  font-weight: 400;
+  font-family: var(--mira-font-code);
+}
+/* [[links]] */
+:root .librarian.is-readme .cm-s-material-darker .cm-pg-wiki {
+  color: var(--mira-syn-link);
+  background: var(--mira-syn-link-bg);
+  border-radius: 0;
+  font-weight: 400;
+  text-decoration: none;
+}
+/* #tags */
+:root .librarian.is-readme .cm-s-material-darker .cm-pg-hash {
+  color: var(--mira-syn-hash);
+  font-weight: 400;
+}
+/* overlay keeps markdown's underline on [[..]] - drop it */
+:root .librarian.is-readme .cm-s-material-darker .cm-pg-wiki.cm-link,
+:root .librarian.is-readme .cm-s-material-darker .cm-link.cm-pg-wiki {
+  text-decoration: none;
+}
+/* old token hooks, same palette */
+:root .librarian.is-readme .tok-key { color: var(--mira-syn-key); }
+:root .librarian.is-readme .tok-str { color: var(--mira-syn-string); }
+:root .librarian.is-readme .tok-num,
+:root .librarian.is-readme .tok-bool { color: var(--mira-syn-number); }
+:root .librarian.is-readme .tok-comment { color: var(--mira-syn-comment); font-style: normal; }
+:root .librarian.is-readme .tok-head { color: var(--mira-syn-heading); font-weight: 400; }
+:root .librarian.is-readme .tok-em { color: var(--mira-syn-em); }
+:root .librarian.is-readme .tok-strong { color: var(--mira-syn-strong); font-weight: 400; }
+:root .librarian.is-readme .tok-tag,
+:root .librarian.is-readme .tok-hash { color: var(--mira-syn-hash); }
+:root .librarian.is-readme .tok-link { color: var(--mira-syn-link); text-decoration: none; }
+:root .librarian.is-readme .tok-code { color: var(--mira-syn-code); background: var(--mira-syn-code-bg); border-radius: 0; }
+
+/* =====================================================================
+   FOOTER  - file actions left | HOSTS CRATES HELP right
+   ===================================================================== */
+:root .librarian.is-readme .bios-actions {
+  gap: 6px;
+  margin: 0 calc(-1 * var(--mira-gap));
+  padding: 5px var(--mira-pad);
+  background: var(--mira-panel);
+  border-top: 1px solid var(--mira-edge);
+}
+:root .librarian.is-readme .bios-act-group {
+  gap: 4px;
+}
+:root .librarian.is-readme .bios-act-group + .bios-act-group {
+  padding-left: 8px;
+  border-left: 1px solid var(--mira-edge);
+}
+:root .librarian.is-readme .bios-act-help,
+:root .librarian.is-readme .bios-act-group + .bios-act-help {
+  margin-left: auto;
+  margin-right: 0;
+  padding-right: 0;
+  background: var(--mira-panel);
+}
+:root .librarian.is-readme .librarian-store,
+:root .librarian.is-readme .bios-actions .librarian-store,
+:root .librarian.is-readme .bios-act-help .librarian-store,
+:root .librarian.is-readme .bios-act-lore .librarian-store,
+:root .librarian.is-readme .readme-hosts-fab,
+:root .librarian.is-readme .readme-crates-fab,
+:root .librarian.is-readme .readme-help-fab {
+  font-family: var(--mira-font-ui);
+  font-size: var(--mira-size);
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  line-height: 1;
+  padding: 4px 6px;
+  margin: 0;
+  background: transparent;
+  color: var(--mira-text);
+  border: 1px solid var(--mira-edge);
+  border-radius: 0;
+  box-shadow: none;
+}
+:root .librarian.is-readme .librarian-store:hover,
+:root .librarian.is-readme .bios-actions .librarian-store:hover,
+:root .librarian.is-readme .bios-act-help .librarian-store:hover {
+  background: var(--mira-bg);
+  color: var(--mira-text);
+  border-color: var(--mira-edge-hi);
+}
+:root .librarian.is-readme .bios-act-help .librarian-store {
+  color: var(--mira-dim);
+}
+/* KEEP (primary) */
+:root .librarian.is-readme .bios-act-primary .librarian-store,
+:root .librarian.is-readme .bios-act-primary .readme-letter-edit-btn {
+  background: transparent;
+  color: var(--mira-accent);
+  border-color: var(--mira-accent);
+}
+:root .librarian.is-readme .bios-act-primary .librarian-store:hover,
+:root .librarian.is-readme .bios-act-primary .readme-letter-edit-btn:hover {
+  background: var(--mira-accent);
+  color: var(--mira-accent-ink);
+  border-color: var(--mira-accent);
+}
+:root .librarian.is-readme .bios-plus-toggle {
+  color: var(--mira-accent);
+  border-color: var(--mira-edge);
+}
+:root .librarian.is-readme .bios-act-file.is-plus-collapsed:hover .bios-plus-tray,
+:root .librarian.is-readme .bios-act-file.is-plus-collapsed:focus-within .bios-plus-tray {
+  background: var(--mira-panel);
+  border: 1px solid var(--mira-edge);
+}
+:root .librarian.is-readme .librarian-hint,
+:root .librarian.is-readme .librarian-status {
+  font-family: var(--mira-font-ui);
+  font-size: var(--mira-size);
+  color: var(--mira-dim);
+}
+:root .librarian.is-readme .librarian-status:empty {
+  display: none;
+}
+
+/* =====================================================================
+   SIDE PANES  - hosts / crates / help / coat: bring onto the tokens
+   ===================================================================== */
+:root .librarian.is-readme .readme-hosts-bar,
+:root .librarian.is-readme .readme-crates-bar,
+:root .librarian.is-readme #readmeHelpBar,
+:root .librarian.is-readme #readmeCoatBar {
+  background: var(--mira-panel);
+  border-color: var(--mira-edge);
+  color: var(--mira-dim);
+}
+:root .librarian.is-readme .readme-hosts-select,
+:root .librarian.is-readme .readme-crates-mode,
+:root .librarian.is-readme .readme-crates-q,
+:root .librarian.is-readme .readme-coat-type-input,
+:root .librarian.is-readme .readme-coat-font-select {
+  font-family: var(--mira-font-ui);
+  font-size: var(--mira-size);
+  color: var(--mira-text);
+  background: var(--mira-panel-2);
+  border: 1px solid var(--mira-edge);
+  border-radius: 0;
+  box-shadow: none;
+}
+:root .librarian.is-readme .readme-coat-tab {
+  font-family: var(--mira-font-ui);
+  font-size: var(--mira-size);
+  color: var(--mira-dim);
+  background: transparent;
+  border: 1px solid var(--mira-edge);
+  border-radius: 0;
+}
+:root .librarian.is-readme .readme-coat-tab.is-on,
+:root .librarian.is-readme .readme-coat-tab[aria-selected="true"] {
+  color: var(--mira-accent-ink);
+  background: var(--mira-accent);
+  border-color: var(--mira-accent);
+}
+
+/* modals (+ page, + folder, rename, + shell ...) */
+:root .librarian.is-readme .librarian-modal-card {
+  background: var(--mira-panel);
+  color: var(--mira-text);
+  border: 1px solid var(--mira-edge-hi);
+  border-radius: 0;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.5);
+  font-family: var(--mira-font-ui);
+  font-size: var(--mira-size);
+}
+:root .librarian.is-readme .librarian-modal-card > strong {
+  font-family: var(--mira-font-label);
+  font-size: var(--mira-size-label);
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  color: var(--mira-mark);
+}
+:root .librarian.is-readme .librarian-modal-card label {
+  font-family: var(--mira-font-label);
+  font-size: var(--mira-size-label);
+  color: var(--mira-dim);
+  letter-spacing: 0.1em;
+  text-transform: lowercase;
+}
+:root .librarian.is-readme .librarian-modal-card .librarian-onto {
+  color: var(--mira-dim);
+}
+:root .librarian.is-readme .librarian-modal-card input,
+:root .librarian.is-readme .librarian-modal-card select,
+:root .librarian.is-readme .librarian-modal-card textarea {
+  font-family: var(--mira-font-ui);
+  font-size: var(--mira-size);
+  color: var(--mira-text);
+  background: var(--mira-panel-2);
+  border: 1px solid var(--mira-edge);
+  border-radius: 0;
+  box-shadow: none;
+}
+:root .librarian.is-readme .librarian-modal-card input:focus,
+:root .librarian.is-readme .librarian-modal-card select:focus,
+:root .librarian.is-readme .librarian-modal-card textarea:focus {
+  border-color: var(--mira-accent);
+  outline: none;
+}
+:root .librarian.is-readme .librarian-modal-actions button {
+  font-family: var(--mira-font-ui);
+  font-size: var(--mira-size);
+  text-transform: uppercase;
+  padding: 4px 8px;
+  background: transparent;
+  color: var(--mira-dim);
+  border: 1px solid var(--mira-edge);
+  border-radius: 0;
+  box-shadow: none;
+}
+:root .librarian.is-readme .librarian-modal-actions .librarian-store,
+:root .librarian.is-readme .librarian-modal-actions [data-modal-ok] {
+  color: var(--mira-accent);
+  border-color: var(--mira-accent);
+}
+:root .librarian.is-readme .librarian-modal-actions button:hover {
+  color: var(--mira-text);
+  border-color: var(--mira-edge-hi);
+  background: var(--mira-bg);
+}
+:root .librarian.is-readme .librarian-modal-actions [data-modal-ok]:hover {
+  background: var(--mira-accent);
+  color: var(--mira-accent-ink);
+}
+
+/* selects (old BIOS rules use !important, so these do too) */
+:root .librarian.is-readme select {
+  font-family: var(--mira-font-ui) !important;
+  font-size: var(--mira-size) !important;
+  color: var(--mira-text) !important;
+  background-color: var(--mira-panel-2) !important;
+  background-image: linear-gradient(45deg, transparent 50%, var(--mira-dim) 50%),
+    linear-gradient(135deg, var(--mira-dim) 50%, transparent 50%) !important;
+  border: 1px solid var(--mira-edge) !important;
+}
+:root .librarian.is-readme select:hover {
+  border-color: var(--mira-edge-hi) !important;
+  color: var(--mira-text) !important;
+}
+:root .librarian.is-readme select:focus {
+  border-color: var(--mira-accent) !important;
+  color: var(--mira-text) !important;
+  box-shadow: none !important;
+}
+:root .librarian.is-readme select option {
+  background: var(--mira-panel-2);
+  color: var(--mira-text);
+}
+
+/* MIRA's custom dropdowns (.bios-dd replaces the native selects) */
+:root .librarian.is-readme .bios-dd-btn {
+  font-family: var(--mira-font-ui);
+  font-size: var(--mira-size);
+  letter-spacing: 0;
+  color: var(--mira-text);
+  background-color: var(--mira-panel-2);
+  background-image: linear-gradient(45deg, transparent 50%, var(--mira-dim) 50%),
+    linear-gradient(135deg, var(--mira-dim) 50%, transparent 50%);
+  border: 1px solid var(--mira-edge);
+  border-radius: 0;
+  box-shadow: none;
+}
+:root .librarian.is-readme .bios-dd-btn:hover {
+  border-color: var(--mira-edge-hi);
+  color: var(--mira-text);
+}
+:root .librarian.is-readme .bios-dd.is-open .bios-dd-btn,
+:root .librarian.is-readme .bios-dd-btn:focus,
+:root .librarian.is-readme .readme-crates-mode.bios-dd .bios-dd-btn,
+:root .librarian.is-readme .bios-dd.readme-crates-mode .bios-dd-btn {
+  border-color: var(--mira-accent);
+  color: var(--mira-text);
+  box-shadow: none;
+}
+:root .librarian.is-readme .readme-crates-mode.bios-dd .bios-dd-btn:not(:focus),
+:root .librarian.is-readme .bios-dd.readme-crates-mode:not(.is-open) .bios-dd-btn:not(:focus) {
+  border-color: var(--mira-edge);
+}
+:root .librarian.is-readme .bios-dd-list {
+  background: var(--mira-panel-2);
+  border: 1px solid var(--mira-edge-hi);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5);
+}
+:root .librarian.is-readme .bios-dd-opt {
+  font-family: var(--mira-font-ui);
+  font-size: var(--mira-size);
+  color: var(--mira-text);
+}
+:root .librarian.is-readme .bios-dd-opt:hover,
+:root .librarian.is-readme .bios-dd-opt.is-selected {
+  background: var(--mira-panel);
+  color: var(--mira-accent);
+}
+:root .librarian.is-readme .bios-dd-opt.is-disabled,
+:root .librarian.is-readme .bios-dd.is-host-off .bios-dd-btn,
+:root .librarian.is-readme .bios-dd-opt.is-host-off {
+  color: var(--mira-faint);
+}
+
+/* scrollbars */
+:root .librarian.is-readme,
+html[data-sidecar="readme"],
+html[data-sidecar="readme"] .go-shell {
+  scrollbar-color: var(--mira-edge-hi) var(--mira-panel-2);
+}
+:root .librarian.is-readme *::-webkit-scrollbar-track,
+html[data-sidecar="readme"] *::-webkit-scrollbar-track { background: var(--mira-panel-2); }
+:root .librarian.is-readme *::-webkit-scrollbar-thumb,
+html[data-sidecar="readme"] *::-webkit-scrollbar-thumb {
+  background: var(--mira-edge);
+  border: 1px solid var(--mira-panel-2);
+}
+:root .librarian.is-readme *::-webkit-scrollbar-thumb:hover,
+html[data-sidecar="readme"] *::-webkit-scrollbar-thumb:hover { background: var(--mira-edge-hi); }
+:root .librarian.is-readme *::-webkit-scrollbar-corner,
+html[data-sidecar="readme"] *::-webkit-scrollbar-corner { background: var(--mira-panel-2); }
+
+/* ---------------------------------------------------------------------
+   ROOM LETTER PRINTOUT (2026-10-10) - the rendered letter in MIRA's
+   'room letter' tab (and the help / hosts printouts, same
+   .readme-letter-view). Follows the --mira-* theme instead of the old
+   BIOS cyan / yellow in term-shared.css. Bitter serif stays.
+   Retune: --mira-letter-size / --mira-letter-line below.
+   --------------------------------------------------------------------- */
+:root {
+  --mira-letter-size: 13px;
+  --mira-letter-line: 1.5;
+}
+:root .librarian.is-readme .readme-letter-view {
+  font-size: var(--mira-letter-size);
+  line-height: var(--mira-letter-line);
+  letter-spacing: 0;
+  scrollbar-color: var(--mira-edge-hi) var(--mira-panel-2);
+}
+:root .librarian.is-readme .readme-letter-view::-webkit-scrollbar-track { background: var(--mira-panel-2); }
+:root .librarian.is-readme .readme-letter-view::-webkit-scrollbar-thumb {
+  background: var(--mira-edge);
+  border: 1px solid var(--mira-panel-2);
+}
+:root .librarian.is-readme .readme-letter-view::-webkit-scrollbar-thumb:hover { background: var(--mira-edge-hi); }
+:root .librarian.is-readme .readme-letter-view::-webkit-scrollbar-corner { background: var(--mira-panel-2); }
+
+/* body ink */
+:root .librarian.is-readme .readme-letter-view p,
+:root .librarian.is-readme .readme-letter-view ul,
+:root .librarian.is-readme .readme-letter-view ol,
+:root .librarian.is-readme .readme-letter-view td { color: var(--mira-text); }
+
+/* headings: a step smaller, theme mark / accent */
+:root .librarian.is-readme .readme-letter-view h1 {
+  font-size: 1.3em;
+  color: var(--mira-text);
+  border-bottom-color: var(--mira-edge);
+}
+:root .librarian.is-readme .readme-letter-view h2 { font-size: 1.12em; color: var(--mira-syn-heading, var(--mira-mark)); }
+:root .librarian.is-readme .readme-letter-view h3 { font-size: 1.04em; color: var(--mira-accent); }
+:root .librarian.is-readme .readme-letter-view h4,
+:root .librarian.is-readme .readme-letter-view h5,
+:root .librarian.is-readme .readme-letter-view h6 { font-size: 1em; color: var(--mira-dim); }
+
+/* inline */
+:root .librarian.is-readme .readme-letter-view strong { font-weight: 600; color: var(--mira-syn-strong, var(--mira-text)); }
+:root .librarian.is-readme .readme-letter-view em { font-style: italic; color: var(--mira-syn-em, var(--mira-dim)); }
+:root .librarian.is-readme .readme-letter-view a {
+  color: var(--mira-syn-link, var(--mira-accent));
+  background: none;
+  border: 0;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+  text-underline-offset: 2px;
+}
+:root .librarian.is-readme .readme-letter-view a:hover { text-decoration-color: currentColor; }
+:root .librarian.is-readme .readme-letter-view code {
+  font-family: var(--mira-font-code);
+  font-size: 0.85em;
+  color: var(--mira-syn-code, var(--mira-text));
+  background: var(--mira-syn-code-bg, var(--mira-line));
+  border: 1px solid color-mix(in srgb, var(--mira-edge) 70%, transparent);
+  border-radius: 2px;
+  padding: 0 0.25em;
+}
+:root .librarian.is-readme .readme-letter-view pre {
+  background: var(--mira-panel);
+  border: 1px solid var(--mira-edge);
+  color: var(--mira-text);
+  font-family: var(--mira-font-code);
+  font-size: var(--mira-size-code);
+}
+:root .librarian.is-readme .readme-letter-view pre code { border: 0; background: none; padding: 0; font-size: 1em; }
+:root .librarian.is-readme .readme-letter-view hr { border-top-color: var(--mira-edge); }
+
+/* blockquote + table */
+:root .librarian.is-readme .readme-letter-view blockquote {
+  border-left: 2px solid var(--mira-accent);
+  background: var(--mira-panel);
+  color: var(--mira-dim);
+}
+:root .librarian.is-readme .readme-letter-view table { font-size: 0.85em; letter-spacing: 0; }
+:root .librarian.is-readme .readme-letter-view th,
+:root .librarian.is-readme .readme-letter-view td { border-color: var(--mira-edge); }
+:root .librarian.is-readme .readme-letter-view th {
+  color: var(--mira-accent);
+  background: var(--mira-panel);
+}

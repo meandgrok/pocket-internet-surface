@@ -1,0 +1,1472 @@
+/* =====================================================================
+   AB terminal  (term-ab.css)   old cabinet name: DETECTIVE (aka agent)
+   Selectors: .librarian.is-agent / .is-detective,
+   html[data-sidecar="detective"], body.detective-open #detective
+   Loads after term-shared.css and term-io.css.
+   ===================================================================== */
+
+body.detective-open #detective,
+body.agent-open #agent {
+  display: flex;
+}
+
+/* Agent — hunt booth. Dark blood wood, stained manila cards.
+   Same catalog bones as Librarian, warped: scan, skew, stamp heat. */
+.librarian.is-agent {
+  --booth: #16090b;
+  --booth-hi: #2a1010;
+  --slip: #120808;
+  --slip-pink: #201014;
+  --rule: #c4202a;
+  --ink: #f4e4d4;
+  --stamp: #e01820;
+  --ok: #c4202a;
+  --mute: #a07068;
+  --fill-edge: rgba(196, 32, 42, 0.35);
+  --fill-inset: #ff3a3214;
+  font-family: "Share Tech Mono", "Courier New", monospace;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--ink);
+  position: relative;
+  isolation: isolate;
+  background:
+    repeating-linear-gradient(
+      0deg,
+      rgba(80, 0, 0, 0.16) 0 1px,
+      transparent 1px 4px
+    ),
+    radial-gradient(ellipse at 78% -8%, rgba(220, 20, 30, 0.28), transparent 46%),
+    linear-gradient(180deg, var(--booth-hi) 0 2.35rem, var(--booth) 2.35rem);
+  text-shadow: none;
+  box-shadow:
+    inset 2px 2px 0 #ff3a3214,
+    inset -1px -1px 0 #00000088;
+}
+
+.librarian.is-agent .librarian-head {
+  font-family: "Black Ops One", "Share Tech Mono", sans-serif;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #ff3a32;
+  text-shadow:
+    2px 0 0 rgba(255, 0, 40, 0.55),
+    -2px 0 0 rgba(80, 0, 0, 0.7),
+    0 0 12px rgba(255, 40, 40, 0.45);
+}
+
+.librarian.is-agent .librarian-head strong {
+  display: inline-block;
+  transform-origin: left center;
+}
+
+.librarian.is-agent .librarian-count,
+.librarian.is-agent .librarian-path,
+.librarian.is-agent .librarian-hint,
+.librarian.is-agent .librarian-status,
+.librarian.is-agent .librarian-kicker {
+  color: var(--mute);
+  text-shadow: none;
+  font-family: "Share Tech Mono", "Courier New", monospace;
+}
+
+.librarian.is-agent .librarian-pop {
+  font-family: "Share Tech Mono", "Courier New", monospace;
+  color: #ff3a32;
+  border-color: #c4202a;
+}
+
+.librarian.is-agent .librarian-head-tools .tagbay-copy,
+.librarian.is-agent .librarian-head-tools .librarian-pop {
+  border: 1px solid rgba(196, 32, 42, 0.5);
+  background: #1a0808;
+  color: #e07068;
+}
+
+.librarian.is-agent .librarian-head-tools .tagbay-copy:hover,
+.librarian.is-agent .librarian-head-tools .librarian-pop:hover {
+  border-color: #ff3a32;
+  color: #f4e4d4;
+  background: #2a0c0c;
+}
+
+.librarian.is-agent.is-catalog .librarian-head strong::after {
+  content: " · hunt";
+}
+
+.librarian.is-agent .librarian-kicker {
+  color: var(--rule);
+  border-bottom-color: rgba(196, 32, 42, 0.4);
+}
+
+.librarian.is-agent.is-catalog .librarian-composer,
+.librarian.is-agent .librarian-composer {
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid rgba(196, 32, 42, 0.35);
+  box-shadow: none;
+}
+
+.librarian.is-agent .librarian-leaf,
+.librarian.is-agent .tagbay-input.librarian-leaf {
+  background: #f3e6c4;
+  color: #1a0c0c;
+  border: 1px solid #c4a090;
+  font-family: "Share Tech Mono", "Courier New", monospace;
+}
+
+.librarian.is-agent .librarian-leaf::placeholder {
+  color: #8a4038;
+  opacity: 0.85;
+}
+
+.librarian.is-agent .hunt-pad {
+  display: flex;
+  flex-direction: column;
+  gap: 0.28em;
+  margin: 0 0 0.55em;
+  padding: 0 0 0.55em;
+  border-bottom: 1px dashed rgba(196, 32, 42, 0.35);
+}
+
+.librarian.is-agent .hunt-pad .tagbay-input {
+  width: 100%;
+  box-sizing: border-box;
+  background: #f3e6c4;
+  color: #1a0c0c;
+  border: 1px solid #c4a090;
+  font-family: "Share Tech Mono", "Courier New", monospace;
+  font-size: 12px;
+}
+
+.librarian.is-agent .hunt-pad textarea.hunt-body {
+  min-height: 4.8em;
+  resize: vertical;
+  line-height: 1.35;
+}
+
+.librarian.is-agent .hunt-pad [data-add-hunt] {
+  align-self: flex-start;
+}
+
+.librarian.is-agent .hunt-slip .catalog-value {
+  display: flex;
+  flex-direction: column;
+  gap: 0.08em;
+}
+
+.librarian.is-agent .hunt-when,
+.librarian.is-agent .hunt-mind {
+  font-size: 9px;
+  letter-spacing: 0.04em;
+  color: var(--mute, #6a4a38);
+}
+
+.librarian.is-agent .librarian-stack,
+.librarian.is-agent.is-catalog .librarian-stack {
+  background:
+    repeating-linear-gradient(
+      90deg,
+      transparent 0 27px,
+      rgba(196, 32, 42, 0.07) 27px 28px
+    ),
+    rgba(0, 0, 0, 0.22);
+  border: 1px solid rgba(196, 32, 42, 0.35);
+  box-shadow: inset 0 1px 0 #ff3a3214;
+  color: var(--ink);
+}
+
+.librarian.is-agent.is-catalog .librarian-modal-card,
+.librarian.is-agent .librarian-modal-card {
+  background: #f3e6c4;
+  border: 1px solid #8a3038;
+  box-shadow:
+    3px 5px 0 rgba(80, 0, 0, 0.45),
+    6px 10px 18px rgba(20, 0, 0, 0.45);
+  color: #1a0c0c;
+  width: min(34rem, 100%);
+}
+
+.librarian.is-agent .librarian-modal-actions .librarian-store {
+  background: #c4202a;
+  color: #f4e4d4;
+  border-color: #6a1010;
+}
+
+.librarian.is-agent .librarian-empty {
+  color: var(--mute);
+  background: transparent;
+  border-color: rgba(196, 32, 42, 0.28);
+}
+
+.librarian.is-agent .librarian-store,
+.librarian.is-agent .catalog-actions .librarian-store {
+  background: #1a0808;
+  color: #ff3a32;
+  border: 1px solid #c4202a;
+  box-shadow: none;
+  border-radius: 0;
+  font-family: "Share Tech Mono", "Courier New", monospace;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  text-align: left;
+}
+
+.librarian.is-agent .catalog-actions .librarian-store:nth-child(2) {
+  letter-spacing: 0.14em;
+}
+
+.librarian.is-agent .catalog-actions .librarian-store:nth-child(3) {
+  letter-spacing: 0.1em;
+}
+
+.librarian.is-agent .librarian-store:hover {
+  background: #2a0c0c;
+  border-color: #ff3a32;
+  color: #fff0e4;
+  box-shadow: none;
+}
+
+.librarian.is-agent .catalog-head {
+  color: var(--rule);
+  border-bottom-color: rgba(196, 32, 42, 0.35);
+}
+html[data-sidecar="detective"] .wwwExplorer_mark,
+html[data-sidecar="agent"] .wwwExplorer_mark {
+  background: var(--term-ab-chip);
+  color: var(--term-ab-chip-ink);
+}
+
+html[data-sidecar="detective"] body,
+html[data-sidecar="agent"] body {
+  background: var(--term-ab-bg);
+}
+html[data-sidecar="detective"] .wwwExplorer_windowTitleBar,
+html[data-sidecar="agent"] .wwwExplorer_windowTitleBar {
+  background-image: linear-gradient(to top, var(--term-ab-bar-lo), var(--term-ab-bar-hi));
+  border-color: var(--term-ab-edge);
+}
+html[data-sidecar] body.detective-open #detective,
+html[data-sidecar] body.agent-open #agent {
+  display: flex !important;
+  flex: 1 1 auto;
+  width: auto !important;
+  max-width: none !important;
+  min-width: 0;
+  margin: 0;
+}
+html:not([data-sidecar]):not([data-sheet]) .librarian.is-agent .catalog-row {
+  flex-wrap: wrap;
+  align-items: flex-start;
+}
+html:not([data-sidecar]):not([data-sheet]) .librarian.is-agent .catalog-tools {
+  order: 3;
+}
+html:not([data-sidecar]):not([data-sheet]) .librarian.is-agent .catalog-value {
+  order: 4;
+  flex: 1 1 100%;
+  overflow: visible;
+  text-overflow: unset;
+  white-space: normal;
+  word-break: break-word;
+}
+
+/* Agent catalog chrome — Librarian bones, blood dress, slight warp */
+.librarian.is-agent {
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.librarian.is-agent .librarian-head {
+  font-size: 1.05rem;
+}
+
+.librarian.is-agent .librarian-count,
+.librarian.is-agent .librarian-path,
+.librarian.is-agent .librarian-hint,
+.librarian.is-agent .librarian-status,
+.librarian.is-agent .tagbay-crate,
+.librarian.is-agent .tagbay-crate-id {
+  font-size: 0.78rem;
+  color: #e07068;
+}
+
+.librarian.is-agent .tagbay-crate:empty {
+  display: none;
+}
+
+.librarian.is-agent .librarian-kicker-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.15rem 0.55rem 0.35rem;
+  border-bottom: 1px solid rgba(196, 32, 42, 0.35);
+}
+
+.librarian.is-agent .librarian-kicker-row:has(.catalog-onto[hidden]) {
+  display: none;
+}
+
+.librarian.is-agent .librarian-kicker {
+  display: block;
+  flex: 0 0 auto;
+  margin: 0;
+  padding: 0;
+  border-bottom: 0;
+  font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--rule);
+}
+
+.librarian.is-agent .catalog-onto {
+  margin-left: auto;
+  display: inline-flex;
+  gap: 0.35rem;
+  padding: 0;
+}
+
+.librarian.is-agent .catalog-onto-btn {
+  font-family: "Share Tech Mono", "Courier New", monospace;
+  font-size: 0.72rem !important;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border: 1px solid rgba(196, 32, 42, 0.5);
+  background: transparent;
+  color: #e07068;
+  padding: 0.18rem 0.5rem;
+  cursor: pointer;
+  text-shadow: none;
+  box-shadow: none;
+}
+
+.librarian.is-agent .catalog-onto-btn.is-on {
+  background: #c4202a;
+  border-color: #ff3a32;
+  color: #f4e4d4;
+}
+
+.librarian.is-agent .catalog-bag {
+  border: 1px solid transparent;
+  box-shadow: none;
+  margin: 0 0 0.85rem;
+  padding: 0.4rem 0.45rem 0.3rem;
+}
+
+.librarian.is-agent .catalog-bag.is-shell {
+  background: rgba(80, 0, 8, 0.28);
+  border-color: rgba(196, 32, 42, 0.35);
+}
+
+.librarian.is-agent .catalog-bag.is-on {
+  border-color: var(--rule);
+  background: rgba(196, 32, 42, 0.08);
+}
+
+.librarian.is-agent .catalog-hit,
+.librarian.is-agent .catalog-actions button {
+  font-family: "Share Tech Mono", "Courier New", monospace;
+  font-size: 0.85rem !important;
+  text-shadow: none;
+}
+
+.librarian.is-agent .catalog-row .catalog-edit,
+.librarian.is-agent .catalog-row .catalog-drop {
+  font-family: "Share Tech Mono", "Courier New", monospace;
+  font-size: 0.62rem !important;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border: 0;
+  background: transparent;
+  color: var(--mute);
+  padding: 0 0.12rem;
+  cursor: pointer;
+  line-height: 1.2;
+}
+
+.librarian.is-agent .catalog-row .catalog-drop {
+  color: #e01820;
+}
+
+.librarian.is-agent .catalog-row .catalog-edit:hover,
+.librarian.is-agent .catalog-row .catalog-drop:hover {
+  color: #ffd0c8;
+}
+
+.librarian.is-agent .catalog-mini-shelf {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.55rem;
+  padding: 0.35rem 0 0.4rem;
+}
+
+.librarian.is-agent a.catalog-mini-card {
+  display: block;
+  position: relative;
+  text-decoration: none;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: none;
+  min-height: 7.2rem;
+  margin: 0;
+  padding: 0.95rem 0.75rem 1.55rem 0.8rem;
+  border-radius: 1px 2px 3px 1px;
+  background: var(--lc-paper, #f3e6c4);
+  color: var(--lc-ink, #1a0c0c);
+  border: 0;
+  box-shadow:
+    1px 1px 0 #8a1818,
+    3px 4px 8px rgba(40, 0, 0, 0.28),
+    0 0 0 1px #c4a090;
+  text-shadow: none;
+  overflow: hidden;
+}
+
+.librarian.is-agent a.catalog-mini-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 0.38rem;
+  background: var(--card-strip, var(--lc-margin, #c4202a));
+}
+
+.librarian.is-agent a.catalog-mini-card::after {
+  content: "";
+  position: absolute;
+  bottom: 0.42rem;
+  left: 50%;
+  width: 0.7rem;
+  height: 0.7rem;
+  margin-left: -0.35rem;
+  border-radius: 50%;
+  background: var(--lc-blotter, #c4a090);
+  box-shadow: inset 0 1px 2px rgba(80, 0, 0, 0.35);
+}
+
+.librarian.is-agent a.catalog-mini-card {
+  font-size: 1rem;
+}
+
+.librarian.is-agent a.catalog-mini-card .kicker,
+.librarian.is-agent a.catalog-mini-card .house {
+  display: block;
+  font-family: "Share Tech Mono", "IBM Plex Mono", monospace;
+  font-size: 0.68rem !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.14em;
+  text-transform: uppercase !important;
+  color: var(--card-strip, var(--lc-margin, #c4202a));
+  line-height: 1.3;
+  margin: 0;
+  padding: 0;
+  text-shadow: none;
+}
+
+.librarian.is-agent a.catalog-mini-card .house {
+  position: absolute;
+  top: 0.7rem;
+  right: 0.55rem;
+  color: var(--lc-mute, #8a4038);
+}
+
+.librarian.is-agent a.catalog-mini-card h1 {
+  margin: 0.45rem 0 0.25rem;
+  padding: 0;
+  font-family: Literata, Georgia, serif !important;
+  font-size: 1.15rem !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.02em;
+  line-height: 1.3;
+  color: var(--lc-ink, #1a0c0c) !important;
+  text-shadow: none;
+  text-transform: none !important;
+  border: 0;
+}
+
+.librarian.is-agent a.catalog-mini-card .line {
+  margin: 0;
+  padding: 0;
+  font-family: Literata, Georgia, serif !important;
+  font-style: italic;
+  font-weight: 400 !important;
+  font-size: 0.92rem !important;
+  line-height: 1.35;
+  color: var(--lc-mute, #8a4038);
+  min-height: 0;
+  text-transform: none !important;
+  letter-spacing: 0;
+}
+
+.librarian.is-agent a.catalog-mini-card:is(.house-detective, .house-agent)::before {
+  background: var(--card-strip, #c4202a);
+}
+.librarian.is-agent a.catalog-mini-card.house-charlie::before {
+  background: var(--card-strip, #c9892d);
+}
+.librarian.is-agent a.catalog-mini-card.house-librarian::before {
+  background: var(--card-strip, #3d6b48);
+}
+.librarian.is-agent a.catalog-mini-card.house-tps::before {
+  background: var(--card-strip, #c42820);
+}
+
+.librarian.is-agent .catalog-mini-tools .catalog-edit,
+.librarian.is-agent .catalog-mini-tools .catalog-drop {
+  font-family: "Share Tech Mono", "Courier New", monospace;
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.06rem 0.22rem;
+  border: 0;
+  background: transparent;
+  color: var(--lc-mute, #8a4038);
+}
+
+.librarian.is-agent .catalog-mini-tools {
+  opacity: 0;
+  transition: opacity 0.12s ease;
+  pointer-events: none;
+}
+
+.librarian.is-agent .catalog-mini-wrap:hover .catalog-mini-tools,
+.librarian.is-agent .catalog-mini-wrap:focus-within .catalog-mini-tools {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.librarian.is-agent .librarian-modal-card strong {
+  font-family: "Black Ops One", "Share Tech Mono", sans-serif;
+  letter-spacing: 0.08em;
+  color: #c4202a;
+}
+
+.librarian.is-agent .librarian-onto {
+  font-family: "Share Tech Mono", "Courier New", monospace;
+  font-style: italic;
+  font-size: 0.82rem;
+  letter-spacing: 0;
+  text-transform: none;
+  color: #8a4038;
+}
+
+.librarian.is-agent,
+.librarian.is-agent * {
+  scrollbar-color: #c4202a #1a0808;
+}
+
+.librarian.is-agent *::-webkit-scrollbar-track {
+  background: #1a0808;
+}
+
+.librarian.is-agent *::-webkit-scrollbar-thumb {
+  background: #2a1010;
+  border: 1px solid rgba(196, 32, 42, 0.45);
+}
+
+.librarian.is-agent .librarian-composer {
+  margin-bottom: 0.2rem;
+  padding-bottom: 0.32rem;
+}
+
+.librarian.is-agent .librarian-status {
+  position: absolute;
+  left: 0.5rem;
+  right: 0.5rem;
+  bottom: 0.4rem;
+  z-index: 8;
+  min-height: 0;
+  margin: 0;
+  padding: 0.28rem 0.5rem;
+  pointer-events: none;
+  background: #1a0808f2;
+  border: 1px solid rgba(196, 32, 42, 0.55);
+  color: #ffd0c8;
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  box-shadow: 0 -6px 16px rgba(40, 0, 0, 0.35);
+}
+
+.librarian.is-agent .librarian-status:empty {
+  display: none;
+}
+
+.librarian.is-agent .librarian-status.is-err {
+  color: #ff8a80;
+  border-color: #ff3a32;
+}
+
+.librarian.is-agent:has(.librarian-status:not(:empty)) .librarian-stack {
+  padding-bottom: 2.6rem;
+}
+
+.librarian.is-agent .catalog-bag > .catalog-head,
+.librarian.is-agent .catalog-bag-title {
+  font-family: "Black Ops One", "Share Tech Mono", sans-serif;
+  font-size: 1.05em;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #ff3a32;
+  border-bottom: 1px solid rgba(196, 32, 42, 0.45);
+  padding-bottom: 0.28rem;
+  margin: 0 0 0.55rem;
+  text-shadow: 1px 0 0 rgba(255, 0, 40, 0.4);
+}
+
+.librarian.is-agent .catalog-bag-title .tagbay-crate-id {
+  margin-left: auto;
+  font-family: "Share Tech Mono", monospace;
+  font-size: 0.68rem;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  text-transform: none;
+  color: var(--mute);
+  text-shadow: none;
+}
+
+.librarian.is-agent .catalog-block > .catalog-head,
+.librarian.is-agent .catalog-meta-head {
+  font-family: "Share Tech Mono", "Courier New", monospace;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--mute);
+  border-bottom: 1px dotted rgba(196, 32, 42, 0.28);
+  padding-bottom: 0.1rem;
+  margin: 0 0 0.2rem;
+  transform: none;
+  text-shadow: none;
+}
+
+.librarian.is-agent .catalog-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  column-gap: 0.7rem;
+  row-gap: 0.32rem;
+  padding: 0.55rem 0.08rem 0.62rem;
+  border-bottom: 1px dotted rgba(196, 32, 42, 0.22);
+  align-items: start;
+}
+
+.librarian.is-agent .catalog-row > .catalog-type {
+  display: none;
+}
+
+.librarian.is-agent .catalog-label {
+  font-family: "Share Tech Mono", "Courier New", monospace;
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: #f4d0c8;
+}
+
+.librarian.is-agent .catalog-value {
+  grid-column: 1;
+  padding-top: 0.06rem;
+  font-family: "Share Tech Mono", "Courier New", monospace;
+  font-size: 0.86rem;
+  font-weight: 400;
+  line-height: 1.4;
+  color: #c4a090;
+}
+
+.librarian.is-agent .catalog-value .catalog-hit {
+  font-size: 0.86rem !important;
+  color: #e0b8b0;
+}
+
+.librarian.is-agent .librarian-modal-card {
+  --paper: #f3e6c4;
+  --ink: #1a0c0c;
+  --mute: #8a4038;
+  --line: #c4a090;
+  overflow: visible;
+  position: relative;
+}
+
+.librarian.is-agent .librarian-modal {
+  overflow: visible;
+}
+
+.librarian.is-agent .lore-pick.lore-chip {
+  background: #f3e6c4 !important;
+  color: #1a0c0c !important;
+  border-color: #c4a090;
+}
+
+.librarian.is-agent .lore-pick.lore-chip:nth-child(odd) {
+  transform: rotate(-0.4deg);
+}
+
+.librarian.is-agent .lore-pick.lore-chip:nth-child(even) {
+  transform: rotate(0.5deg);
+}
+
+.librarian.is-agent .lore-pick.lore-chip strong {
+  font-family: "Share Tech Mono", "Courier New", monospace !important;
+  font-weight: 700 !important;
+  font-size: 0.95rem !important;
+  letter-spacing: 0.02em;
+  text-transform: none !important;
+  color: #1a0c0c;
+}
+
+.librarian.is-agent .lore-pick.lore-chip .lore-pick-meta,
+.librarian.is-agent .lore-pick.lore-chip .lore-chip-line {
+  color: #8a4038;
+}
+
+.librarian.is-agent .lore-pick.lore-chip.is-checked {
+  background: #ecc8bc !important;
+  border-color: #c4202a;
+}
+
+.librarian.is-agent .lore-pick.lore-chip:hover {
+  background: #fff0dc !important;
+  transform: rotate(-0.8deg);
+}
+
+.librarian.is-agent .lore-attach-filters {
+  border-bottom: 1px solid #c4a090;
+}
+
+.librarian.is-agent .lore-attach-field,
+.librarian.is-agent .librarian-modal-card label {
+  color: #c4202a !important;
+  font-family: "Share Tech Mono", "Courier New", monospace !important;
+  font-size: 0.72rem !important;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.librarian.is-agent .lore-attach-filters input,
+.librarian.is-agent .lore-attach-filters select,
+.librarian.is-agent .librarian-modal-card select,
+.librarian.is-agent .librarian-modal-card input,
+.librarian.is-agent .librarian-modal-card textarea {
+  background: #fff6e8 !important;
+  color: #1a0c0c !important;
+  border: 1px solid #c4a090 !important;
+  font-family: "Share Tech Mono", monospace !important;
+}
+
+.librarian.is-agent .lore-attach-count {
+  color: #8a4038;
+}
+
+html:not([data-sidecar]):not([data-sheet]) .librarian.is-agent .catalog-bag-title {
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: #ff3a32;
+}
+
+html:not([data-sidecar]):not([data-sheet]) .librarian.is-agent .catalog-meta-head {
+  font-size: 8px;
+  letter-spacing: 0.14em;
+  color: var(--mute);
+}
+.librarian.is-agent {
+  font-size: 14px;
+  line-height: 1.45;
+  position: relative;
+  isolation: isolate;
+  box-sizing: border-box;
+}
+.librarian.is-agent .librarian-head {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.45rem 0.55rem 0.4rem;
+  min-height: 2.2rem;
+  box-sizing: border-box;
+}
+.librarian.is-agent .librarian-mast {
+  display: flex;
+  align-items: baseline;
+  gap: 0.4rem;
+  min-width: 0;
+}
+.librarian.is-agent .librarian-mast strong {
+  font-size: 1.2rem;
+  font-weight: 400;
+  line-height: 1.15;
+}
+.librarian.is-agent .librarian-head-tools {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+.librarian.is-agent .librarian-head-tools .tagbay-copy,
+.librarian.is-agent .librarian-head-tools .librarian-pop {
+  font-size: 0.78rem !important;
+  padding: 0.1rem 0.35rem;
+  min-width: 1.6rem;
+  min-height: 1.45rem;
+  line-height: 1;
+  box-sizing: border-box;
+}
+.librarian.is-agent .librarian-path {
+  padding: 0 0.55rem 0.2rem;
+}
+.librarian.is-agent .tagbay-crate {
+  padding: 0.15rem 0.55rem 0.35rem;
+}
+.librarian.is-agent .librarian-composer,
+.librarian.is-agent.is-catalog .librarian-composer {
+  margin: 0.15rem 0.45rem 0.2rem;
+  padding: 0.4rem 0.5rem 0.32rem;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--fill-edge);
+  box-shadow: none;
+  box-sizing: border-box;
+}
+.librarian.is-agent .librarian-kicker-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.15rem 0 0.35rem;
+  margin: 0;
+}
+.librarian.is-agent .librarian-kicker {
+  margin: 0;
+  padding: 0;
+  border-bottom: 0;
+}
+.librarian.is-agent .catalog-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.22rem;
+}
+.librarian.is-agent .catalog-actions .librarian-store {
+  width: 100%;
+  height: auto;
+  min-width: 0;
+  min-height: 1.9rem;
+  padding: 0.38rem 0.45rem 0.32rem;
+  border-width: 1px;
+  border-radius: 1px;
+  box-shadow: none;
+  transform: none;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  line-height: 1.15;
+}
+.librarian.is-agent .librarian-stack,
+.librarian.is-agent.is-catalog .librarian-stack {
+  margin: 0 0.45rem 0.55rem;
+  padding: 0.4rem 0.5rem 0.55rem;
+  border: 1px solid var(--fill-edge);
+  box-shadow: inset 0 1px 0 var(--fill-inset);
+  box-sizing: border-box;
+}
+.librarian.is-agent .librarian-empty {
+  margin: 0;
+  padding: 0.15rem 0;
+  border: 0;
+  background: transparent;
+}
+.librarian.is-agent .catalog-bag {
+  margin: 0 0 0.85rem;
+  padding: 0.4rem 0.45rem 0.3rem;
+  border-width: 1px;
+  border-style: solid;
+  transform: none;
+  box-sizing: border-box;
+}
+.librarian.is-agent .catalog-bag > .catalog-head,
+.librarian.is-agent .catalog-bag-title {
+  font-size: 1.05em;
+  font-weight: 400;
+  padding-bottom: 0.28rem;
+  margin: 0 0 0.55rem;
+  border-bottom-width: 1px;
+  border-bottom-style: solid;
+  transform: none;
+}
+.librarian.is-agent .catalog-block > .catalog-head,
+.librarian.is-agent .catalog-meta-head {
+  font-size: 0.68rem;
+  padding-bottom: 0.1rem;
+  margin: 0 0 0.2rem;
+  transform: none;
+}
+.librarian.is-agent .catalog-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  column-gap: 0.7rem;
+  row-gap: 0.32rem;
+  padding: 0.55rem 0.08rem 0.62rem;
+}
+.librarian.is-agent .librarian-status {
+  left: 0.5rem;
+  right: 0.5rem;
+  bottom: 0.4rem;
+  padding: 0.28rem 0.5rem;
+  transform: none;
+}
+.librarian.is-agent .catalog-mini-shelf {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.55rem;
+  padding: 0.35rem 0 0.4rem;
+}
+.librarian.is-agent a.catalog-mini-card {
+  min-height: 7.2rem;
+  margin: 0;
+  padding: 0.95rem 0.75rem 1.55rem 0.8rem;
+  transform: none;
+  box-sizing: border-box;
+  font-size: 1rem;
+}
+.librarian.is-agent a.catalog-mini-card h1 {
+  margin: 0.45rem 0 0.25rem;
+  padding: 0;
+  font-size: 1.15rem !important;
+  font-weight: 600 !important;
+  line-height: 1.3;
+  letter-spacing: 0.02em;
+  text-transform: none !important;
+  border: 0;
+  text-shadow: none;
+}
+.librarian.is-agent a.catalog-mini-card .kicker,
+.librarian.is-agent a.catalog-mini-card .house {
+  display: block;
+  font-size: 0.68rem !important;
+  letter-spacing: 0.14em;
+  text-transform: uppercase !important;
+  line-height: 1.3;
+}
+.librarian.is-agent a.catalog-mini-card .line {
+  margin: 0;
+  font-size: 0.92rem !important;
+  line-height: 1.35;
+  min-height: 0;
+  text-transform: none !important;
+}
+.librarian.is-agent .catalog-onto-btn {
+  padding: 0.18rem 0.5rem;
+  transform: none;
+}
+html:not([data-sidecar]):not([data-sheet]) .librarian.is-agent .catalog-bag-title {
+  font-size: 12px;
+}
+html:not([data-sidecar]):not([data-sheet]) .librarian.is-agent .catalog-meta-head {
+  font-size: 8px;
+}
+
+/* —— Detective cabinet ——
+   Dark felt office (kmoire wine), compact catalog. Not CRT scan, not craft manila. */
+.librarian.is-agent {
+  --desk: #1a0c0c;
+  --desk-hi: #2a1014;
+  --manila: #e6d2a8;
+  --manila-lo: #c4a878;
+  --legal: #efe6d4;
+  --tab: #8a3038;
+  --tab-ink: #f4ead4;
+  --clip: #c4a15a;
+  --booth: #1a0c0c;
+  --booth-hi: #2a1014;
+  --slip: #1a0c0c;
+  --slip-pink: #241014;
+  --rule: #c45c48;
+  --ink: #efe6d4;
+  --stamp: #c45c48;
+  --ok: #8a3038;
+  --mute: #a08078;
+  --fill-edge: rgba(196, 92, 72, 0.28);
+  --fill-inset: rgba(244, 196, 160, 0.06);
+  font-family: "IBM Plex Sans", "Segoe UI", sans-serif;
+  font-size: 11px;
+  line-height: 1.35;
+  color: var(--tab-ink);
+  text-shadow: none;
+  background:
+    radial-gradient(ellipse at 78% 0, rgba(196, 92, 72, 0.16), transparent 42%),
+    linear-gradient(180deg, var(--desk-hi) 0 2.1em, var(--desk) 2.1em);
+  box-shadow:
+    inset 1px 1px 0 rgba(244, 196, 160, 0.06),
+    inset -1px -1px 0 #00000088;
+}
+
+.librarian.is-agent .librarian-head,
+.librarian.is-agent .librarian-head strong {
+  font-family: "Special Elite", "Courier New", monospace;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--tab-ink);
+  text-shadow: none;
+  transform: none;
+}
+
+.librarian.is-agent .librarian-head strong::after,
+.librarian.is-agent.is-catalog .librarian-head strong::after {
+  content: none;
+}
+
+.librarian.is-agent .librarian-count,
+.librarian.is-agent .librarian-path,
+.librarian.is-agent .librarian-hint,
+.librarian.is-agent .librarian-status,
+.librarian.is-agent .librarian-kicker {
+  color: var(--clip);
+  text-shadow: none;
+  font-family: "IBM Plex Sans", sans-serif;
+}
+
+.librarian.is-agent .librarian-kicker {
+  color: var(--tab);
+  border-bottom: 1px solid rgba(196, 161, 90, 0.35);
+  font-family: "Special Elite", "Courier New", monospace;
+  letter-spacing: 0.16em;
+  font-size: 10px;
+}
+
+.librarian.is-agent .librarian-pop,
+.librarian.is-agent .librarian-head-tools .tagbay-copy,
+.librarian.is-agent .librarian-head-tools .librarian-pop {
+  font-family: "IBM Plex Sans", sans-serif;
+  color: var(--tab-ink);
+  border: 1px solid rgba(196, 161, 90, 0.45);
+  background: #2a1c16;
+}
+
+.librarian.is-agent .librarian-head-tools .tagbay-copy:hover,
+.librarian.is-agent .librarian-head-tools .librarian-pop:hover {
+  border-color: var(--clip);
+  color: #fff6d8;
+  background: #3a2820;
+}
+
+.librarian.is-agent.is-catalog .librarian-composer,
+.librarian.is-agent .librarian-composer {
+  background: transparent;
+  border: 0;
+  border-bottom: 0;
+  box-shadow: none;
+  padding: 8px 10px 10px;
+}
+
+.librarian.is-agent .hunt-toggle {
+  display: inline-block;
+  margin: 0 0 6px;
+  padding: 0;
+  background: none;
+  border: 0;
+  border-bottom: 1px dotted rgba(196, 161, 90, 0.55);
+  color: var(--clip);
+  font-family: "IBM Plex Sans", sans-serif;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.librarian.is-agent .hunt-toggle:hover {
+  color: var(--tab-ink);
+  border-color: var(--tab-ink);
+}
+
+.librarian.is-agent .hunt-pad {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0 0 8px;
+  padding: 8px 8px 8px;
+  width: 100%;
+  box-sizing: border-box;
+  background: var(--legal);
+  color: #1c1010;
+  border: 1px solid #6a3038;
+  box-shadow: none;
+}
+
+.librarian.is-agent .hunt-pad[hidden] {
+  display: none;
+}
+
+.librarian.is-agent .hunt-pad::before,
+.librarian.is-agent .hunt-pad::after {
+  content: none;
+}
+
+.librarian.is-agent .hunt-pad .tagbay-input,
+.librarian.is-agent .hunt-pad textarea.hunt-body,
+.librarian.is-agent .librarian-leaf,
+.librarian.is-agent .tagbay-input.librarian-leaf {
+  width: 100%;
+  box-sizing: border-box;
+  background: transparent;
+  color: #1c1010;
+  border: 0;
+  border-bottom: 1px solid #c4b090;
+  border-radius: 0;
+  font-family: "IBM Plex Sans", sans-serif;
+  font-size: 12px;
+  padding: 3px 2px 4px;
+}
+
+.librarian.is-agent .hunt-pad textarea.hunt-body {
+  min-height: 2.4em;
+  resize: vertical;
+  line-height: 1.35;
+  border-bottom: 0;
+}
+
+.librarian.is-agent .hunt-pad .tagbay-input::placeholder,
+.librarian.is-agent .hunt-pad textarea.hunt-body::placeholder,
+.librarian.is-agent .librarian-leaf::placeholder {
+  color: #8a6a50;
+  opacity: 0.8;
+  font-family: "IBM Plex Sans", sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.02em;
+}
+
+.librarian.is-agent .hunt-pad-tools {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 2px;
+}
+
+.librarian.is-agent .hunt-pad [data-add-hunt],
+.librarian.is-agent .hunt-pad .librarian-store {
+  align-self: flex-start;
+  width: auto;
+  max-width: 100%;
+  white-space: nowrap;
+  overflow: visible;
+  padding: 3px 8px 2px;
+  margin-top: 0;
+  background: #5c1c22;
+  color: var(--tab-ink);
+  border: 1px solid #8a3030;
+  border-radius: 0;
+  box-shadow: none;
+  font-family: "IBM Plex Sans", sans-serif;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.librarian.is-agent .hunt-cancel {
+  padding: 0;
+  background: none;
+  border: 0;
+  color: #8a6a50;
+  font-family: "IBM Plex Sans", sans-serif;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.librarian.is-agent .hunt-pad [data-add-hunt]:hover,
+.librarian.is-agent .hunt-pad .librarian-store:hover {
+  background: #8a3038;
+  color: #fff6d8;
+  border-color: #6a2018;
+}
+
+.librarian.is-agent.is-catalog .catalog-actions,
+.librarian.is-agent .catalog-actions {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 2px 12px;
+  margin: 0 0 4px;
+  padding: 0;
+}
+
+.librarian.is-agent.is-catalog .catalog-actions .librarian-store,
+.librarian.is-agent .catalog-actions .librarian-store {
+  width: auto;
+  min-width: 0;
+  min-height: 0;
+  height: auto;
+  padding: 0;
+  background: transparent !important;
+  color: var(--clip) !important;
+  border: 0 !important;
+  border-bottom: 1px dotted rgba(196, 161, 90, 0.5) !important;
+  border-radius: 0;
+  box-shadow: none !important;
+  font-family: "IBM Plex Sans", sans-serif;
+  font-size: 10px !important;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: lowercase;
+  text-align: left;
+}
+
+.librarian.is-agent .catalog-actions .librarian-store:hover {
+  background: transparent !important;
+  color: var(--tab-ink) !important;
+  border-color: var(--tab-ink) !important;
+}
+
+.librarian.is-agent .catalog-onto {
+  gap: 4px;
+}
+
+.librarian.is-agent .catalog-onto-btn {
+  background: #2a1c16;
+  color: var(--clip);
+  border: 1px solid rgba(196, 161, 90, 0.4);
+  border-radius: 3px 3px 0 0;
+  font-family: "Special Elite", "Courier New", monospace;
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.librarian.is-agent .catalog-onto-btn.is-on {
+  background: var(--tab);
+  color: var(--tab-ink);
+  border-color: #8a3030;
+}
+
+.librarian.is-agent .librarian-stack,
+.librarian.is-agent.is-catalog .librarian-stack {
+  background: rgba(0, 0, 0, 0.18);
+  border: 1px solid rgba(196, 161, 90, 0.28);
+  box-shadow: inset 0 1px 0 rgba(255, 232, 180, 0.06);
+  color: var(--tab-ink);
+}
+
+.librarian.is-agent .librarian-empty {
+  color: var(--clip);
+  background: transparent;
+  border: 1px dashed rgba(196, 161, 90, 0.35);
+  font-family: "Special Elite", "Courier New", monospace;
+  font-size: 11px;
+}
+
+.librarian.is-agent .hunt-slips {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0 0 12px;
+}
+
+.librarian.is-agent .hunt-slips > .catalog-head {
+  font-family: "Special Elite", "Courier New", monospace;
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--clip);
+  border-bottom: 1px solid rgba(196, 161, 90, 0.28);
+  margin: 0 0 6px;
+}
+
+.librarian.is-agent .hunt-slip {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  margin: 0 4px 2px 0;
+  padding: 5px 7px 6px;
+  background:
+    repeating-linear-gradient(
+      180deg,
+      transparent 0 1.15em,
+      rgba(90, 130, 190, 0.16) 1.15em 1.22em
+    ),
+    #fffef6;
+  color: #243056;
+  border: 1px solid #d4c4a0;
+  border-left: 0;
+  border-radius: 1px 0 2px 0;
+  box-shadow:
+    1px 2px 0 rgba(0, 0, 0, 0.16),
+    2px 3px 8px rgba(0, 0, 0, 0.18);
+  transform: rotate(-1deg);
+}
+
+.librarian.is-agent .hunt-slip.hunt-slip-n2 {
+  transform: rotate(0.85deg);
+  background:
+    repeating-linear-gradient(
+      180deg,
+      transparent 0 1.15em,
+      rgba(90, 130, 190, 0.14) 1.15em 1.22em
+    ),
+    #fff8e4;
+}
+
+.librarian.is-agent .hunt-slip.hunt-slip-n3 {
+  transform: rotate(-0.3deg);
+  background:
+    repeating-linear-gradient(
+      180deg,
+      transparent 0 1.15em,
+      rgba(90, 130, 190, 0.14) 1.15em 1.22em
+    ),
+    #fffdf0;
+}
+
+.librarian.is-agent .hunt-slip-title {
+  font-family: "Caveat", "Segoe Script", cursive;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.15;
+  color: #1c2848;
+  text-decoration: none;
+}
+
+.librarian.is-agent .hunt-slip-title:visited {
+  color: #5a3828;
+}
+
+.librarian.is-agent .hunt-slip-title:hover {
+  color: #8a3030;
+}
+
+.librarian.is-agent .hunt-slip-body {
+  margin: 0;
+  font-family: "Special Elite", "Courier New", monospace;
+  font-size: 11px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 1.3;
+  color: #2a3858;
+}
+
+.librarian.is-agent .hunt-slip-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  margin-top: 2px;
+}
+
+.librarian.is-agent .hunt-slip-tools {
+  display: flex;
+  gap: 4px;
+  margin-left: auto;
+}
+
+.librarian.is-agent .hunt-slip .catalog-edit,
+.librarian.is-agent .hunt-slip .catalog-drop {
+  border-color: rgba(196, 161, 90, 0.45);
+  color: var(--clip);
+  background: #2a1c16;
+  font-family: "Special Elite", "Courier New", monospace;
+  font-size: 9px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 2px 6px;
+  cursor: pointer;
+}
+
+.librarian.is-agent .hunt-when,
+.librarian.is-agent .hunt-mind {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 9px;
+  letter-spacing: 0.03em;
+  color: #8a6a50;
+}
+
+.librarian.is-agent .hunt-mind {
+  font-style: italic;
+}
+
+.librarian.is-agent .catalog-bag {
+  background: rgba(20, 12, 8, 0.22);
+  border: 1px solid rgba(196, 161, 90, 0.22);
+  box-shadow: none;
+}
+
+.librarian.is-agent .catalog-bag.is-on {
+  border-color: rgba(196, 161, 90, 0.45);
+}
+
+.librarian.is-agent .catalog-bag > .catalog-head,
+.librarian.is-agent .catalog-bag-title,
+.librarian.is-agent .catalog-block > .catalog-head,
+.librarian.is-agent .catalog-meta-head,
+.librarian.is-agent .catalog-head {
+  font-family: "Special Elite", "Courier New", monospace;
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--clip);
+  border-bottom-color: rgba(196, 161, 90, 0.28);
+  text-shadow: none;
+  transform: none;
+}
+
+.librarian.is-agent .catalog-row {
+  border-bottom: 1px dotted rgba(196, 161, 90, 0.22);
+}
+
+.librarian.is-agent .catalog-label {
+  font-family: "IBM Plex Sans", sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--tab-ink);
+}
+
+.librarian.is-agent .catalog-value,
+.librarian.is-agent .catalog-value .catalog-hit {
+  font-family: "IBM Plex Sans", sans-serif;
+  font-size: 12px;
+  color: #c4b090;
+}
+
+.librarian.is-agent .catalog-row .catalog-edit,
+.librarian.is-agent .catalog-row .catalog-drop,
+.librarian.is-agent .catalog-mini-tools .catalog-edit,
+.librarian.is-agent .catalog-mini-tools .catalog-drop {
+  border-color: rgba(196, 161, 90, 0.45);
+  color: var(--clip);
+  background: #2a1c16;
+}
+
+.librarian.is-agent.is-catalog .librarian-modal-card,
+.librarian.is-agent .librarian-modal-card {
+  background: var(--legal);
+  border: 1px solid #b89a62;
+  box-shadow:
+    2px 3px 0 rgba(0, 0, 0, 0.28),
+    6px 10px 18px rgba(20, 10, 0, 0.4);
+  color: #1c1410;
+}
+
+.librarian.is-agent .librarian-modal-actions button {
+  border: 1px solid #b89a62;
+  background: var(--manila);
+  color: #1c1410;
+  font-family: "Special Elite", "Courier New", monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.librarian.is-agent .librarian-modal-actions .librarian-store {
+  background: var(--tab);
+  color: var(--tab-ink);
+  border-color: #8a3030;
+}
+
+.librarian.is-agent .lore-pick.lore-chip {
+  background: var(--legal) !important;
+  color: #1c1410 !important;
+  border-color: #b89a62;
+}

@@ -1,0 +1,995 @@
+/* Deck Host dresses as WWW: this header IS the window chrome
+   (data-deck-chrome). No nested explorer inside a dark caption. */
+:root,
+html {
+  height: 100%;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  /* postage-stamp deck chrome (rem). Page glass sets its own px on .go-shell. */
+  font-size: 11px;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  /* same matte as URL / jump / work-tab rails — continuous frame, not floating strips */
+  background: #6e6e6e;
+  color: white;
+  font-family: "JetBrains Mono", "Courier New", Consolas, monospace;
+}
+
+.wwwExplorer_chrome {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  z-index: 50;
+  background: #6e6e6e;
+}
+
+.wwwExplorer_windowTitleBar {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  height: 2.35rem;
+  margin: 0.25rem 0.45rem 0;
+  padding: 5px;
+  background-image: linear-gradient(to top, #0000cd, #1a3aff);
+  border: 1px solid #0000cd;
+  font-size: 1.35rem;
+  font-weight: 700;
+  white-space: nowrap;
+  color: #fff;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-app-region: drag;
+}
+
+.wwwExplorer_windowTitleBar:active {
+  cursor: grabbing;
+}
+
+.wwwExplorer_mark {
+  flex: 0 0 auto;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  user-select: none;
+  background: #4a4a4a;
+  padding: 0.22rem 0.55rem;
+  color: #fff;
+  border: 1px solid #00000066;
+  border-radius: 3px;
+  font: inherit;
+  font-size: 0.85em;
+  font-weight: 700;
+  line-height: inherit;
+  box-shadow:
+    inset 1px 1px 0 #ffffff33,
+    inset -1px -1px 0 #00000044;
+  -webkit-appearance: none;
+  appearance: none;
+  -webkit-app-region: no-drag;
+}
+.wwwExplorer_mark:hover,
+.wwwExplorer_mark:focus-visible {
+  background: #5a5a5a;
+  outline: none;
+}
+.wwwExplorer_mark:active {
+  box-shadow:
+    inset 1px 1px 0 #00000055,
+    inset -1px -1px 0 #ffffff22;
+}
+
+/* Fallback when Deck Host is not dressing the mark (IDE / plain browser). */
+#go-rail-menu {
+  position: fixed;
+  z-index: 400;
+  min-width: 11.5rem;
+  padding: 3px;
+  background: gray;
+  color: #111;
+  font: 11px "JetBrains Mono", "Courier New", Consolas, monospace;
+  border: 1px solid rgba(0, 0, 0, 0.634);
+  box-shadow:
+    inset -2px -2px 0 #00000033,
+    inset 2px 2px 0 #ffffff66,
+    1px 1px 0 #ffffff66,
+    -1px -1px 0 #00000066;
+}
+#go-rail-menu[hidden] {
+  display: none !important;
+}
+#go-rail-menu button {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 5px 14px;
+  border: 0;
+  background: transparent;
+  color: #111;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+#go-rail-menu button:hover,
+#go-rail-menu button:focus {
+  background: #0000cd;
+  color: #fff;
+  outline: none;
+}
+
+.wwwExplorer_title {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+  font-size: 1.05rem;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.wwwExplorer_win {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  margin-left: auto;
+  -webkit-app-region: no-drag;
+  user-select: none;
+}
+
+.wwwExplorer_win .dh-cap-btn {
+  width: 22px;
+  height: 20px;
+  min-width: 22px;
+  padding: 0;
+  line-height: 18px;
+  opacity: 1;
+  color: #111;
+  background: gray;
+  border: 1px solid rgba(0, 0, 0, 0.634);
+  font: 11px "JetBrains Mono", "Courier New", Consolas, monospace;
+  box-shadow:
+    inset -1px -1px 0 #00000033,
+    inset 1px 1px 0 #ffffff66,
+    1px 1px 0 #ffffff66,
+    -1px -1px 0 #00000066;
+  cursor: pointer;
+}
+
+.wwwExplorer_win .dh-cap-btn:hover {
+  background: #c0c0c0;
+  color: #111;
+  opacity: 1;
+}
+
+.wwwExplorer_win .dh-cap-btn:active {
+  box-shadow:
+    inset 1px 1px 0 #00000033,
+    inset -1px -1px 0 #ffffff66;
+}
+
+.wwwExplorer_win .dh-cap-btn.close:hover {
+  background: gray;
+  color: #111;
+}
+
+.wwwExplorer_win .dh-cap-btn svg {
+  display: block;
+  width: 11px;
+  height: 11px;
+  margin: 3px auto;
+  stroke: #111;
+}
+
+.wwwExplorer_win .dh-eye {
+  display: block;
+  width: 11px;
+  height: 11px;
+  margin: 3px auto;
+  color: #111;
+}
+
+.wwwExplorer_linkBar {
+  display: flex;
+  align-items: stretch;
+  gap: 0.28rem;
+  padding: 0.32rem 0.45rem;
+  background: #6e6e6e;
+  border-bottom: 1px solid #00000044;
+  -webkit-app-region: no-drag;
+}
+
+.wwwExplorer_linkBar,
+.wwwExplorer_linkBar * {
+  -webkit-app-region: no-drag;
+}
+
+.linkSlug {
+  flex: 1;
+  min-width: 0;
+  align-self: center;
+  padding: 0.32rem 0.55rem;
+  margin: 0;
+  background: #d4d0c8;
+  color: #111;
+  font-size: 0.92rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  line-height: 1.25;
+  border: 1px solid #00000066;
+  border-radius: 3px;
+  outline: none;
+  overflow: hidden;
+  white-space: nowrap;
+  cursor: text;
+  user-select: text;
+  -webkit-user-select: text;
+  box-shadow:
+    inset 1px 1px 0 #00000022,
+    inset -1px -1px 0 #ffffff88;
+}
+
+.linkSlug:focus,
+.linkSlug[contenteditable="true"]:focus {
+  background: #ebe6dc;
+  border-color: #0000cd;
+  box-shadow:
+    inset 1px 1px 0 #00000018,
+    0 0 0 1px #0000cd55;
+}
+
+.wwwExplorer_linkBar button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: center;
+  min-width: 3.6rem;
+  min-height: 1.85rem;
+  padding: 0.28rem 0.55rem;
+  border: 1px solid #00000066;
+  border-radius: 3px;
+  background: #8a8a8a;
+  color: #1a1a1a;
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  text-decoration: none;
+  cursor: pointer;
+  user-select: none;
+  box-shadow:
+    inset 1px 1px 0 #ffffff55,
+    inset -1px -1px 0 #00000033;
+}
+
+.wwwExplorer_linkBar button:hover,
+.wwwExplorer_linkBar button:focus-visible {
+  background: #9c9c9c;
+  outline: none;
+  color: #000;
+}
+
+.wwwExplorer_linkBar button:active {
+  background: #7a7a7a;
+  box-shadow:
+    inset 1px 1px 0 #00000044,
+    inset -1px -1px 0 #ffffff33;
+}
+
+.wwwExplorer_linkBar button[data-webbar="back"],
+.wwwExplorer_linkBar button[data-webbar="forward"],
+.wwwExplorer_linkBar button[data-webbar="refresh"],
+.wwwExplorer_linkBar button[data-webbar="home"],
+.wwwExplorer_linkBar button[data-webbar="pin"] {
+  min-width: 1.85rem;
+  width: 1.85rem;
+  padding: 0.22rem;
+}
+
+.wwwExplorer_linkBar button svg {
+  display: block;
+  width: 14px;
+  height: 14px;
+  fill: currentColor;
+}
+
+.wwwExplorer_linkBar button[data-webbar="refresh"] svg,
+.wwwExplorer_linkBar button[data-webbar="home"] svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.wwwExplorer_linkBar button[data-webbar="refresh"] polygon,
+.wwwExplorer_linkBar button[data-webbar="home"] path:last-child {
+  fill: currentColor;
+  stroke: none;
+}
+
+/* GO — same family as chrome, slight blue punch like title / active jump */
+.wwwExplorer_linkBar button[data-webbar="go"],
+.wwwExplorer_linkBar button#GO {
+  min-width: 3.4rem;
+  background: #0000cd;
+  color: #fff;
+  border-color: #000088;
+  box-shadow:
+    inset 1px 1px 0 #ffffff44,
+    inset -1px -1px 0 #00000055;
+}
+.wwwExplorer_linkBar button[data-webbar="go"]:hover,
+.wwwExplorer_linkBar button[data-webbar="go"]:focus-visible,
+.wwwExplorer_linkBar button#GO:hover,
+.wwwExplorer_linkBar button#GO:focus-visible {
+  background: #1a3aff;
+  color: #fff;
+  outline: none;
+}
+.wwwExplorer_linkBar button[data-webbar="go"]:active,
+.wwwExplorer_linkBar button#GO:active {
+  background: #0000a8;
+  box-shadow:
+    inset 1px 1px 0 #00000055,
+    inset -1px -1px 0 #ffffff33;
+}
+
+.wwwExplorer_stage {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  background: #6e6e6e;
+}
+
+.go-shell {
+  flex: 1 1 auto;
+  min-height: 0;
+  min-width: 0;
+  margin: 0.25rem 0.45rem 0;
+  padding: 0;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg, #ffffff);
+  overflow: hidden;
+  font-size: 16px;
+  line-height: 1.4;
+  color: var(--ink, #000000);
+  border-style: solid;
+  border-width: 2px 1px 1px 2px;
+  border-color: #00000066 #ffffff44 #ffffff44 #00000066;
+}
+
+.go-shell > #browserWindow {
+  flex: 1 1 auto;
+  min-height: 0;
+  min-width: 0;
+  height: auto;
+  overflow: auto;
+}
+
+.wwwExplorer_status {
+  flex: 0 0 auto;
+  margin: 0 0.45rem 0.45rem;
+  padding: 0.22rem 0.5rem;
+  background: #6e6e6e;
+  color: #111;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  min-height: 1.35rem;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  border: 1px solid #00000055;
+  border-radius: 2px;
+  box-shadow:
+    inset 1px 1px 0 #ffffff44,
+    inset -1px -1px 0 #00000033;
+}
+
+/* Overlay-thin scrollbars. .go-shell itself is overflow:hidden — the pane
+   that actually scrolls is #browserWindow (and inner rails/content).
+   Epiphany hid native bars; Deck Host Chromium showed classic thick gray
+   unless these hit the real scroller. Invisible until the pane is hovered. */
+.go-shell,
+.go-shell *,
+.go-shell > #browserWindow {
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
+}
+.go-shell:hover,
+.go-shell *:hover,
+.go-shell > #browserWindow:hover {
+  scrollbar-color: color-mix(in srgb, currentColor 42%, transparent) transparent;
+}
+.go-shell::-webkit-scrollbar,
+.go-shell *::-webkit-scrollbar,
+.go-shell > #browserWindow::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+.go-shell::-webkit-scrollbar-track,
+.go-shell *::-webkit-scrollbar-track,
+.go-shell > #browserWindow::-webkit-scrollbar-track,
+.go-shell::-webkit-scrollbar-corner,
+.go-shell *::-webkit-scrollbar-corner,
+.go-shell > #browserWindow::-webkit-scrollbar-corner {
+  background: transparent;
+}
+.go-shell::-webkit-scrollbar-thumb,
+.go-shell *::-webkit-scrollbar-thumb,
+.go-shell > #browserWindow::-webkit-scrollbar-thumb {
+  background: transparent;
+  border-radius: 8px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+.go-shell:hover::-webkit-scrollbar-thumb,
+.go-shell *:hover::-webkit-scrollbar-thumb,
+.go-shell > #browserWindow:hover::-webkit-scrollbar-thumb,
+.go-shell::-webkit-scrollbar-thumb:hover,
+.go-shell *::-webkit-scrollbar-thumb:hover,
+.go-shell > #browserWindow::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in srgb, currentColor 42%, transparent);
+}
+.go-shell::-webkit-scrollbar-button,
+.go-shell *::-webkit-scrollbar-button,
+.go-shell > #browserWindow::-webkit-scrollbar-button {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+/* pinned host — star beside the go.* slug in the URL bar */
+html[data-pinned="1"] #wwwBar::before {
+  content: "★";
+  display: inline-block;
+  margin-right: 0.28em;
+  color: #ffd200;
+  font-size: 1.35em;
+  line-height: 1;
+  vertical-align: -0.08em;
+  letter-spacing: 0;
+  /* black outline so it reads on white chrome */
+  -webkit-text-stroke: 1.15px #000;
+  paint-order: stroke fill;
+  text-shadow:
+    0 0 0 #000,
+    1px 0 0 #000,
+    -1px 0 0 #000,
+    0 1px 0 #000,
+    0 -1px 0 #000;
+}
+
+
+/* in-pocket jump bookmarks — flat gray under link bar (www chrome) */
+.wwwJumpBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.22rem;
+  padding: 0.28rem 0.45rem;
+  background: #6e6e6e;
+  border-top: 1px solid #00000055;
+  -webkit-app-region: no-drag;
+  min-height: 1.55rem;
+}
+.wwwJumpBar[hidden] {
+  display: none !important;
+}
+.wwwJumpBar .jumpChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  max-width: 12rem;
+  min-width: 0;
+  padding: 0.22rem 0.35rem 0.22rem 0.48rem;
+  border: 1px solid #00000066;
+  border-radius: 3px;
+  background: #8a8a8a;
+  color: #1a1a1a;
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: none;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+  box-shadow:
+    inset 1px 1px 0 #ffffff55,
+    inset -1px -1px 0 #00000033;
+  user-select: none;
+}
+.wwwJumpBar .jumpChip-name {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.wwwJumpBar .jumpChip:hover,
+.wwwJumpBar .jumpChip:focus-visible {
+  background: #9c9c9c;
+  color: #000;
+  outline: none;
+}
+.wwwJumpBar .jumpChip:active {
+  background: #7a7a7a;
+  box-shadow:
+    inset 1px 1px 0 #00000044,
+    inset -1px -1px 0 #ffffff33;
+}
+.wwwJumpBar .jumpChip.is-here {
+  color: #fff;
+  background: #0000cd;
+  border-color: #000088;
+  box-shadow:
+    inset 1px 1px 0 #ffffff44,
+    inset -1px -1px 0 #00000055;
+}
+.wwwJumpBar .jumpChip.is-here .jumpX {
+  color: #fff;
+}
+.wwwJumpBar .jumpChip.is-dragging {
+  opacity: 0.55;
+}
+.wwwJumpBar .jumpChip.is-drag-over {
+  outline: 1px dotted #000;
+  outline-offset: -2px;
+}
+.wwwJumpBar .jumpChip .jumpX {
+  flex: 0 0 auto;
+  flex-shrink: 0;
+  border: 0;
+  background: transparent;
+  color: #333;
+  font-size: 0.85rem;
+  line-height: 1;
+  padding: 0 0.1rem 0 0.15rem;
+  margin-left: 0.05rem;
+  cursor: pointer;
+  box-shadow: none;
+  position: relative;
+  z-index: 1;
+}
+.wwwJumpBar .jumpChip .jumpX:hover {
+  color: #000;
+  font-weight: 900;
+}
+
+.wwwJumpBar .jumpSep {
+  flex: 0 0 auto;
+  align-self: stretch;
+  width: 1px;
+  min-height: 1.1rem;
+  margin: 0.1rem 0.4rem;
+  background: #00000055;
+  box-shadow: 1px 0 0 #ffffff33;
+}
+.wwwJumpBar .jumpChip.is-permanent .jumpX {
+  display: none !important;
+}
+
+
+/* working tabs — session papers, not jump bookmarks. one desk. */
+.wwwWorkTabs {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: flex-end;
+  gap: 0.12rem;
+  padding: 0.28rem 0.4rem 0;
+  background: #6e6e6e;
+  border-top: 1px solid #00000055;
+  min-height: 1.85rem;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-app-region: no-drag;
+}
+.wwwWorkTabs[hidden] {
+  display: none !important;
+}
+.wwwWorkTabs .workTab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  max-width: 14rem;
+  margin: 0;
+  padding: 0.28rem 0.45rem 0.32rem;
+  border: 1px solid #00000066;
+  border-bottom: 0;
+  border-radius: 5px 5px 0 0;
+  background: #8a8a8a;
+  color: #1a1a1a;
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: none;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow:
+    inset 1px 1px 0 #ffffff55,
+    inset -1px 0 0 #00000033;
+  user-select: none;
+}
+.wwwWorkTabs .workTab-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.wwwWorkTabs .workTab:hover,
+.wwwWorkTabs .workTab:focus-visible {
+  background: #9c9c9c;
+  outline: none;
+}
+.wwwWorkTabs .workTab.is-active {
+  background: #d4d0c8;
+  color: #000;
+  padding-bottom: 0.42rem;
+  margin-bottom: -1px;
+  z-index: 1;
+  box-shadow:
+    inset 1px 1px 0 #ffffffaa,
+    inset -1px 0 0 #00000022;
+}
+.wwwWorkTabs .workTab-x {
+  flex: 0 0 auto;
+  padding: 0 0.05rem;
+  color: #333;
+  font-size: 0.95rem;
+  line-height: 1;
+}
+.wwwWorkTabs .workTab.is-active .workTab-x {
+  color: #222;
+}
+.wwwWorkTabs .workTab-x:hover {
+  color: #000;
+  font-weight: 900;
+}
+.wwwWorkTabs .workNew {
+  flex: 0 0 auto;
+  min-width: 1.55rem;
+  margin: 0 0 0 0.15rem;
+  padding: 0.12rem 0.4rem 0.2rem;
+  border: 1px solid #00000055;
+  border-bottom: 0;
+  border-radius: 4px 4px 0 0;
+  background: #7a7a7a;
+  color: #111;
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: inset 1px 1px 0 #ffffff44;
+}
+.wwwWorkTabs .workNew:hover,
+.wwwWorkTabs .workNew:focus-visible {
+  background: #909090;
+  outline: none;
+}
+
+.wwwExplorer_linkBar button[data-webbar="pin"][aria-pressed="true"] {
+  color: #fff;
+  background: #0000cd;
+  box-shadow:
+    inset 2px 2px 0 #00000066,
+    inset -2px -2px 0 #ffffff44;
+}
+
+
+/* soft-nav — keep chrome; dim only the page body while fetching */
+.go-shell.is-soft-loading {
+  opacity: 0.55;
+  transition: opacity 0.12s ease;
+  pointer-events: none;
+}
+
+a.pic-zoom,
+a.jacket-zoom,
+img.slides-pic {
+  cursor: zoom-in;
+}
+
+.pocket-pic-zoom {
+  position: fixed;
+  inset: 0;
+  z-index: 9000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 1.25rem 1.5rem;
+  background: rgba(8, 10, 14, 0.9);
+  cursor: zoom-out;
+  -webkit-app-region: no-drag;
+}
+.pocket-pic-zoom[hidden] {
+  display: none !important;
+}
+.pocket-pic-zoom-img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  box-shadow: 0 8px 40px #00000099;
+  cursor: zoom-out;
+  -webkit-user-drag: none;
+  user-select: none;
+}
+.pocket-pic-zoom-x {
+  position: absolute;
+  top: 0.45rem;
+  right: 0.7rem;
+  border: 0;
+  background: transparent;
+  color: #f2f2f2;
+  font: 22px/1 "JetBrains Mono", "Courier New", Consolas, monospace;
+  cursor: pointer;
+  opacity: 0.85;
+  -webkit-app-region: no-drag;
+}
+.pocket-pic-zoom-x:hover {
+  opacity: 1;
+}
+
+/* rail drawer (shared) - www.js folds a .side / .pg-side rail that would
+   stack above the page on phone widths into one slim toggle bar, closed by
+   default ("desk . N files"). Rooms paint it with --rail-drawer-bg / -ink /
+   -line / -font / -label / -noun. Phone view = one framed page, screenshot-ready:
+   the rail, its tag shelf and the room foot stay out of the frame. */
+.rail-drawer-toggle {
+  display: none;
+}
+@media (max-width: 720px) {
+  .go-shell.rail-drawer-on .rail-drawer-toggle {
+    display: flex;
+    align-items: center;
+    gap: 0.6em;
+    flex: 0 0 auto;
+    width: 100%;
+    min-height: 24px;
+    margin: 0;
+    padding: 3px 12px;
+    box-sizing: border-box;
+    border: 0;
+    border-bottom: 1px solid var(--rail-drawer-line, rgba(0, 0, 0, 0.4));
+    border-radius: 0;
+    background: var(--rail-drawer-bg, #1c1c1c);
+    color: var(--rail-drawer-ink, #f2f2f2);
+    font-family: var(--rail-drawer-font, inherit);
+    font-size: 10px;
+    font-weight: 400;
+    line-height: 1.2;
+    letter-spacing: 0.08em;
+    text-align: left;
+    text-transform: none;
+    text-shadow: none;
+    box-shadow: none;
+    opacity: 0.82;
+    cursor: pointer;
+    -webkit-appearance: none;
+    appearance: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .go-shell.rail-drawer-on .rail-drawer-toggle[aria-expanded="true"] {
+    opacity: 1;
+  }
+  .go-shell.rail-drawer-on .rail-drawer-glyph {
+    flex: 0 0 auto;
+    font-size: 11px;
+    line-height: 1;
+  }
+  .go-shell.rail-drawer-on .rail-drawer-text {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+  .go-shell.rail-drawer-on .rail-drawer-caret::before {
+    content: "\25BE";
+  }
+  .go-shell.rail-drawer-on .rail-drawer-toggle[aria-expanded="true"] .rail-drawer-caret::before {
+    content: "\25B4";
+  }
+  .go-shell.rail-drawer-on:not(.rail-drawer-open) [data-rail-drawer] {
+    display: none !important;
+  }
+  .go-shell.rail-drawer-on .foot,
+  .go-shell.rail-drawer-on:not(.rail-drawer-open) .tagshelf {
+    display: none !important;
+  }
+}
+
+/* phone capture frame (shared) - on a touch phone the in-page Pocket Go
+   chrome shrinks to the address line: no title bar, jump bar, work tabs or
+   status strip; the page glass runs edge to edge. Desktop and Deck Host
+   windows (fine pointer) keep the full chrome at any width. */
+@media (max-width: 720px) and (hover: none) and (pointer: coarse) {
+  .wwwExplorer_windowTitleBar,
+  #jumpBar,
+  #workTabs,
+  .wwwExplorer_status {
+    display: none !important;
+  }
+  .wwwExplorer_linkBar {
+    padding: 0.2rem 0.35rem;
+  }
+  .go-shell {
+    margin: 0;
+    border-width: 0;
+  }
+}
+
+/* go-search: live type-ahead under the address bar (chrome font, bar colours) */
+.goSuggest {
+  position: fixed;
+  z-index: 9000;
+  max-height: 70vh;
+  overflow-y: auto;
+  box-sizing: border-box;
+  background: #ebe6dc;
+  color: #111;
+  border: 1px solid #00000066;
+  border-top-color: #0000cd;
+  border-radius: 0 0 3px 3px;
+  box-shadow: 0 2px 6px #00000040;
+  font-size: 0.92rem;
+  line-height: 1.3;
+}
+.goSuggest[hidden] {
+  display: none;
+}
+.goSuggest-row {
+  padding: 0.35rem 0.6rem;
+  border-bottom: 1px solid #00000014;
+  cursor: pointer;
+}
+.goSuggest-row:hover {
+  background: #e0dbd0;
+}
+.goSuggest-row.is-on {
+  background: #d4d0c8;
+  box-shadow: inset 3px 0 0 #0000cd;
+}
+.goSuggest-title {
+  font-weight: 700;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.goSuggest-addr {
+  color: #0a6b1f;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.goSuggest-snip {
+  color: #444;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.goSuggest mark,
+.gofind mark {
+  background: #fff3a8;
+  color: inherit;
+  padding: 0;
+}
+.goSuggest-more {
+  padding: 0.3rem 0.6rem;
+  color: #0000cd;
+  cursor: pointer;
+  text-align: right;
+}
+.goSuggest-more:hover {
+  text-decoration: underline;
+}
+
+/* go-search: `/?find=` results sheet (page glass font, plain document look) */
+.gofind {
+  max-width: 46em;
+  padding: 12px 18px 24px;
+}
+.gofind-count {
+  margin: 0 0 12px;
+  color: var(--mute, #404040);
+  font-size: 0.82em;
+}
+.go-shell .gofind p {
+  white-space: normal;
+}
+.gofind-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.gofind-hit {
+  margin: 0 0 14px;
+  padding: 3px 8px 4px;
+  border-left: 3px solid transparent;
+}
+.gofind-hit.is-on {
+  border-left-color: var(--accent, blue);
+  background: #00000009;
+}
+.gofind-title {
+  font-size: 1.1em;
+}
+.gofind-title:focus {
+  outline: 1px dotted currentColor;
+  outline-offset: 1px;
+}
+.gofind-addr {
+  color: #0a6b1f;
+  font-size: 0.85em;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.go-shell .gofind-snip {
+  margin: 2px 0 0;
+  font-size: 0.9em;
+  color: var(--ink, #000);
+}
+.gofind-meta {
+  color: var(--mute, #404040);
+  font-size: 0.75em;
+}
+.gofind-empty {
+  color: var(--mute, #404040);
+}
+.gofind-tip {
+  margin-top: 18px;
+  color: var(--mute, #404040);
+  font-size: 0.75em;
+}
+.gofind-tip kbd {
+  font: inherit;
+  padding: 0 3px;
+  border: 1px solid var(--line, #808080);
+  border-radius: 2px;
+}
+@media (max-width: 720px) {
+  .gofind {
+    max-width: none;
+    padding: 10px 12px 20px;
+  }
+  .gofind-hit {
+    padding: 2px 4px 3px;
+  }
+  .go-shell .gofind-snip {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow: hidden;
+  }
+  .goSuggest {
+    border-left: 0;
+    border-right: 0;
+    border-radius: 0;
+    max-height: 60vh;
+  }
+  .gofind-tip {
+    display: none;
+  }
+}
+/* /go-search */

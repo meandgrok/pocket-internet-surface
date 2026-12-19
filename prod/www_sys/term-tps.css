@@ -1,0 +1,631 @@
+/* =====================================================================
+   TPS terminal  (term-tps.css)   old cabinet name: TPS
+   Selectors: .librarian.is-tps, .tps-* (cover sheet, punch clock,
+   coords), html[data-sidecar="tps"], body.tps-open #tps
+   Loads last.
+   ===================================================================== */
+
+body.tps-open #tps {
+  display: flex;
+}
+
+html[data-sidecar="tps"] body {
+  background: var(--term-tps-bg);
+}
+html[data-sidecar="tps"] .wwwExplorer_windowTitleBar {
+  background-image: linear-gradient(to top, var(--term-tps-bar-lo), var(--term-tps-bar-hi));
+  border-color: var(--term-tps-edge);
+}
+html[data-sidecar="tps"] .wwwExplorer_mark {
+  background: var(--term-tps-chip);
+  color: var(--term-tps-chip-ink);
+}
+
+/* TPS — cover sheet on a cubicle worldline. Office Space memo, spacetime punch clock.
+   Not a third catalog. */
+.librarian.is-tps {
+  --booth: #1c1e18;
+  --booth-hi: #2e3028;
+  --slip: #eef0e4;
+  --slip-pink: #e4e6da;
+  --rule: #c42820;
+  --ink: #1c1e18;
+  --stamp: #c42820;
+  --ok: #3a3c34;
+  --mute: #6a6c60;
+  --fill-edge: #8a8c78;
+  --fill-inset: rgba(196, 40, 32, 0.12);
+  font-family: "IBM Plex Mono", "Share Tech Mono", "Courier New", monospace;
+  font-size: 13px;
+  line-height: 1.4;
+  color: #c8cab8;
+  position: relative;
+  isolation: isolate;
+  background:
+    radial-gradient(circle at 14% 12%, rgba(255, 255, 255, 0.09) 0 1px, transparent 1.6px),
+    radial-gradient(circle at 78% 22%, rgba(180, 210, 255, 0.07) 0 1px, transparent 1.6px),
+    radial-gradient(circle at 42% 68%, rgba(255, 255, 255, 0.05) 0 1px, transparent 1.5px),
+    radial-gradient(circle at 88% 80%, rgba(196, 40, 32, 0.12) 0 1.2px, transparent 1.8px),
+    linear-gradient(180deg, #2a2e26 0%, #161814 100%);
+  text-shadow: none;
+  box-shadow:
+    inset 2px 2px 0 rgba(255, 255, 255, 0.04),
+    inset -1px -1px 0 #00000088;
+}
+
+.librarian.is-tps .librarian-path,
+.librarian.is-tps .tagbay-crate {
+  display: none !important;
+}
+
+.librarian.is-tps .tps-sheet {
+  position: relative;
+  overflow: hidden;
+  margin: 0.55rem 0.55rem 0.4rem;
+  padding: 0.5rem 3.6rem 1.05rem 1.15rem;
+  max-width: 34rem;
+  background:
+    radial-gradient(circle at 0.38rem 50%, #1c1e18 0 0.16rem, transparent 0.18rem) 0 0.12rem / 0.9rem 0.82rem repeat-y,
+    repeating-linear-gradient(
+      180deg,
+      transparent 0 17px,
+      rgba(196, 40, 32, 0.07) 17px 18px
+    ),
+    #eef0e4;
+  border: 1px solid #8a8c78;
+  border-left: 3px solid #c42820;
+  color: #1c1e18;
+  box-shadow:
+    2px 3px 0 #00000055,
+    0 0 0 1px #00000022;
+}
+
+.librarian.is-tps .tps-sheet::before {
+  content: "TPS-214";
+  position: absolute;
+  left: 1.15rem;
+  bottom: 0.28rem;
+  font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: #8a8c78;
+  pointer-events: none;
+}
+
+.librarian.is-tps .tps-sheet::after {
+  content: "TPS";
+  position: absolute;
+  right: 0.35rem;
+  top: 0.4rem;
+  width: 3.15rem;
+  height: 3.15rem;
+  box-sizing: border-box;
+  border: 2px solid #c42820;
+  border-radius: 50%;
+  color: #c42820;
+  font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  line-height: 3rem;
+  text-align: center;
+  transform: rotate(-18deg);
+  opacity: 0.88;
+  pointer-events: none;
+  text-shadow: 0.5px 0.5px 0 #c4282044;
+}
+
+.tps-sheet-mast {
+  display: flex;
+  align-items: baseline;
+  gap: 0.4rem;
+  margin: 0 0 0.35rem;
+  padding: 0 0 0.22rem;
+  border-bottom: 2px solid #c42820;
+}
+
+.tps-mark {
+  font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: #c42820;
+  line-height: 1;
+}
+
+.tps-mark[data-rail-switch] {
+  cursor: pointer;
+}
+
+.tps-mark[data-rail-switch]:hover {
+  color: #8a1810;
+}
+
+.tps-sheet-label {
+  font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #5a5c50;
+}
+
+.librarian.is-tps .tps-sheet .librarian-count {
+  font-size: 0.62rem;
+  letter-spacing: 0.06em;
+  color: #6a6c60;
+}
+
+.tps-sheet-tools {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+}
+
+.librarian.is-tps .tps-sheet-tools .tagbay-copy,
+.librarian.is-tps .tps-sheet-tools .librarian-pop {
+  border: 0;
+  background: transparent;
+  color: #6a6c60;
+  min-width: 1.35rem;
+  min-height: 1.35rem;
+  padding: 0.08rem 0.2rem;
+  font-size: 0.78rem;
+  line-height: 1;
+}
+
+.librarian.is-tps .tps-sheet-tools .tagbay-copy:hover,
+.librarian.is-tps .tps-sheet-tools .librarian-pop:hover {
+  color: #c42820;
+  background: transparent;
+  border: 0;
+}
+
+.tps-memo {
+  margin: 0 0 0.45rem;
+  font-size: 0.68rem;
+  line-height: 1.35;
+  color: #5a5c50;
+  max-width: 36em;
+}
+
+.tps-coords {
+  display: grid;
+  grid-template-columns: minmax(0, 11rem) minmax(0, 12rem);
+  gap: 0.45rem 1rem;
+  margin: 0 0 0.5rem;
+  max-width: 24rem;
+}
+
+.tps-coord {
+  display: flex;
+  flex-direction: column;
+  gap: 0.12rem;
+  min-width: 0;
+}
+
+.tps-coord span {
+  font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #8a8c78;
+}
+
+.tps-punch {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  margin: 0;
+  padding: 0.4rem 0 0.15rem;
+  border-top: 1px dashed #8a8c78;
+}
+
+.librarian.is-tps .tps-clock {
+  appearance: none;
+  min-width: 6.8rem;
+  min-height: 2rem;
+  padding: 0.38rem 0.9rem 0.32rem;
+  border: 0;
+  border-radius: 0;
+  background: #c42820;
+  color: #eef0e4;
+  font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+  font-size: 0.92rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 2px 2px 0 #1c1e18;
+}
+
+.librarian.is-tps .tps-clock:hover {
+  background: #e03830;
+  color: #fff;
+}
+
+.librarian.is-tps .tps-file {
+  appearance: none;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid #8a8c78;
+  border-radius: 0;
+  padding: 0.12rem 0 0.08rem;
+  color: #5a5c50;
+  font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.librarian.is-tps .tps-file:hover {
+  color: #c42820;
+  border-bottom-color: #c42820;
+}
+
+.librarian.is-tps .era-toggle {
+  appearance: none;
+  display: block;
+  margin: 0.35rem 0 0;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px dashed #c42820;
+  color: #c42820;
+  font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.librarian.is-tps .era-toggle:hover {
+  color: #1c1e18;
+  border-bottom-color: #1c1e18;
+}
+
+.librarian.is-tps .era-pad {
+  margin: 0.45rem 0 0.2rem;
+  padding: 0.4rem 0 0.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.28rem;
+  border-top: 1px dashed #8a8c78;
+}
+
+.librarian.is-tps .era-pad[hidden] {
+  display: none;
+}
+
+.librarian.is-tps .era-pad .tagbay-input,
+.librarian.is-tps .era-pad textarea.era-body {
+  width: 100%;
+  box-sizing: border-box;
+  background: #f6f7ee;
+  border: 1px solid #8a8c78;
+  border-radius: 0;
+  color: #1c1e18;
+  font-family: "IBM Plex Mono", "Courier New", monospace;
+  font-size: 0.78rem;
+}
+
+.librarian.is-tps .era-pad-tools {
+  display: flex;
+  gap: 0.65rem;
+  align-items: center;
+}
+
+.librarian.is-tps .era-pad [data-add-era] {
+  appearance: none;
+  background: #c42820;
+  color: #eef0e4;
+  border: 0;
+  padding: 0.28rem 0.7rem;
+  font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.librarian.is-tps .era-cancel {
+  appearance: none;
+  background: transparent;
+  border: 0;
+  color: #6a6c60;
+  font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.librarian.is-tps .era-slips {
+  margin: 0 0.55rem 0.7rem;
+}
+
+.librarian.is-tps .era-slip {
+  position: relative;
+  margin: 0 0 0.45rem;
+  padding: 0.42rem 0.55rem 0.42rem 0.85rem;
+  background:
+    repeating-linear-gradient(
+      180deg,
+      #eef0e4 0 17px,
+      #f4d6d4 17px 18px
+    );
+  border: 1px solid #8a8c78;
+  border-left: 3px solid #c42820;
+  color: #1c1e18;
+  transform: rotate(-0.6deg);
+  box-shadow: 1px 2px 0 #00000022;
+}
+
+.librarian.is-tps .era-slip.era-slip-n2 { transform: rotate(0.5deg); }
+.librarian.is-tps .era-slip.era-slip-n3 { transform: rotate(-0.2deg); }
+
+.librarian.is-tps .era-slip-title {
+  display: block;
+  font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #c42820;
+  text-decoration: none;
+}
+
+.librarian.is-tps .era-slip-title:hover { color: #1c1e18; }
+
+.librarian.is-tps .era-slip-body {
+  margin: 0.2rem 0 0;
+  font-size: 0.78rem;
+  line-height: 1.35;
+}
+
+.librarian.is-tps .era-slip-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  align-items: center;
+  margin-top: 0.25rem;
+}
+
+.librarian.is-tps .era-sit {
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #6a6c60;
+}
+
+.librarian.is-tps .era-slip-tools {
+  margin-left: auto;
+  display: flex;
+  gap: 0.35rem;
+}
+
+.librarian.is-tps .librarian-stack {
+  margin: 0.15rem 0.55rem 0.55rem;
+  padding: 0.35rem 0.15rem 0.65rem;
+  background: transparent;
+  border: 0;
+  color: #c8cab8;
+  box-shadow: none;
+  scrollbar-width: thin;
+  scrollbar-color: #c42820 #1c1e18;
+}
+
+.librarian.is-tps .catalog-block {
+  margin: 0 0 0.65rem;
+  padding: 0.45rem 0.5rem 0.4rem;
+  background: #e4e6da;
+  border: 1px dashed #8a8c78;
+  color: #1c1e18;
+}
+
+.librarian.is-tps .librarian-empty {
+  margin: 0;
+  padding: 0.2rem 0.15rem;
+  background: transparent;
+  border: 0;
+  color: #8a8c78;
+  font-size: 11px;
+}
+
+.librarian.is-tps .librarian-store {
+  background: #1c1e18;
+  color: #eef0e4;
+  border-color: #8a8c78;
+}
+
+.librarian.is-tps .catalog-head {
+  font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+  color: #c42820;
+  letter-spacing: 0.14em;
+  border-bottom-color: #8a8c7866;
+}
+
+.librarian.is-tps .tps-when {
+  display: block;
+  color: #1c1e18;
+  font-size: 12px;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.librarian.is-tps .tps-when:hover {
+  color: #c42820;
+  text-decoration: underline;
+}
+
+.librarian.is-tps .tps-unix {
+  display: block;
+  margin-top: 0.1rem;
+  font-size: 9px;
+  letter-spacing: 0.06em;
+  color: #5a5c50;
+}
+
+.librarian.is-tps .tps-bin {
+  display: grid;
+  grid-template-columns: 3.6rem 1fr;
+  gap: 0.15rem 0.45rem;
+  align-items: baseline;
+  margin: 0.18rem 0;
+}
+
+.librarian.is-tps .tps-bin-label {
+  font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #5a5c50;
+}
+
+.librarian.is-tps .tps-bucket {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem;
+}
+
+.librarian.is-tps .tps-n {
+  margin-left: 0.2rem;
+  font-size: 9px;
+  color: #5a5c50;
+}
+
+.librarian.is-tps .catalog-row.tps-stamp {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.1rem 0.35rem;
+  border-bottom-color: #8a8c7844;
+}
+
+.librarian.is-tps .catalog-row.tps-stamp .catalog-label {
+  font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #c42820;
+}
+
+.librarian.is-tps .catalog-row.tps-stamp .catalog-value {
+  grid-column: 1 / -1;
+}
+
+.librarian.is-tps .tps-bucket .catalog-hit {
+  margin: 0;
+  padding: 0.06rem 0.28rem;
+  border: 1px solid #8a8c7888;
+  background: #eef0e4;
+  color: #1c1e18;
+}
+
+.librarian.is-tps .tps-bucket .catalog-hit:hover {
+  background: #1c1e18;
+  color: #eef0e4;
+  text-decoration: none;
+}
+
+.librarian.is-tps .librarian-modal {
+  background: rgba(20, 22, 16, 0.55);
+}
+
+.librarian.is-tps .librarian-modal-card {
+  background: #eef0e4;
+  border: 1px solid #8a8c78;
+  color: #1c1e18;
+  box-shadow:
+    1px 2px 0 #c8cab8,
+    4px 8px 18px rgba(20, 22, 16, 0.45);
+}
+
+.librarian.is-tps .librarian-status {
+  position: absolute;
+  left: 0.5rem;
+  right: 0.5rem;
+  bottom: 0.4rem;
+  z-index: 8;
+  min-height: 0;
+  margin: 0;
+  padding: 0.28rem 0.5rem;
+  pointer-events: none;
+  background: #1c1e18f2;
+  border: 1px solid #c42820;
+  color: #eef0e4;
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  box-shadow: 0 -6px 16px rgba(20, 22, 16, 0.35);
+}
+
+.librarian.is-tps .librarian-status:empty {
+  display: none;
+}
+
+.librarian.is-tps .librarian-status.is-err {
+  color: #f0c8a0;
+  border-color: #c4a090;
+}
+
+.librarian.is-tps:has(.librarian-status:not(:empty)) .librarian-stack {
+  padding-bottom: 2.6rem;
+}
+html[data-sidecar] body.tps-open #tps {
+  display: flex !important;
+  flex: 1 1 auto;
+  width: auto !important;
+  max-width: none !important;
+  min-width: 0;
+  margin: 0;
+}
+
+html:not([data-sidecar]):not([data-sheet]) .tps-memo {
+  font-size: 0.58rem;
+}
+
+html:not([data-sidecar]):not([data-sheet]) .librarian.is-tps .tps-clock {
+  min-width: 5.4rem;
+  min-height: 1.7rem;
+  font-size: 0.78rem;
+  padding: 0.28rem 0.65rem 0.24rem;
+}
+
+html:not([data-sidecar]):not([data-sheet]) .librarian.is-tps .tps-file {
+  font-size: 0.68rem;
+}
+
+html:not([data-sidecar]):not([data-sheet]) .librarian.is-tps .tps-sheet {
+  margin: 0.4rem 0.4rem 0.3rem;
+  padding: 0.4rem 3.1rem 0.55rem 1rem;
+}
+
+html:not([data-sidecar]):not([data-sheet]) .librarian.is-tps .tps-sheet::after {
+  width: 2.6rem;
+  height: 2.6rem;
+  font-size: 0.68rem;
+  line-height: 2.45rem;
+}
+html:not([data-sidecar]):not([data-sheet]) .librarian.is-tps .catalog-row.tps-stamp {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: baseline;
+  gap: 0.2rem 0.28rem;
+  font-size: 9px;
+}
+
+html:not([data-sidecar]):not([data-sheet]) .librarian.is-tps .catalog-row.tps-stamp .catalog-label {
+  font-size: 10px;
+  letter-spacing: 0.06em;
+}
+
+html:not([data-sidecar]):not([data-sheet]) .librarian.is-tps .catalog-row.tps-stamp .catalog-value {
+  grid-column: auto;
+}

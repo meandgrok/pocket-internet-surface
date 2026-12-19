@@ -1,0 +1,5 @@
+# optional. folders under ~hosts still become oix.{name} with no line here.
+
+demo:
+  title: The Cozy Demo
+  pin: 1

@@ -1,0 +1,1305 @@
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;600&family=Special+Elite&display=swap"); /* CODEBAY_DESK: the vens stamp-desk faces (offline falls back to Courier) */
+/* Default document: Netscape didn't show up. Environment skins may override :root. */
+:root {
+  --bg: #ffffff;
+  --paper: #c0c0c0;
+  --ink: #000000;
+  --mute: #404040;
+  --line: #808080;
+  --accent: blue;
+  --visited: purple;
+  --active: red;
+}
+.go-shell,
+.go-shell * { box-sizing: border-box; }
+.go-shell {
+  background: var(--bg);
+  color: var(--ink);
+  font: 17px/1.45 "Times New Roman", Times, serif;
+}
+.go-shell p {
+  white-space: pre-wrap;
+}
+.go-shell .crumb {
+  color: var(--mute);
+  font-size: 14px;
+  padding: 8px 12px 0;
+}
+#browserWindow { max-width: none; padding: 0; margin: 0; }
+#browserWindow > :first-child { margin-top: 0; }
+.go-shell h1,
+.go-shell h2,
+.go-shell h3 {
+  font-weight: bold;
+  letter-spacing: 0;
+}
+.go-shell a:link { color: var(--accent); }
+.go-shell a:visited,
+.go-shell a:visited,
+.go-shell a.been { color: var(--visited); }
+.wiki { text-decoration: underline; }
+.outlink {
+  text-decoration: underline;
+  text-decoration-style: dotted;
+}
+.outlink::after {
+  content: " ↗";
+  font-size: 0.85em;
+  opacity: 0.65;
+}
+.tag {
+  font-family: "Courier New", Courier, monospace;
+  font-size: 1em;
+  color: blue;
+  text-decoration: underline;
+}
+.tag.been { color: purple; }
+.chipcode {
+  font-family: "Courier New", Courier, monospace;
+  font-size: 1em;
+  white-space: nowrap;
+}
+.chipcode a:link,
+a.chipcode:link { color: blue; }
+.chipcode a:visited,
+.chipcode a.been,
+a.chipcode:visited,
+a.chipcode.been { color: purple; }
+.codelook {
+  margin: 0.6em 0 1em;
+}
+.recentlook {
+  margin: 0.6em 0 1em;
+}
+.codelook-head {
+  margin: 0 0 0.35em;
+  color: var(--mute);
+  font-family: "Courier New", Courier, monospace;
+  font-size: 13px;
+}
+
+.codelook.is-loading {
+  display: flex;
+  align-items: center;
+  gap: 0.45em;
+  margin: 0.6em 0 1em;
+  color: var(--mute);
+  font-family: "Courier New", Courier, monospace;
+  font-size: 13px;
+}
+.codelook-spin {
+  display: inline-block;
+  width: 0.7em;
+  height: 0.7em;
+  border: 1.5px solid var(--mute, #888);
+  border-top-color: var(--ink, #222);
+  border-radius: 50%;
+  animation: codelook-spin 0.7s linear infinite;
+  flex: 0 0 auto;
+}
+.codelook-wait {
+  color: var(--mute);
+}
+@keyframes codelook-spin {
+  to { transform: rotate(360deg); }
+}
+
+.uses,
+.headers {
+  margin-top: 1.5em;
+  padding-top: 0.4em;
+  border-top: 2px groove var(--paper);
+  color: var(--mute);
+  font-family: "Courier New", Courier, monospace;
+  font-size: 13px;
+}
+.uses summary,
+.headers summary {
+  cursor: pointer;
+  color: var(--mute);
+  width: max-content;
+}
+.uses h2 {
+  font-size: 1em;
+  font-weight: bold;
+  color: var(--ink);
+}
+.headers .fm {
+  margin: 0.6em 0 0;
+}
+.dir { padding-left: 1.4em; }
+.dir li { padding: 0.1em 0; }
+.dir.dirtree ul.dir {
+  padding-left: 1.4em;
+  margin: 0.12em 0 0.2em;
+}
+.dir.tree ul.dir {
+  padding-left: 0.95em;
+  margin: 0.12em 0 0.15em;
+}
+.dir.tree details {
+  margin: 0;
+}
+.dir.tree summary {
+  list-style: none;
+  cursor: pointer;
+}
+.dir.tree summary::-webkit-details-marker {
+  display: none;
+}
+.dir.tree summary::marker {
+  content: "";
+}
+.hits .hit-path {
+  display: block;
+  color: var(--mute);
+  font-family: "Courier New", Courier, monospace;
+  font-size: 12px;
+}
+.fm {
+  font-family: "Courier New", Courier, monospace;
+  font-size: 13px;
+  color: var(--ink);
+  border: 1px solid #000;
+  background: var(--paper);
+  padding: 6px 8px;
+}
+.fm div { display: grid; grid-template-columns: 8em 1fr; gap: 0.25em 0.6em; }
+.fm dt { color: var(--ink); font-weight: bold; }
+.go-shell .md-table-wrap {
+  margin: 0.7em 0 1em;
+  overflow-x: auto;
+  max-width: 100%;
+}
+.go-shell table.md-table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 0.92em;
+  line-height: 1.35;
+}
+.go-shell table.md-table th,
+.go-shell table.md-table td {
+  border: 1px solid var(--line);
+  padding: 0.28em 0.55em;
+  vertical-align: top;
+  white-space: normal;
+  text-align: left;
+}
+.go-shell table.md-table th {
+  font-weight: bold;
+  background: var(--paper);
+}
+.go-shell table.md-table td.is-right,
+.go-shell table.md-table th.is-right {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.go-shell table.md-table td.is-center,
+.go-shell table.md-table th.is-center {
+  text-align: center;
+}
+.go-shell table.md-table td.is-left,
+.go-shell table.md-table th.is-left {
+  text-align: left;
+}
+.go-shell pre.code {
+  font-family: "Courier New", Courier, monospace;
+  font-size: 0.9em;
+  font-style: normal;
+  white-space: pre;
+  margin: 0.8em 0;
+  overflow-x: auto;
+}
+.go-shell .guest-text-sheet {
+  min-width: 0;
+}
+.go-shell .guest-text-name {
+  margin: 0 0 0.45em;
+  font-size: 0.85em;
+  letter-spacing: 0.04em;
+  color: var(--mute, #666);
+}
+.go-shell .guest-text-sheet pre.code {
+  margin-top: 0;
+}
+.go-shell .guest-text-clip {
+  font-size: 0.8em;
+  color: var(--mute, #666);
+}
+.go-shell .guest-html-sheet {
+  min-width: 0;
+}
+.go-shell .guest-html-frame {
+  display: block;
+  width: 100%;
+  min-height: 24em;
+  height: 32em;
+  border: 1px solid var(--line, #808080);
+  background: #fff;
+}
+.go-shell code {
+  font-family: "Courier New", Courier, monospace;
+  font-size: 0.9em;
+}
+.go-shell img.pic {
+  max-width: 100%;
+  height: auto;
+  vertical-align: middle;
+}
+.go-shell a.world img.door-cover,
+.go-shell a.world .door-scrim {
+  display: none;
+}
+.go-shell a.world .door-face {
+  display: block;
+  width: 1.7rem;
+  height: 1.7rem;
+  object-fit: cover;
+  flex: 0 0 auto;
+  border: 1px solid #000;
+  background: #111;
+}
+.go-shell a.world .door-face.is-letter {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Press Start 2P", "Courier New", monospace;
+  font-size: 0.55rem;
+  font-weight: 700;
+  color: #fff;
+  line-height: 1;
+}
+.go-shell a.world .door-copy {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 0 0 auto;
+}
+.go-shell ul.dir a.has-cover {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+}
+.go-shell ul.dir a.has-cover img.jacket-art {
+  width: 2.2rem;
+  height: 2.9rem;
+  object-fit: cover;
+  flex: 0 0 auto;
+  vertical-align: top;
+}
+.go-shell figure.jacket {
+  position: relative;
+  display: block;
+  margin: 0 0 1em;
+  padding: 0;
+  max-width: 100%;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+.go-shell figure.jacket:not(.has-cover) {
+  float: right;
+  width: 8.2rem;
+  height: 11.2rem;
+  margin: 0 0 0.9em 1.1em;
+  background: #5a4830;
+  border: 1px solid #302418;
+  box-shadow: 2px 3px 0 #00000044;
+}
+.go-shell figure.jacket .name {
+  position: absolute;
+  left: 8%;
+  right: 10%;
+  top: 50%;
+  transform: translateY(-50%);
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  line-clamp: 4;
+  overflow: hidden;
+  padding: 0.35em 0.3em;
+  font-size: 0.85em;
+  line-height: 1.15;
+  text-align: center;
+  background: #e8d8b8;
+  color: #2a1c10;
+  pointer-events: none;
+}
+.go-shell figure.jacket img.jacket-art {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+  object-fit: cover;
+}
+.go-shell figure.jacket.has-cover .name {
+  display: none;
+}
+.go-shell figure.jacket.hue-red { background: #3a1018; }
+.go-shell figure.jacket.hue-green { background: #142820; }
+.go-shell figure.jacket.hue-purple,
+.go-shell figure.jacket.hue-blue { background: #141c30; }
+.go-shell figure.jacket.hue-amber,
+.go-shell figure.jacket.hue-yellow,
+.go-shell figure.jacket.hue-orange { background: #5a4830; }
+.pic-miss { color: var(--mute); font-family: "Courier New", Courier, monospace; font-size: 13px; }
+.go-shell .slides {
+  margin: 0.8em 0 1.2em;
+  outline: none;
+}
+.go-shell .slides-frame {
+  margin: 0;
+  background: #000;
+  text-align: center;
+}
+.go-shell .slides-pic {
+  display: block;
+  max-width: 100%;
+  max-height: 70vh;
+  width: auto;
+  height: auto;
+  margin: 0 auto;
+}
+.go-shell .slides-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.8em;
+  padding: 0.35em 0.5em;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Courier New", Courier, monospace;
+  font-size: 12px;
+}
+.go-shell .slides-nav {
+  margin: 0.4em 0 0.3em;
+}
+.go-shell .slides-nav button,
+.go-shell .slides-thumb {
+  font: 13px/1.2 "Courier New", Courier, monospace;
+  cursor: pointer;
+}
+.go-shell .slides-rail {
+  list-style: none;
+  padding: 0.4em 0 0;
+  margin: 0;
+  display: flex;
+  gap: 0.35em;
+  overflow-x: auto;
+}
+.go-shell .slides-rail.one { display: none; }
+.go-shell .slides-thumb {
+  display: block;
+  padding: 0;
+  border: 2px solid var(--line);
+  background: var(--paper);
+  line-height: 0;
+}
+.go-shell .slides-thumb.on { border-color: var(--accent); }
+.go-shell .slides-thumb img {
+  display: block;
+  height: 48px;
+  width: auto;
+  max-width: 72px;
+  object-fit: cover;
+}
+.go-shell hr {
+  border: 0;
+  height: 2px;
+  background: var(--line);
+}
+.go-shell .faces {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.2rem;
+  align-items: flex-start;
+  margin: 0.6em 0 1.2em;
+}
+.go-shell .face {
+  min-width: 12rem;
+  max-width: 24rem;
+}
+.go-shell .face[data-href] {
+  cursor: pointer;
+}
+/* ---- META CHIPS  {{meta}} / {{meta:lib|det|dev|tps}} / {{chip:lib:label}} ----
+   2026-10-09: generic default (was a hard-coded tan "yellow pages" band with
+   Courier labels). It inherits the page: font, ink, and hairlines drawn from
+   currentColor, so it sits on basic-white and on dark coats alike.
+
+   Markup (server.py):  span.chips[.chips-librarian|-detective|-developer|-tps|-all][.chips-lone]
+                          > span.chip[.chip-group]
+                            > a.chip-label  +  span.chip-values > a.chip-value (+ span.chip-sep)
+
+   DRESS FROM A COAT - set any of these (on :root, .go-shell, or .chips):
+     --meta-bg         strip background            (default transparent)
+     --meta-rule       strip top/bottom hairline   (default currentColor ~16%)
+     --meta-pad        strip padding               (default 0.55em 0)
+     --meta-margin     strip margin                (default 0.6em 0 0.9em)
+     --meta-gap        space between chips         (default 0.4em 0.5em)
+     --meta-font       font-family                 (default inherit = the page font)
+     --meta-size       font-size of the strip      (default 0.86em)
+     --meta-chip-bg    chip background             (default transparent)
+     --meta-edge       chip border colour          (default currentColor ~22%)
+     --meta-radius     chip corner                 (default 2px)
+     --meta-chip-pad   chip padding                (default 0.2em 0.6em)
+     --meta-label      label colour                (default currentColor ~60%)
+     --meta-value      value colour                (default currentColor)
+     --meta-sep        ", " colour between values  (default currentColor ~45%)
+   Layout rules sit in :where() (zero specificity) so any coat rule wins.
+   Colours sit at .chips .chip .chip-* so the page's own a:link blue/purple
+   doesn't leak in; override with the variables, or any selector at least as
+   specific (main#browserWindow .chip-label etc. already is). */
+:where(.chips) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--meta-gap, 0.4em 0.5em);
+  margin: var(--meta-margin, 0.6em 0 0.9em);
+  padding: var(--meta-pad, 0.55em 0);
+  border-top: 1px solid var(--meta-rule, color-mix(in srgb, currentColor 16%, transparent));
+  border-bottom: 1px solid var(--meta-rule, color-mix(in srgb, currentColor 16%, transparent));
+  background: var(--meta-bg, transparent);
+  font-family: var(--meta-font, inherit);
+  font-size: var(--meta-size, 0.86em);
+}
+/* stacked strips ({{meta:librarian}} then {{meta:detective}}) share one rule */
+:where(.chips + .chips) {
+  margin-top: calc(-1 * var(--meta-tuck, 0.9em));
+  border-top: 0;
+}
+/* lone {{chip:...}}: the same atom inline in a sentence, no strip */
+:where(.chips.chips-lone) {
+  display: inline-flex;
+  margin: 0.1em 0.15em 0.1em 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  vertical-align: baseline;
+}
+:where(.chip) {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 0.5em;
+  max-width: 100%;
+  min-width: 0;
+  padding: var(--meta-chip-pad, 0.2em 0.6em);
+  border: 1px solid var(--meta-edge, color-mix(in srgb, currentColor 22%, transparent));
+  border-radius: var(--meta-radius, 2px);
+  background: var(--meta-chip-bg, transparent);
+  line-height: 1.35;
+}
+:where(.chip-label, .chip-value) {
+  text-decoration: none;
+}
+:where(.chip-label) {
+  font-size: 0.78em;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+:where(.chip-values) {
+  display: inline;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+:where(.chip-sep) {
+  white-space: pre;
+}
+:where(.chip-label:hover, .chip-value:hover) {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.15em;
+}
+.chips .chip .chip-label {
+  color: var(--meta-label, color-mix(in srgb, currentColor 60%, transparent));
+}
+.chips .chip .chip-value {
+  color: var(--meta-value, inherit);
+}
+.chips .chip .chip-sep {
+  color: var(--meta-sep, color-mix(in srgb, currentColor 45%, transparent));
+}
+
+h1, h2 {
+  font-weight: bold;
+  color: var(--ink);
+  margin: 0;
+  padding: 0;
+}
+
+/* Bullet objects. Marks live in the clay (`- [x]`); rooms dress `data-mark`. */
+.go-shell ul.bullets {
+  list-style: none;
+  margin: 0.45em 0 0.9em;
+  padding: 0;
+}
+.go-shell ul.bullets > li {
+  position: relative;
+  margin: 0.2em 0;
+  padding: 0.08em 0 0.08em 1.55em;
+}
+.go-shell ul.bullets > li:not(.bullet)::before {
+  content: "•";
+  position: absolute;
+  left: 0.2em;
+  top: 0.08em;
+  color: var(--mute, #666);
+}
+.go-shell ul.bullets > li.bullet::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.18em;
+  width: 0.92em;
+  height: 0.92em;
+  box-sizing: border-box;
+  border: 1.5px solid var(--ink, #333);
+  border-radius: 2px;
+  background: var(--paper, #fff);
+  font-family: "Courier New", Courier, monospace;
+  font-size: 0.72em;
+  font-weight: 700;
+  line-height: 0.9em;
+  text-align: center;
+  color: var(--ink, #333);
+}
+.go-shell ul.bullets > li.bullet[data-mark="task"]::before {
+  content: "";
+}
+.go-shell ul.bullets > li.bullet[data-mark="done"]::before {
+  content: "✓";
+  background: var(--ink, #333);
+  color: var(--paper, #fff);
+  border-color: var(--ink, #333);
+}
+.go-shell ul.bullets > li.bullet[data-mark="done"] {
+  text-decoration: line-through;
+  color: var(--mute, #666);
+}
+.go-shell ul.bullets > li.bullet[data-mark="migrated"]::before {
+  content: ">";
+  border-radius: 2px;
+}
+.go-shell ul.bullets > li.bullet[data-mark="scheduled"]::before {
+  content: "<";
+  border-radius: 2px;
+}
+.go-shell ul.bullets > li.bullet[data-mark="event"]::before {
+  content: "o";
+  border-radius: 50%;
+}
+.go-shell ul.bullets > li.bullet[data-mark="note"]::before {
+  content: "–";
+}
+.go-shell ul.bullets > li.bullet[data-mark="star"]::before {
+  content: "*";
+}
+.go-shell ul.bullets > li.bullet[data-mark="progress"]::before {
+  content: "/";
+}
+.go-shell ul.bullets > li.bullet[data-mark="bang"]::before {
+  content: "!";
+}
+.go-shell ul.bullets > li.bullet[data-mark="ask"]::before {
+  content: "?";
+}
+.go-shell ul.bullets > li.bullet[data-i] {
+  cursor: pointer;
+}
+.go-shell ul.bullets > li.bullet[data-i]:focus {
+  outline: 1px dotted var(--accent, #666);
+  outline-offset: 2px;
+}
+/* markdown blank-line gaps (md_lite) */
+.go-shell p.md-gap,
+.go-shell .md-gap {
+  display: block;
+  height: 0.9em;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  line-height: 0;
+  overflow: hidden;
+}
+.go-shell h1 { font-size: 1.85em; margin: 1.1rem 0 0.45rem; }
+.go-shell h2 { font-size: 1.5em; margin: 1rem 0 0.4rem; }
+.go-shell h3 { font-size: 1.28em; margin: 0.9rem 0 0.35rem; }
+.go-shell h4 { font-size: 1.12em; margin: 0.8rem 0 0.3rem; }
+.go-shell h5 { font-size: 1.02em; margin: 0.7rem 0 0.25rem; }
+.go-shell h6 { font-size: 0.95em; margin: 0.65rem 0 0.25rem; }
+.go-shell p { margin: 0 0 0.85rem; }
+
+
+/* Door chips: thin host-nav / folder doors ({{doors:chips}}). Lobby {{doors}} stay fat cards. */
+.go-shell .worlds.is-chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.45rem;
+  margin: 0.35rem 0;
+}
+.go-shell .worlds.is-chips.is-sectioned {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.55rem;
+}
+.go-shell .worlds.is-chips .door-section-doors {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.45rem;
+}
+.go-shell .worlds.is-chips a.world.door-chip,
+.go-shell a.world.door-chip {
+  display: inline-flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 0.28rem;
+  min-height: 0;
+  min-width: 0;
+  width: auto;
+  height: auto;
+  padding: 0.2rem 0.55rem;
+  margin: 0;
+  box-sizing: border-box;
+  text-decoration: none;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.go-shell a.world.door-chip .door-face {
+  width: 0.95rem;
+  height: 0.95rem;
+  border-width: 1px;
+}
+.go-shell a.world.door-chip .door-face.is-letter {
+  font-size: 0.38rem;
+}
+.go-shell .worlds.is-chips a.world.door-chip strong,
+.go-shell a.world.door-chip strong {
+  display: inline;
+  font-size: inherit;
+  line-height: inherit;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.go-shell .worlds.is-chips a.world.door-chip .door-deck,
+.go-shell .worlds.is-chips a.world.door-chip .note-details,
+.go-shell a.world.door-chip .door-deck,
+.go-shell a.world.door-chip .note-details {
+  display: none !important;
+}
+
+/* trailing editor enters → md-gap; never pad the bottom of a shell */
+.go-shell > #browserWindow > .md-gap:last-child,
+.go-shell .content > .md-gap:last-child,
+.go-shell .stage > .md-gap:last-child,
+.go-shell .stage-body > .md-gap:last-child,
+.go-shell .store > .md-gap:last-child {
+  display: none !important;
+  height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+/* monospace plates — not lorecards */
+.go-shell pre.ascii,
+.go-shell pre.mono-card {
+  font-family: "Courier New", Courier, monospace;
+  white-space: pre;
+  overflow-x: auto;
+  margin: 0.8em 0;
+}
+.go-shell pre.ascii {
+  font-size: 0.72em;
+  line-height: 1.15;
+  padding: 0.55rem 0.65rem;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  color: inherit;
+}
+.go-shell pre.mono-card {
+  font-size: 0.82em;
+  line-height: 1.25;
+  padding: 0.7rem 0.85rem;
+  max-width: 22rem;
+  background: var(--paper, #f7f2e4);
+  color: var(--paper-ink, var(--ink, #141210));
+  border: 1px solid var(--line, #808080);
+  box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.18);
+}
+.go-shell pre.ascii code,
+.go-shell pre.mono-card code,
+.go-shell pre.code code {
+  font-family: inherit;
+  font-size: inherit;
+  background: transparent;
+}
+
+.go-shell form.pg-injector {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  align-items: stretch;
+  margin: 0.6rem 0 1rem;
+  max-width: 40rem;
+}
+.go-shell form.pg-injector .pg-injector-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+.go-shell form.pg-injector .pg-injector-label {
+  font-size: 0.85em;
+  letter-spacing: 0.04em;
+  text-transform: lowercase;
+  opacity: 0.8;
+}
+.go-shell form.pg-injector .pg-injector-field {
+  flex: 1;
+  min-width: 0;
+  padding: 0.45rem 0.55rem;
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  border: 1px solid var(--line, #808080);
+}
+.go-shell form.pg-injector textarea.pg-injector-field {
+  min-height: 4.5rem;
+  resize: vertical;
+}
+.go-shell form.pg-injector button {
+  align-self: flex-start;
+  padding: 0.45rem 0.8rem;
+  font: inherit;
+  cursor: pointer;
+}
+
+/* rubber-stamp marks from YAML mark: when the word is in ~hosts/_marks.yaml */
+.go-marks {
+  position: absolute;
+  right: 1.1rem;
+  top: 1.25rem;
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.55rem;
+  pointer-events: none;
+  max-width: 46%;
+}
+.go-stamp {
+  display: inline-block;
+  padding: 0.28em 0.48em;
+  font-family: "Courier New", Courier, monospace;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  line-height: 1;
+  text-transform: uppercase;
+  border: 2.5px solid currentColor;
+  border-radius: 3px;
+  background: transparent;
+  opacity: 0.78;
+  transform: rotate(var(--stamp-rot, -11deg));
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.22) inset;
+}
+.go-stamp.ink-teal { color: #2a6e72; }
+.go-stamp.ink-rose { color: #a04040; }
+.go-stamp.ink-brass { color: #7a6230; }
+.go-stamp.ink-dim { color: #5a5868; }
+.go-stamp.ink-ok { color: #3a7a4a; }
+.go-stamp.ink-violet { color: #6a4a8a; }
+
+/* live Markdown table editor (Obsidian-style grid) */
+.go-shell .md-table-wrap[data-live] {
+  cursor: text;
+  position: relative;
+}
+.go-shell .md-table-wrap[data-live]:hover {
+  outline: 1px dashed color-mix(in srgb, var(--accent, #3d5a4a) 45%, transparent);
+  outline-offset: 2px;
+}
+.go-shell .md-table-wrap.is-editing {
+  outline: 1px solid var(--accent, #3d5a4a);
+  outline-offset: 2px;
+  padding-bottom: 2.1em;
+}
+.go-shell .md-table-wrap.is-editing th,
+.go-shell .md-table-wrap.is-editing td {
+  min-width: 3.5em;
+  cursor: text;
+  outline: none;
+}
+.go-shell .md-table-wrap.is-editing th:focus,
+.go-shell .md-table-wrap.is-editing td:focus {
+  background: color-mix(in srgb, var(--accent, #3d5a4a) 12%, var(--paper, #fff));
+  box-shadow: inset 0 0 0 1px var(--accent, #3d5a4a);
+}
+.go-shell .md-table-wrap.is-editing th,
+.go-shell .md-table-wrap.is-editing td {
+  border-right-width: 2px;
+}
+.go-shell .md-table-chrome {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25em;
+  position: absolute;
+  left: 0;
+  bottom: 0.15em;
+  z-index: 2;
+}
+.go-shell .md-table-btn {
+  font: inherit;
+  font-size: 0.75em;
+  padding: 0.12em 0.45em;
+  border: 1px solid var(--line, #888);
+  background: var(--side, var(--paper, #fff));
+  color: var(--ink, #000);
+  cursor: pointer;
+  border-radius: 0.2em;
+}
+.go-shell .md-table-btn:hover {
+  border-color: var(--accent, #3d5a4a);
+  color: var(--accent, #3d5a4a);
+}
+
+/* DOORS_PLAIN 20261004: the undressed {{doors}} is a plain list - no box, no face tile,
+   page font. Only when no environment coat dresses the page (html[data-dress="plain"],
+   set by server.py page()); coats such as pocketgo-home.css / webring-start.css keep
+   their own door looks. Class hooks (.worlds, a.world, .door-copy, .door-deck,
+   .note-details) are unchanged. Chips ({{doors:chips}}) are left alone. */
+html[data-dress="plain"] .go-shell .worlds:not(.is-chips) {
+  display: block;
+  margin: 0.5em 0 1em;
+  padding: 0 0 0 1.5em;
+  list-style: disc outside;
+  font: inherit;
+  background: none;
+  border: 0;
+}
+html[data-dress="plain"] .go-shell .worlds:not(.is-chips) a.world {
+  display: list-item;
+  list-style: inherit;
+  margin: 0.25em 0;
+  padding: 0;
+  background: none;
+  border: 0;
+  box-shadow: none;
+  font: inherit;
+  color: inherit;
+  text-decoration: none;
+}
+html[data-dress="plain"] .go-shell .worlds:not(.is-chips) a.world img.door-cover,
+html[data-dress="plain"] .go-shell .worlds:not(.is-chips) a.world .door-scrim,
+html[data-dress="plain"] .go-shell .worlds:not(.is-chips) a.world .door-face {
+  display: none;
+}
+html[data-dress="plain"] .go-shell .worlds:not(.is-chips) a.world .door-copy {
+  display: inline;
+}
+html[data-dress="plain"] .go-shell .worlds:not(.is-chips) a.world strong {
+  font-weight: normal;
+  color: var(--accent, blue);
+  text-decoration: underline;
+}
+html[data-dress="plain"] .go-shell .worlds:not(.is-chips) a.world.been strong,
+html[data-dress="plain"] .go-shell .worlds:not(.is-chips) a.world:visited strong {
+  color: var(--visited, purple);
+}
+html[data-dress="plain"] .go-shell .worlds:not(.is-chips) a.world .door-deck,
+html[data-dress="plain"] .go-shell .worlds:not(.is-chips) a.world .note-details {
+  display: inline;
+  font: inherit;
+  font-size: 0.9em;
+  color: var(--mute, #404040);
+  text-decoration: none;
+}
+html[data-dress="plain"] .go-shell .worlds:not(.is-chips) a.world .door-deck::before {
+  content: " \2014  ";
+}
+html[data-dress="plain"] .go-shell .worlds:not(.is-chips) a.world .note-details::before {
+  content: " \00b7  ";
+}
+
+
+/* ================================================================
+   CRATE BINS (20261009) - {{cratelook}} pinned threads, binned.
+   Quiet default: inherits the page (currentColor, page font). Coats
+   restyle via --crate-* or by targeting the classes; :where() keeps
+   these rules at zero specificity so any coat rule wins.
+     .crate-bins[data-crate-bin-mode=rel|word|list]
+     .crate-bin-toggle > .crate-bin-btn[aria-pressed]
+     A: .crate-bins-rel > .crate-bin > .crate-bin-head (.crate-bin-from
+        .crate-bin-rel) + .crate-bin-chips > .crate-bin-chip + .crate-bin-n
+     B: .crate-bins-word > .crate-bin-card > .crate-bin-card-head +
+        .crate-bin-card-rels > .crate-bin-relrow
+   ================================================================ */
+:where(.crate-bins) {
+  --crate-gap: var(--crate-gap-set, 0.45em);
+  --crate-line: var(--crate-line-set, color-mix(in srgb, currentColor 22%, transparent));
+  --crate-mute: var(--crate-mute-set, color-mix(in srgb, currentColor 62%, transparent));
+  --crate-chip-bg: var(--crate-chip-bg-set, color-mix(in srgb, currentColor 6%, transparent));
+  --crate-chip-line: var(--crate-chip-line-set, color-mix(in srgb, currentColor 18%, transparent));
+  --crate-card-bg: var(--crate-card-bg-set, transparent);
+  --crate-radius: var(--crate-radius-set, 3px);
+  margin: 0.15em 0 0.4em;
+}
+/* mode switch keeps real specificity so a coat's display rules can't unhide a mode */
+.crate-bins[data-crate-bin-mode="rel"] > :is(.crate-bins-word, .crate-bins-list),
+.crate-bins[data-crate-bin-mode="word"] > :is(.crate-bins-rel, .crate-bins-list),
+.crate-bins[data-crate-bin-mode="list"] > :is(.crate-bins-rel, .crate-bins-word) {
+  display: none;
+}
+:where(.crate-bin-toggle) {
+  display: inline-flex; gap: 0.15em; margin-left: 0.9em; vertical-align: baseline;
+  text-transform: none; letter-spacing: 0.04em; font-weight: 400;
+}
+:where(.crate-bin-btn) {
+  font: inherit; font-size: 0.95em; color: inherit; background: transparent;
+  border: 1px solid transparent; border-radius: var(--crate-radius, 3px);
+  padding: 0 0.45em; cursor: pointer; opacity: 0.65;
+}
+:where(.crate-bin-btn):hover { opacity: 1; }
+:where(.crate-bin-btn[aria-pressed="true"]) {
+  opacity: 1; border-color: var(--crate-line, color-mix(in srgb, currentColor 22%, transparent));
+}
+:where(.crate-bin-list, .crate-bin-cards, .crate-bin-card-rels) {
+  list-style: none; margin: 0; padding: 0;
+}
+/* A: by relation */
+:where(.crate-bin-list) { border-top: 1px solid var(--crate-line); }
+:where(.crate-bin) {
+  display: grid; grid-template-columns: minmax(7em, 15em) minmax(0, 1fr) auto;
+  gap: 0.1em 0.9em; align-items: baseline; padding: 4px 2px;
+  border-bottom: 1px solid var(--crate-line);
+}
+:where(.crate-bin-sep, .crate-bin-rel, .crate-bin-n, .crate-bin-none) { color: var(--crate-mute); }
+:where(.crate-bin-rel) { font-size: 0.92em; }
+:where(.crate-bin-n) { font-size: 0.8em; font-variant-numeric: tabular-nums; }
+:where(.crate-bin-chips) { display: flex; flex-wrap: wrap; gap: 0.25em var(--crate-gap); }
+:where(.crate-bin-chip) {
+  padding: 0 0.4em; border-radius: var(--crate-radius);
+  background: var(--crate-chip-bg); border: 1px solid var(--crate-chip-line);
+  text-decoration: none;
+}
+:where(.crate-bin-chip):hover { text-decoration: underline; }
+/* B: by starting word */
+:where(.crate-bin-cards) {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(15em, 1fr));
+  gap: 0.6em; padding-top: 0.2em;
+}
+:where(.crate-bin-card) {
+  border: 1px solid var(--crate-line); border-radius: var(--crate-radius);
+  background: var(--crate-card-bg); padding: 0.45em 0.6em 0.5em;
+}
+:where(.crate-bin-card-head) {
+  display: flex; justify-content: space-between; align-items: baseline;
+  margin: 0 0 0.3em; padding-bottom: 0.25em; border-bottom: 1px solid var(--crate-line);
+  font-weight: 600;
+}
+:where(.crate-bin-card-head .crate-bin-n) { font-weight: 400; }
+:where(.crate-bin-relrow) { padding: 0.15em 0; }
+:where(.crate-bin-relrow) + :where(.crate-bin-relrow) { border-top: 1px dotted var(--crate-line); }
+:where(.crate-bin-relrow > .crate-bin-rel) { display: block; font-size: 0.8em; letter-spacing: 0.05em; text-transform: uppercase; }
+@media (max-width: 720px) {
+  :where(.crate-bin) { grid-template-columns: minmax(0, 1fr) auto; }
+  :where(.crate-bin > .crate-bin-chips) { grid-column: 1 / -1; padding-left: 1em; }
+}
+/* words row already draws the rule above the bins */
+:where(.golook-kv + .crate-bins) :where(.crate-bin-list) { border-top: 0; }
+
+
+/* ================================================================
+   BLOTTER PEEK (20261009) - hover/focus card for {{cratelook}} blotter
+   notes. Solid page-coloured card; everything else inherits. Coats
+   restyle via --peek-* or the classes; :where() keeps it at zero
+   specificity.
+     .peek-card > .peek-head (.peek-title .peek-cab) + .peek-meta
+       (.peek-when .peek-field > .peek-k .peek-v) + .peek-body > .peek-p
+   ================================================================ */
+:where(.peek-card) {
+  --peek-bg: var(--peek-bg-set, var(--peek-bg-auto, Canvas));
+  --peek-fg: var(--peek-fg-set, var(--peek-fg-auto, CanvasText));
+  --peek-line: var(--peek-line-set, color-mix(in srgb, currentColor 28%, transparent));
+  --peek-mute: var(--peek-mute-set, color-mix(in srgb, currentColor 60%, transparent));
+  --peek-radius: var(--peek-radius-set, 4px);
+  --peek-width: var(--peek-width-set, 26em);
+  position: absolute; z-index: 2147483000;
+  box-sizing: border-box; width: min(var(--peek-width), calc(100vw - 16px));
+  max-height: min(24em, calc(100vh - 16px)); overflow: auto;
+  padding: 0.6em 0.75em 0.65em;
+  background: var(--peek-bg); color: var(--peek-fg);
+  border: 1px solid var(--peek-line); border-radius: var(--peek-radius);
+  box-shadow: 0 4px 18px color-mix(in srgb, currentColor 18%, transparent);
+  font-family: var(--peek-font-set, var(--peek-font-auto, inherit));
+  font-size: calc(var(--peek-size-auto, 1em) * 0.92); line-height: 1.45; text-align: left;
+  text-transform: none; letter-spacing: normal; font-weight: 400;
+  white-space: normal; overflow-wrap: anywhere; pointer-events: auto;
+}
+:where(.peek-card[hidden]) { display: none; }
+:where(.peek-card) :where(.peek-head) {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 0.8em;
+  padding-bottom: 0.3em; margin-bottom: 0.35em; border-bottom: 1px solid var(--peek-line);
+}
+:where(.peek-card) :where(.peek-title) { font-weight: 600; }
+:where(.peek-card) :where(.peek-cab, .peek-k) {
+  font-size: 0.78em; letter-spacing: 0.08em; text-transform: uppercase; color: var(--peek-mute);
+}
+:where(.peek-card) :where(.peek-meta) {
+  display: flex; flex-wrap: wrap; gap: 0.15em 0.9em; margin-bottom: 0.4em; font-size: 0.88em;
+}
+:where(.peek-card) :where(.peek-when) { color: var(--peek-mute); }
+:where(.peek-card) :where(.peek-body, .peek-p) { display: block; }
+:where(.peek-card) :where(.peek-p + .peek-p) { margin-top: 0.5em; }
+:where(.peek-card) :where(.peek-empty) { color: var(--peek-mute); font-style: italic; }
+
+
+/* ================================================================
+   TAGS PLAIN (20261009) - plain view toggle + bits for oix.lookup.tags.
+   The plain view reuses .golook rows, CRATE BINS and BLOTTER PEEK above.
+   Zero-specificity :where(); coats can restyle via --tags-* or classes.
+     .tags-view-toggle(.is-docked) > a.tags-view-opt[aria-current]
+     .tags-plain .tags-plain-top / -counts / -insight / -related
+   ================================================================ */
+:where(.tags-view-toggle) {
+  --tags-line: var(--tags-line-set, color-mix(in srgb, currentColor 25%, transparent));
+  display: inline-flex; align-items: baseline; gap: 0.1em;
+  font-size: 0.8em; letter-spacing: 0.06em; text-transform: lowercase;
+}
+:where(.tags-view-toggle) :where(.tags-view-opt) {
+  color: inherit; text-decoration: none; opacity: 0.65;
+  padding: 0 0.4em; border: 1px solid transparent; border-radius: 3px;
+}
+:where(.tags-view-toggle) :where(.tags-view-opt):hover { opacity: 1; text-decoration: underline; }
+:where(.tags-view-toggle) :where(.tags-view-opt[aria-current]) { opacity: 1; border-color: var(--tags-line); }
+:where(.tags-view-toggle) :where(.tags-view-dot) { opacity: 0.5; }
+/* Emporium (20261010): docked inside the host page - first child of
+   #browserWindow, zero height so the shop layout does not move. Pill reads
+   the coat's own paper/ink vars when it has them (corkboard: --ck-*). */
+:where(.tags-view-dock) { position: relative; height: 0; z-index: 30; }
+#browserWindow > :where(.tags-view-dock) + :not(.tags-view-dock) { margin-top: 0; }
+:where(.tags-view-dock) :where(.tags-view-toggle.is-docked) {
+  position: absolute; top: 0; right: 56px;  /* clears the corkboard card pin */
+  padding: 0 2px; border-radius: 999px;
+  font-family: var(--tags-pill-font, var(--ck-font, system-ui, sans-serif));
+  font-size: 9.5px; line-height: 1.35; letter-spacing: 0.06em;
+  background: var(--tags-pill-bg, var(--ck-paper, Canvas));
+  color: var(--tags-pill-fg, var(--ck-ink, CanvasText));
+  border: 1px solid var(--tags-pill-line, var(--ck-line, color-mix(in srgb, currentColor 25%, transparent)));
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--tags-pill-fg, var(--ck-ink, CanvasText)) 25%, transparent);
+}
+:where(.tags-view-toggle.is-docked) :where(.tags-view-opt) { padding: 0 0.45em; }
+/* link colours need id weight: coats colour every #browserWindow a */
+#browserWindow .tags-view-dock .tags-view-opt { color: var(--tags-pill-fg, var(--ck-ink, CanvasText)); }
+#browserWindow .tags-view-dock .tags-view-opt[aria-current] {
+  border-color: transparent; background: var(--tags-pill-on-bg, var(--ck-oak, CanvasText));
+  color: var(--tags-pill-on-fg, var(--ck-paper, Canvas)); border-radius: 999px;
+}
+:where(.tags-plain) :where(.tags-plain-top) {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0.3em 1em;
+}
+:where(.tags-plain) :where(.tags-plain-search) :where(form) { display: flex; flex-wrap: wrap; gap: 0.35em; margin: 0.4em 0 0.9em; }
+:where(.tags-plain) :where(.tags-plain-search) :where(input[type="search"]) { font: inherit; flex: 1 1 12em; min-width: 0; padding: 2px 6px; }
+:where(.tags-plain) :where(.tags-plain-search) :where(button) { font: inherit; padding: 2px 10px; }
+:where(.tags-plain) :where(.tags-plain-insight) {
+  padding: 0.1em 0 0.2em; border-top: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+}
+:where(.tags-plain) :where(.tags-plain-insight) > :where(:first-child) { margin-top: 0.4em; }
+:where(.tags-plain) :where(.tags-plain-related) { margin: 0.35em 0 0.2em; }
+:where(.tags-plain) :where(.crate-bin-chip .crate-bin-n) { font-size: 0.78em; opacity: 0.8; }
+:where(.tags-plain) :where(.crate-bin-chip.is-zero) { opacity: 0.55; }
+:where(.tags-plain) :where(.golook-kv .crate-bin-chips) { padding: 2px 0; }
+/* chips outside .crate-bins (related words, A-Z index) need the bin variables too */
+:where(.tags-plain) {
+  --crate-gap: var(--crate-gap-set, 0.45em);
+  --crate-line: var(--crate-line-set, color-mix(in srgb, currentColor 22%, transparent));
+  --crate-mute: var(--crate-mute-set, color-mix(in srgb, currentColor 62%, transparent));
+  --crate-chip-bg: var(--crate-chip-bg-set, color-mix(in srgb, currentColor 6%, transparent));
+  --crate-chip-line: var(--crate-chip-line-set, color-mix(in srgb, currentColor 18%, transparent));
+  --crate-radius: var(--crate-radius-set, 3px);
+}
+/* CODEBAY 20261011: box cites, hand-bank lead, bank windows. Quiet, currentColor-based. */
+:where(a.chipcode.is-missing) {
+  text-decoration-style: dotted;
+  opacity: var(--cb-missing-opacity, 0.72);
+}
+:where(.cb-lead, .cb-bank, .cb-banks) {
+  --cb-mute: var(--cb-mute-set, color-mix(in srgb, currentColor 60%, transparent));
+  --cb-line: var(--cb-line-set, color-mix(in srgb, currentColor 18%, transparent));
+}
+:where(.cb-lead-list, .cb-tree) { list-style: none; margin: 0.3em 0 0.6em; padding: 0; }
+:where(.cb-tree .cb-tree) { padding-left: 1.1em; border-left: 1px solid var(--cb-line); margin: 0.1em 0 0.2em 0.35em; }
+:where(.cb-lead-list > li) { padding: 0.25em 0; border-bottom: 1px solid var(--cb-line); }
+:where(.cb-lead-list > li:last-child) { border-bottom: 0; }
+:where(.cb-lead-title, .cb-lead-n) { color: var(--cb-mute); font-size: 0.88em; margin-left: 0.4em; }
+:where(.cb-lead-first) { display: block; color: var(--cb-mute); font-size: 0.88em; margin-top: 0.1em; }
+:where(.cb-lead-empty) { color: var(--cb-mute); font-style: italic; margin: 0.3em 0; }
+:where(.cb-banks-table) { border-collapse: collapse; width: 100%; font-size: 0.92em; }
+:where(.cb-banks-table th, .cb-banks-table td) { text-align: left; padding: 0.25em 0.6em 0.25em 0; border-bottom: 1px solid var(--cb-line); vertical-align: top; }
+:where(.cb-banks-table th) { color: var(--cb-mute); font-weight: normal; font-size: 0.85em; text-transform: uppercase; letter-spacing: 0.06em; }
+
+/* CABINET_CITES 20261011: a code chip opens its codebay box; the meta ledger is the small mark beside it. */
+:where(a.chip-meta-alt) { font-size: 0.8em; opacity: var(--chip-meta-alt-opacity, 0.55); margin-left: 0.2em; text-decoration: none; color: inherit; }
+:where(a.chip-meta-alt:hover, a.chip-meta-alt:focus-visible) { opacity: 1; }
+
+/* ===== VEN PALETTE (shared) 20261014 =====================================
+   The lookup.vens / PEOPLE stamp-desk colours and faces, named once.
+   people.css reads these (its own hex stays as the fallback); the codebay
+   box desk below dresses itself from them through --codebay-* knobs. */
+:root {
+  --ven-desk: #24182c;
+  --ven-desk-hi: #342440;
+  --ven-strip: #5c3d7a;
+  --ven-stamp: #7b4aa8;
+  --ven-stamp-ink: #f4ead4;
+  --ven-card: #f3ead6;
+  --ven-card-rule: #d4c4a8;
+  --ven-slip: #fffef6;
+  --ven-ink: #1e1524;
+  --ven-mute: #6e5c78;
+  --ven-cite: #7b4aa8;
+  --ven-cite-hi: #9a6cc4;
+  --ven-lip: #160f1c;
+  --ven-lip-ink: #c4a0dc;
+  --ven-font-title: "Special Elite", "Courier New", monospace;
+  --ven-font-mono: "IBM Plex Mono", "Courier New", monospace;
+  --ven-font-body: "IBM Plex Sans", "Segoe UI", sans-serif;
+}
+
+/* ===== CODEBAY BOX DESK 20261014 =========================================
+   Bureau view of a codebay box (html[data-codebay-box]): the vens palette on
+   the codes bureau, plus a roomy writing desk for the box's own index.md.
+   Tune with --codebay-*; plain view is untouched. */
+:root[data-codebay-box] {
+  --codebay-header: var(--ven-desk);
+  --codebay-header-hi: var(--ven-desk-hi);
+  --codebay-rule: var(--ven-strip);
+  --codebay-page: var(--ven-card);
+  --codebay-page-rule: var(--ven-card-rule);
+  --codebay-paper: var(--ven-slip);
+  --codebay-ink: var(--ven-ink);
+  --codebay-mute: var(--ven-mute);
+  --codebay-cite: var(--ven-cite);
+  --codebay-cite-hi: var(--ven-cite-hi);
+  --codebay-chip-ink: var(--ven-stamp-ink);
+  --codebay-font-title: var(--ven-font-title);
+  --codebay-font-mono: var(--ven-font-mono);
+  --codebay-font-body: var(--ven-font-body);
+  --codebay-title-size: 22px;
+  --codebay-desk-min: 16em;
+  --codebay-desk-pad: 14px 16px;
+  /* the codes coat's own tokens, re-pointed (codes.css keeps working unchanged) */
+  --slate: var(--codebay-header-hi);
+  --slate-hi: color-mix(in srgb, var(--codebay-header-hi) 82%, var(--codebay-cite));
+  --slate-lo: var(--codebay-header);
+  --slate-deep: var(--ven-lip);
+  /* gold stays gold (20261014): the codes coat's brass, named here to tune */
+  --codebay-gold: #c4a056;
+  --codebay-gold-hi: #d4b46a;
+  --codebay-gold-lo: #8a7038;
+  --codebay-gold-cite: #b85a28;
+  --codebay-gold-visited: #4a5a78;
+  --brass: var(--codebay-gold);
+  --brass-hi: var(--codebay-gold-hi);
+  --brass-lo: var(--codebay-gold-lo);
+  --card: var(--codebay-page);
+  --card-hi: var(--codebay-paper);
+  --card-lo: var(--codebay-page-rule);
+  --line: var(--codebay-page-rule);
+  --ink: var(--codebay-ink);
+  --mute: var(--codebay-mute);
+  --cite: var(--codebay-gold-cite);
+  --visited: var(--codebay-gold-visited);
+}
+:root[data-codebay-box] .go-shell .card {
+  background: var(--codebay-page);
+  border-color: var(--codebay-page-rule);
+  font-family: var(--codebay-font-body);
+}
+:root[data-codebay-box] .go-shell .card > h1,
+:root[data-codebay-box] .go-shell .card h1:first-of-type {
+  font-family: var(--codebay-font-title);
+  font-size: var(--codebay-title-size);
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  color: var(--codebay-ink);
+  margin: 0.1em 0 0.5em;
+}
+/* soft "cited in" and child boxes */
+:root[data-codebay-box] .go-shell .look-wrap {
+  background: color-mix(in srgb, var(--codebay-page) 70%, var(--codebay-paper));
+  border: 1px dashed var(--codebay-page-rule);
+  box-shadow: none;
+}
+:root[data-codebay-box] .go-shell .look-head,
+:root[data-codebay-box] .go-shell .look-head p,
+:root[data-codebay-box] .go-shell .compostlook-head {
+  font-family: var(--codebay-font-title);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--codebay-mute);
+  background: none;
+  border: 0;
+}
+:root[data-codebay-box] .go-shell .codelook,
+:root[data-codebay-box] .go-shell .cb-lead { color: var(--codebay-ink); }
+:root[data-codebay-box] .go-shell .codelook a:not(.chipcode),
+:root[data-codebay-box] .go-shell .cb-lead a:not(.chipcode) { color: var(--codebay-gold-cite); border-bottom: 1px dotted var(--codebay-gold-cite); text-decoration: none; }
+/* the desk */
+:where(.cb-desk) {
+  margin: 0.2em 0 1em;
+  padding: var(--codebay-desk-pad, 12px 14px);
+  background: var(--codebay-paper, Canvas);
+  color: var(--codebay-ink, CanvasText);
+  border: 1px solid var(--codebay-page-rule, currentColor);
+  box-shadow: 1px 2px 0 color-mix(in srgb, var(--codebay-ink, black) 14%, transparent);
+  font-family: var(--codebay-font-body, inherit);
+  font-size: 13.5px;
+  line-height: 1.6;
+}
+:where(.cb-desk-bar) { display: flex; align-items: center; gap: 0.6em; margin: 0 0 0.5em; }
+:where(.cb-desk-kicker) {
+  font-family: var(--codebay-font-title, inherit);
+  font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--codebay-mute, GrayText);
+}
+:where(.cb-desk-btn) {
+  margin-left: auto;
+  padding: 2px 10px;
+  border: 1px solid var(--codebay-rule, currentColor);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--codebay-cite, currentColor);
+  font: 11px/1.5 var(--codebay-font-title, inherit);
+  letter-spacing: 0.1em;
+  cursor: pointer;
+}
+:where(.cb-desk-actions .cb-desk-btn) { margin-left: 0; }
+:where(.cb-desk-btn.is-keep) { background: var(--codebay-cite, currentColor); color: var(--codebay-chip-ink, Canvas); border-color: transparent; }
+:where(.cb-desk-btn:hover, .cb-desk-btn:focus-visible) { background: var(--codebay-cite-hi, currentColor); color: var(--codebay-chip-ink, Canvas); }
+:where(.cb-desk-view) { min-height: var(--codebay-desk-min, 10em); cursor: text; }
+:where(.cb-desk-view) > :first-child { margin-top: 0; }
+:where(.cb-desk-view h2, .cb-desk-view h3) { font-family: var(--codebay-font-title, inherit); font-weight: 400; }
+:where(.cb-desk-empty) { color: var(--codebay-mute, GrayText); font-style: italic; }
+:where(.cb-desk-form textarea) {
+  display: block; box-sizing: border-box; width: 100%;
+  min-height: var(--codebay-desk-min, 12em);
+  resize: vertical;
+  padding: 10px 12px;
+  border: 1px solid var(--codebay-page-rule, currentColor);
+  background: color-mix(in srgb, var(--codebay-paper, Canvas) 60%, white);
+  color: var(--codebay-ink, CanvasText);
+  font: 14px/1.65 var(--codebay-font-mono, monospace);
+  /* faint ruled-card lines */
+  background-image: repeating-linear-gradient(transparent 0 calc(1.65em - 1px), color-mix(in srgb, var(--codebay-cite, gray) 12%, transparent) calc(1.65em - 1px) 1.65em);
+  background-attachment: local;
+  outline: none;
+}
+:where(.cb-desk-form textarea:focus) { border-color: var(--codebay-cite, Highlight); }
+:where(.cb-desk-actions) { display: flex; align-items: center; gap: 0.5em; margin-top: 0.5em; }
+:where(.cb-desk-hint) { margin-right: auto; font-size: 11px; color: var(--codebay-mute, GrayText); }
+:where(.cb-desk-note) { font-size: 11px; color: var(--codebay-cite, currentColor); }

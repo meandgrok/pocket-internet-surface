@@ -1,0 +1,21 @@
+/* librarian.css - OIX terminal styles INDEX (2026-10-07 split).
+   The old single sheet now lives in one file per terminal. The server
+   keeps linking /librarian.css; this file pulls the parts in, in cascade
+   order. Keep this order: shared first, then IO, AB, CU, DX, TPS.
+     term-shared.css  common cabinet chrome, BIOS, cards deck, tokens
+     term-io.css      IO   (old: librarian)
+     term-ab.css      AB   (old: detective / agent)
+     term-cu.css      CU   (old: charlie)
+     term-dx.css      DX   (old: developer)
+     term-tps.css     TPS  (old: tps)
+     mira.css         MIRA (BIOS / readme) look: themes, type, syntax
+   Original header: Librarian blotter — Papers Please slips on the desk. Not visitor chrome. */
+@import url("https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Black+Ops+One&family=Caveat:wght@400;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;600&family=Share+Tech+Mono&family=Special+Elite&display=swap");
+@import url("/term-shared.css?v=20261007150000");
+@import url("/term-io.css?v=20261007150000");
+@import url("/term-ab.css?v=20261007150000");
+@import url("/term-cu.css?v=20261010154500");
+@import url("/term-dx.css?v=20261007150000");
+@import url("/term-tps.css?v=20261007150000");
+/* MIRA (BIOS) facelift - loads last, MIRA-only. Themes + syntax tokens at its top. */
+@import url("/mira.css?v=20261010113000");

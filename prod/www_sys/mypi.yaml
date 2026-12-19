@@ -1,0 +1,5 @@
+# Where this pocket keeps its shared drawers: page coats (<root>/styles), fonts, and the Sky parser (<root>/libs/sky).
+# A relative root is resolved from this www_sys folder, so a fresh clone runs standalone and never needs a .mypi folder.
+root: ../../mats
+# SKYSHARED 20261113: what +note / +shell / new letters mint: sky (default) or md
+new_pages: md

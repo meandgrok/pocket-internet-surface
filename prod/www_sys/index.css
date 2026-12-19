@@ -1,0 +1,21 @@
+/* Home / folder cards. Notes keep dress.css. */
+.world {
+  display: block;
+  background: var(--paper);
+  border: 2px outset #fff;
+  color: var(--accent);
+  text-decoration: underline;
+  padding: 6px 10px;
+  margin: 0 0 6px;
+}
+.world.been { color: var(--visited); }
+.world span.note-details {
+  display: block;
+  color: var(--mute);
+  font-family: "Courier New", Courier, monospace;
+  font-size: 13px;
+  text-decoration: none;
+}
+span.note-details::after {
+  content: " notes";
+}

@@ -1,0 +1,13 @@
+{
+  "title": "Pocket Internet",
+  "sku": "edde.oix",
+  "id": "oix",
+  "profile": "desk",
+  "port": 43230,
+  "run_script": "run-in-deck-host.py",
+  "producer_id": "edde",
+  "producer": "EDDE",
+  "producer_chip": "edde",
+  "code_status": "recoded to edde.oix 2026-10-20 (was cc.oix)",
+  "description": "Pocket Internet surface (www_sys server on :43230). Rom face only: the launcher and desk read this."
+}

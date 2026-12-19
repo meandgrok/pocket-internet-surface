@@ -1,0 +1,133 @@
+/* =====================================================================
+   DX terminal  (term-dx.css)   old cabinet name: DEVELOPER
+   Selectors: .librarian.is-developer, html[data-sidecar="developer"],
+   body.developer-open #developer
+   DX is built on IO: its cabinet is "is-catalog is-librarian
+   is-developer", so it also wears term-io.css. This file loads after
+   term-io.css so DX overrides win.
+   ===================================================================== */
+
+body.developer-open #developer {
+  display: flex;
+}
+html[data-sidecar] body.developer-open #developer {
+  display: flex !important;
+  flex: 1 1 auto;
+  width: auto !important;
+  max-width: none !important;
+  min-width: 0;
+  margin: 0;
+}
+
+/* —— Developer cabinet ——
+   Rides the librarian catalog chrome (skin: is-librarian is-developer).
+   BIOS blue booth + cyan/yellow ink; dev-note slips read like terminal cards.
+   A cabinet, not a second BIOS: no letter bezel, no IDE workbench. */
+.librarian.is-librarian.is-developer {
+  --booth: var(--term-dx-booth, #0000aa);
+  --booth-hi: var(--term-dx-booth-hi, #1010c0);
+  --slip: #000088;
+  --slip-pink: #00007a;
+  --rule: #55ffff;
+  --ink: #ffffff;
+  --stamp: #ffff55;
+  --ok: #55ffff;
+  --mute: #aaaaaa;
+  --fill-edge: rgba(85, 255, 255, 0.3);
+  --fill-inset: #ffffff10;
+  font-family: "IBM Plex Mono", "Share Tech Mono", "Courier New", monospace;
+  background: linear-gradient(180deg, var(--booth-hi) 0 2.35rem, var(--booth) 2.35rem);
+}
+
+.librarian.is-librarian.is-developer .librarian-head,
+.librarian.is-librarian.is-developer .librarian-head strong {
+  font-family: "IBM Plex Mono", "Share Tech Mono", monospace;
+  color: #ffffff;
+  letter-spacing: 0.12em;
+}
+
+.librarian.is-librarian.is-developer .librarian-count,
+.librarian.is-librarian.is-developer .librarian-path,
+.librarian.is-librarian.is-developer .librarian-hint,
+.librarian.is-librarian.is-developer .librarian-status {
+  color: #55ffff;
+}
+
+.librarian.is-librarian.is-developer .librarian-kicker {
+  font-family: "IBM Plex Mono", "Share Tech Mono", monospace;
+  color: #ffff55;
+  border-bottom-color: #55ffff66;
+}
+
+.librarian.is-librarian.is-developer .hunt-toggle {
+  color: #ffff55;
+  border-bottom-color: #ffff55;
+  font-family: "IBM Plex Mono", monospace;
+}
+
+.librarian.is-librarian.is-developer .hunt-pad {
+  background: #000088;
+  border-color: #55ffff;
+}
+
+.librarian.is-librarian.is-developer .hunt-pad .tagbay-input,
+.librarian.is-librarian.is-developer .hunt-pad textarea.hunt-body {
+  background: #000066;
+  color: #ffffff;
+  border-color: #55ffff99;
+  caret-color: #ffff55;
+  font-family: "IBM Plex Mono", "Share Tech Mono", monospace;
+}
+
+.librarian.is-librarian.is-developer .hunt-slips > .catalog-head {
+  font-family: "IBM Plex Mono", monospace;
+  color: #55ffff;
+  border-bottom-color: #55ffff66;
+}
+
+.librarian.is-librarian.is-developer .hunt-slip {
+  background: #000066;
+  color: #ffffff;
+  border: 1px solid #55ffff66;
+  border-left: 4px solid #ffff55;
+  box-shadow: none;
+}
+
+.librarian.is-librarian.is-developer .hunt-slip.hunt-slip-n2 {
+  border-left-color: #55ffff;
+}
+
+.librarian.is-librarian.is-developer .hunt-slip.hunt-slip-n3 {
+  border-left-color: #ffffff;
+}
+
+.librarian.is-librarian.is-developer .hunt-slip-title {
+  font-family: "IBM Plex Mono", "Share Tech Mono", monospace;
+  font-size: 13px;
+  color: #ffff55;
+}
+
+.librarian.is-librarian.is-developer .hunt-slip-title:hover {
+  color: #55ffff;
+}
+
+.librarian.is-librarian.is-developer .hunt-slip-body {
+  font-family: "IBM Plex Mono", "Share Tech Mono", monospace;
+  color: #e8e8ff;
+}
+
+.librarian.is-librarian.is-developer .hunt-slip-meta {
+  color: #55ffff;
+}
+
+html[data-sidecar="developer"] body {
+  background: #0000aa;
+}
+html[data-sidecar="developer"] .wwwExplorer_mark {
+  background: #000088;
+  color: #ffff55;
+}
+html[data-sidecar="developer"] .wwwExplorer_windowTitleBar {
+  background-image: linear-gradient(to top, #000088, #1010c0);
+  border-color: #000066;
+}
